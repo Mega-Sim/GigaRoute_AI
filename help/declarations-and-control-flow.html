@@ -16,44 +16,89 @@
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
 <script src="/site-nav.js"></script>
-<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Control Flow</p><h1>Control Flow</h1><p class="lead">5 GRS reference entries.</p><article class="topic" id="if-else-if-else" data-search="if / else if / else Executes conditional branches. if &lt;condition&gt; then begin
+<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Control Flow</p><h1>Control Flow</h1><p class="lead">5 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="if-else-if-else" data-search="if / else if / else Executes conditional branches. if &lt;condition&gt; then begin
+    ...
+end
+else if &lt;condition&gt; then begin
     ...
 end
 else begin
     ...
-end comparison operators, and, or, not The AutoMod-style two-line form is also accepted: write if (condition) or else if (condition) and put begin on the next line. In conditions = is comparison."><h3><a href="#if-else-if-else">if / else if / else</a></h3><dl><dt>Purpose</dt><dd>Executes conditional branches.</dd><dt>Syntax</dt><dd><pre>if &lt;condition&gt; then begin
+end
+
+Two-line: if/else if ... then or else, followed by a standalone begin on the next line. comparison operators, and, or, not Both one-line and two-line openers are valid for if ... then, else if ... then and else. The older if (condition) followed by begin is also accepted. A standalone begin belongs to the preceding control statement: the number of closing end statements is unchanged. = is comparison in conditions."><h3><a href="#if-else-if-else">if / else if / else</a></h3><dl><dt>Purpose</dt><dd>Executes conditional branches.</dd><dt>Syntax</dt><dd><pre>if &lt;condition&gt; then begin
+    ...
+end
+else if &lt;condition&gt; then begin
     ...
 end
 else begin
     ...
-end</pre></dd><dt>Example</dt><dd><pre>if vehicle.id = 1 then begin
-    print &quot;first vehicle&quot; to log
 end
-else begin
-    print &quot;other vehicle&quot; to log
-end</pre></dd><dt>Notes</dt><dd>The AutoMod-style two-line form is also accepted: write if (condition) or else if (condition) and put begin on the next line. In conditions = is comparison.</dd><dt>Related</dt><dd>comparison operators, and, or, not</dd></dl></article><article class="topic" id="while" data-search="while Repeats a block while its condition is true. while &lt;condition&gt; do begin
+
+Two-line: if/else if ... then or else, followed by a standalone begin on the next line.</pre></dd><dt>Example</dt><dd><pre>begin model.run event
+    if vi_Level = 1 then
+    begin
+        print &quot;first level&quot; to log
+    end
+    else if vi_Level = 2 then begin
+        print &quot;second level&quot; to log
+    end
+    else
+    begin
+        print &quot;other level&quot; to log
+    end
+end</pre></dd><dt>Notes</dt><dd>Both one-line and two-line openers are valid for if ... then, else if ... then and else. The older if (condition) followed by begin is also accepted. A standalone begin belongs to the preceding control statement: the number of closing end statements is unchanged. = is comparison in conditions.</dd><dt>Related</dt><dd>comparison operators, and, or, not</dd></dl></article>
+<article class="topic" id="while" data-search="while Repeats a block while the condition remains true. while &lt;condition&gt; do begin
     ...
-end break, continue, inc The two-line form (while condition, then begin on the next line) is accepted."><h3><a href="#while">while</a></h3><dl><dt>Purpose</dt><dd>Repeats a block while its condition is true.</dd><dt>Syntax</dt><dd><pre>while &lt;condition&gt; do begin
-    ...
-end</pre></dd><dt>Example</dt><dd><pre>set i = 0
-while i &lt; 5
+end
+
+Two-line: while &lt;condition&gt; do
 begin
-    inc i by 1
-    print &quot;i = &quot;, i to log
-end</pre></dd><dt>Notes</dt><dd>The two-line form (while condition, then begin on the next line) is accepted.</dd><dt>Related</dt><dd>break, continue, inc</dd></dl></article><article class="topic" id="for-each" data-search="for each Iterates a list snapshot. for each &lt;item&gt; in &lt;list&gt; do begin
     ...
-end while, break, continue for each v in Vehicle iterates all OHT vehicles (OHT only). The list is evaluated once when the loop begins."><h3><a href="#for-each">for each</a></h3><dl><dt>Purpose</dt><dd>Iterates a list snapshot.</dd><dt>Syntax</dt><dd><pre>for each &lt;item&gt; in &lt;list&gt; do begin
+end break, continue, inc Both while condition do begin and while condition do followed by a standalone begin are supported. The do-omitted two-line while condition / begin form is also supported. Both forms use one closing end for the loop."><h3><a href="#while">while</a></h3><dl><dt>Purpose</dt><dd>Repeats a block while the condition remains true.</dd><dt>Syntax</dt><dd><pre>while &lt;condition&gt; do begin
     ...
-end</pre></dd><dt>Example</dt><dd><pre>for each v in Vehicle
+end
+
+Two-line: while &lt;condition&gt; do
 begin
-    print v to log
-end</pre></dd><dt>Notes</dt><dd>for each v in Vehicle iterates all OHT vehicles (OHT only). The list is evaluated once when the loop begins.</dd><dt>Related</dt><dd>while, break, continue</dd></dl></article><article class="topic" id="break" data-search="break Leaves the innermost while / for each loop. break while, for each, continue Only valid inside a loop."><h3><a href="#break">break</a></h3><dl><dt>Purpose</dt><dd>Leaves the innermost while / for each loop.</dd><dt>Syntax</dt><dd><pre>break</pre></dd><dt>Example</dt><dd><pre>while i &lt; 10
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin model.run event
+    set i = 0
+    while i &lt; 5 do
+    begin
+        inc i by 1
+        print i to log
+    end
+end</pre></dd><dt>Notes</dt><dd>Both while condition do begin and while condition do followed by a standalone begin are supported. The do-omitted two-line while condition / begin form is also supported. Both forms use one closing end for the loop.</dd><dt>Related</dt><dd>break, continue, inc</dd></dl></article>
+<article class="topic" id="for-each" data-search="for each Iterates a list snapshot. for each &lt;item&gt; in &lt;list&gt; do begin
+    ...
+end
+
+Two-line: for each &lt;item&gt; in &lt;list&gt; do
+begin
+    ...
+end while, break, continue for each v in Vehicle iterates OHT vehicles (OHT only). Both do begin and do followed by a standalone begin are valid; the do-omitted two-line form is also supported. The list is evaluated once at the start; both forms use one closing end."><h3><a href="#for-each">for each</a></h3><dl><dt>Purpose</dt><dd>Iterates a list snapshot.</dd><dt>Syntax</dt><dd><pre>for each &lt;item&gt; in &lt;list&gt; do begin
+    ...
+end
+
+Two-line: for each &lt;item&gt; in &lt;list&gt; do
+begin
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin model.run event
+    for each v in Vehicle do
+    begin
+        print v to log
+    end
+end</pre></dd><dt>Notes</dt><dd>for each v in Vehicle iterates OHT vehicles (OHT only). Both do begin and do followed by a standalone begin are valid; the do-omitted two-line form is also supported. The list is evaluated once at the start; both forms use one closing end.</dd><dt>Related</dt><dd>while, break, continue</dd></dl></article>
+<article class="topic" id="break" data-search="break Leaves the innermost while / for each loop. break while, for each, continue Only valid inside a loop."><h3><a href="#break">break</a></h3><dl><dt>Purpose</dt><dd>Leaves the innermost while / for each loop.</dd><dt>Syntax</dt><dd><pre>break</pre></dd><dt>Example</dt><dd><pre>while i &lt; 10
 begin
     inc i by 1
     if i = 5 then begin
         break
     end
-end</pre></dd><dt>Notes</dt><dd>Only valid inside a loop.</dd><dt>Related</dt><dd>while, for each, continue</dd></dl></article><article class="topic" id="continue" data-search="continue Skips to the next iteration of the innermost loop. continue while, for each, break Only valid inside a loop."><h3><a href="#continue">continue</a></h3><dl><dt>Purpose</dt><dd>Skips to the next iteration of the innermost loop.</dd><dt>Syntax</dt><dd><pre>continue</pre></dd><dt>Example</dt><dd><pre>while i &lt; 10
+end</pre></dd><dt>Notes</dt><dd>Only valid inside a loop.</dd><dt>Related</dt><dd>while, for each, continue</dd></dl></article>
+<article class="topic" id="continue" data-search="continue Skips to the next iteration of the innermost loop. continue while, for each, break Only valid inside a loop."><h3><a href="#continue">continue</a></h3><dl><dt>Purpose</dt><dd>Skips to the next iteration of the innermost loop.</dd><dt>Syntax</dt><dd><pre>continue</pre></dd><dt>Example</dt><dd><pre>while i &lt; 10
 begin
     inc i by 1
     if i % 2 = 0 then begin

@@ -16,28 +16,38 @@
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
 <script src="/site-nav.js"></script>
-<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Vehicle Attributes and Expressions</p><h1>Vehicle Attributes and Expressions</h1><p class="lead">5 GRS reference entries.</p><h2>Vehicle Attributes</h2><article class="topic" id="vehicle-id" data-search="vehicle.id Dense Vehicle identifier for the current Vehicle actor. vehicle.id vehicle.station, vehicle.phase Read-only physical identity."><h3><a href="#vehicle-id">vehicle.id</a></h3><dl><dt>Purpose</dt><dd>Dense Vehicle identifier for the current Vehicle actor.</dd><dt>Syntax</dt><dd><pre>vehicle.id</pre></dd><dt>Example</dt><dd><pre>print(vehicle.id);</pre></dd><dt>Notes</dt><dd>Read-only physical identity.</dd><dt>Related</dt><dd>vehicle.station, vehicle.phase</dd></dl></article><article class="topic" id="vehicle-station-from-destination" data-search="vehicle.station / from / destination Reads the current Station, job source and job destination from the SimulationEngine snapshot. vehicle.station
+<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Vehicle Attributes and Expressions</p><h1>Vehicle Attributes and Expressions</h1><p class="lead">5 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="vehicle-id" data-search="vehicle.id Dense Vehicle identifier for the current Vehicle actor. vehicle.id vehicle.station, vehicle.phase Read-only physical identity."><h3><a href="#vehicle-id">vehicle.id</a></h3><dl><dt>Purpose</dt><dd>Dense Vehicle identifier for the current Vehicle actor.</dd><dt>Syntax</dt><dd><pre>vehicle.id</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_assigned event
+    print vehicle.id to log
+end</pre></dd><dt>Notes</dt><dd>Read-only physical identity.</dd><dt>Related</dt><dd>vehicle.station, vehicle.phase</dd></dl></article>
+<article class="topic" id="vehicle-station-from-destination" data-search="vehicle.station / from / destination Reads the current Station, job source and job destination from the SimulationEngine snapshot. vehicle.station
 vehicle.from
 vehicle.destination vehicle.phase Returns null when the corresponding Station is invalid/unset."><h3><a href="#vehicle-station-from-destination">vehicle.station / from / destination</a></h3><dl><dt>Purpose</dt><dd>Reads the current Station, job source and job destination from the SimulationEngine snapshot.</dd><dt>Syntax</dt><dd><pre>vehicle.station
 vehicle.from
-vehicle.destination</pre></dd><dt>Example</dt><dd><pre>print(vehicle.station, vehicle.destination);</pre></dd><dt>Notes</dt><dd>Returns null when the corresponding Station is invalid/unset.</dd><dt>Related</dt><dd>vehicle.phase</dd></dl></article><article class="topic" id="vehicle-phase-status" data-search="vehicle.phase / status Returns the current physical phase as a string: idle, retrieving, pickup, moving or setdown. vehicle.phase
+vehicle.destination</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_assigned event
+    print vehicle.station, vehicle.destination to log
+end</pre></dd><dt>Notes</dt><dd>Returns null when the corresponding Station is invalid/unset.</dd><dt>Related</dt><dd>vehicle.phase</dd></dl></article>
+<article class="topic" id="vehicle-phase-status" data-search="vehicle.phase / status Returns the current physical phase as a string: idle, retrieving, pickup, moving or setdown. vehicle.phase
 vehicle.status vehicle.station SimulationEngine remains the physical truth owner."><h3><a href="#vehicle-phase-status">vehicle.phase / status</a></h3><dl><dt>Purpose</dt><dd>Returns the current physical phase as a string: idle, retrieving, pickup, moving or setdown.</dd><dt>Syntax</dt><dd><pre>vehicle.phase
 vehicle.status</pre></dd><dt>Example</dt><dd><pre>if vehicle.phase = &quot;idle&quot; then begin
     print &quot;idle vehicle &quot;, vehicle.id to log
-end</pre></dd><dt>Notes</dt><dd>SimulationEngine remains the physical truth owner.</dd><dt>Related</dt><dd>vehicle.station</dd></dl></article><h2>Expressions</h2><article class="topic" id="operators" data-search="operators Arithmetic, remainder, comparison and boolean operators. + - * / %
+end</pre></dd><dt>Notes</dt><dd>SimulationEngine remains the physical truth owner.</dd><dt>Related</dt><dd>vehicle.station</dd></dl></article>
+<article class="topic" id="operators" data-search="operators Arithmetic, remainder, comparison and boolean operators. + - * / %
 = &lt;&gt; != &lt; &lt;= &gt; &gt;=
 and or not if, while, set % is the remainder (modulo). Division or remainder by zero stops the current event with an error. In conditions = is comparison."><h3><a href="#operators">operators</a></h3><dl><dt>Purpose</dt><dd>Arithmetic, remainder, comparison and boolean operators.</dd><dt>Syntax</dt><dd><pre>+ - * / %
 = &lt;&gt; != &lt; &lt;= &gt; &gt;=
 and or not</pre></dd><dt>Example</dt><dd><pre>set r = 7 % 3
 if r = 1 and vehicle.id &gt; 0 then begin
     print &quot;remainder &quot;, r to log
-end</pre></dd><dt>Notes</dt><dd>% is the remainder (modulo). Division or remainder by zero stops the current event with an error. In conditions = is comparison.</dd><dt>Related</dt><dd>if, while, set</dd></dl></article><article class="topic" id="vehicle-self" data-search="vehicle / self Provides the current Vehicle actor surface and current actor custom-attribute surface. vehicle.id
+end</pre></dd><dt>Notes</dt><dd>% is the remainder (modulo). Division or remainder by zero stops the current event with an error. In conditions = is comparison.</dd><dt>Related</dt><dd>if, while, set</dd></dl></article>
+<article class="topic" id="vehicle-self" data-search="vehicle / self Provides the current Vehicle actor surface and current actor custom-attribute surface. vehicle.id
 vehicle.station
 vehicle.phase
-self.&lt;custom_attribute&gt; set, configure, Vehicle Attributes Custom modeling state is script-side and does not overwrite physical Vehicle state."><h3><a href="#vehicle-self">vehicle / self</a></h3><dl><dt>Purpose</dt><dd>Provides the current Vehicle actor surface and current actor custom-attribute surface.</dd><dt>Syntax</dt><dd><pre>vehicle.id
+self.&lt;custom_attribute&gt; set, Vehicle Attributes Custom modeling state is script-side and does not overwrite physical Vehicle state."><h3><a href="#vehicle-self">vehicle / self</a></h3><dl><dt>Purpose</dt><dd>Provides the current Vehicle actor surface and current actor custom-attribute surface.</dd><dt>Syntax</dt><dd><pre>vehicle.id
 vehicle.station
 vehicle.phase
-self.&lt;custom_attribute&gt;</pre></dd><dt>Example</dt><dd><pre>set(self.priority, 3);
-print(self.priority);</pre></dd><dt>Notes</dt><dd>Custom modeling state is script-side and does not overwrite physical Vehicle state.</dd><dt>Related</dt><dd>set, configure, Vehicle Attributes</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
+self.&lt;custom_attribute&gt;</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_assigned event
+    set self.priority = 3
+    print self.priority to log
+end</pre></dd><dt>Notes</dt><dd>Custom modeling state is script-side and does not overwrite physical Vehicle state.</dd><dt>Related</dt><dd>set, Vehicle Attributes</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
 </body>
 </html>

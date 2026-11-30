@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Events | GigaRoute AI Help</title>
-<meta name="description" content="GRS Help: Events (16 entries).">
+<meta name="description" content="GRS Help: Events (25 entries).">
 <link rel="canonical" href="https://gigaroute.ai/help/events.html">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="alternate" type="text/markdown" href="/help/syntax.md">
@@ -16,9 +16,9 @@
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
 <script src="/site-nav.js"></script>
-<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Events</p><h1>Events</h1><p class="lead">16 GRS reference entries.</p><article class="topic" id="model-snap" data-search="Model snap Runs after a completed Model session snapshot boundary. The event observes the model at the exact committed simulation time, without creating a UI render timer. begin model.snap event
+<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Events</p><h1>Events</h1><p class="lead">25 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="model-snap" data-search="Model snap Runs after a completed Model session snapshot boundary. The event observes the model at the exact committed simulation time, without creating a UI render timer. begin model.snap event
     ...
-end model.init, Time duration, print to log The first event runs at simulation time 0 after Init. Thereafter one event runs for each successful forward ModelExecutionSession.advanceTo() call, after all physics modules finish. Re-reading the immutable snapshot, pausing, or advancing to the same time does not fire it again. Each module executes its own defined model.snap handler, if present. This is not triggered by Qt paint/repaint and it is not a request to save the project file. &#x27;begin model snap event&#x27; is accepted as an alias. Normal GRS restrictions on wait and functions still apply."><h3><a href="#model-snap">Model snap</a></h3><dl><dt>Purpose</dt><dd>Runs after a completed Model session snapshot boundary. The event observes the model at the exact committed simulation time, without creating a UI render timer.</dd><dt>Syntax</dt><dd><pre>begin model.snap event
+end model.init, Time duration, print to log The first event runs at simulation time 0 after Init. When Run Setting enables Snap Length, model.snap runs at each exact Snap Length multiple after all modules advance, including the final Snap. Without a Snap schedule, the legacy behavior remains one event per successful forward model time advancement call. Re-reading the immutable snapshot, pausing, or advancing to the same time does not fire it again. Each module executes its own defined model.snap handler, if present. This is not triggered by Qt paint/repaint and it is not a request to save the project file. &#x27;begin model snap event&#x27; is accepted as an alias. Normal GRS restrictions on wait and functions still apply."><h3><a href="#model-snap">Model snap</a></h3><dl><dt>Purpose</dt><dd>Runs after a completed Model session snapshot boundary. The event observes the model at the exact committed simulation time, without creating a UI render timer.</dd><dt>Syntax</dt><dd><pre>begin model.snap event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin model.init event
     set snapCount = 0
@@ -26,96 +26,206 @@ end
 begin model.snap event
     inc snapCount by 1
     print &quot;model snap&quot;, snapCount to log
-end</pre></dd><dt>Notes</dt><dd>The first event runs at simulation time 0 after Init. Thereafter one event runs for each successful forward ModelExecutionSession.advanceTo() call, after all physics modules finish. Re-reading the immutable snapshot, pausing, or advancing to the same time does not fire it again. Each module executes its own defined model.snap handler, if present. This is not triggered by Qt paint/repaint and it is not a request to save the project file. &#x27;begin model snap event&#x27; is accepted as an alias. Normal GRS restrictions on wait and functions still apply.</dd><dt>Related</dt><dd>model.init, Time duration, print to log</dd></dl></article><article class="topic" id="vehicle-event-syntax" data-search="Vehicle event syntax Public Vehicle event syntax shared by OHT, AGV and AMR: vehicle. followed by the event name with underscores (pickup, setdown, speed_change, resume_to_drive, start_to_move, arrived_at_station, job_finished, job_selection, job_assigned, decelerate_to_destination, passing_station, destination_change). The old space form (begin Vehicle pickup event) was removed. begin vehicle.&lt;event_name&gt; event
+end</pre></dd><dt>Notes</dt><dd>The first event runs at simulation time 0 after Init. When Run Setting enables Snap Length, model.snap runs at each exact Snap Length multiple after all modules advance, including the final Snap. Without a Snap schedule, the legacy behavior remains one event per successful forward model time advancement call. Re-reading the immutable snapshot, pausing, or advancing to the same time does not fire it again. Each module executes its own defined model.snap handler, if present. This is not triggered by Qt paint/repaint and it is not a request to save the project file. &#x27;begin model snap event&#x27; is accepted as an alias. Normal GRS restrictions on wait and functions still apply.</dd><dt>Related</dt><dd>model.init, Time duration, print to log</dd></dl></article>
+<article class="topic" id="vehicle-event-syntax" data-search="Vehicle event syntax Public Vehicle event syntax shared by OHT, AGV and AMR: vehicle. followed by the event name with underscores (pickup, setdown, speed_change, resume_to_drive, start_to_move, arrived_at_station, job_finished, job_selection, job_assigned, decelerate_to_destination, passing_station, destination_change). The old space form (begin Vehicle pickup event) was removed. begin vehicle.&lt;event_name&gt; event
     ...
 end Vehicle, Vehicle, OHT, AGV, AMR, GRS Events The GRS compiler lowers these event declarations to the engine&#x27;s existing internal callbacks. Existing project event keys still load for compatibility. The event actor Vehicle is available as this Vehicle. The same header works in OHT, AGV and AMR modules; steer change and for each ... in Vehicle are OHT only."><h3><a href="#vehicle-event-syntax">Vehicle event syntax</a></h3><dl><dt>Purpose</dt><dd>Public Vehicle event syntax shared by OHT, AGV and AMR: vehicle. followed by the event name with underscores (pickup, setdown, speed_change, resume_to_drive, start_to_move, arrived_at_station, job_finished, job_selection, job_assigned, decelerate_to_destination, passing_station, destination_change). The old space form (begin Vehicle pickup event) was removed.</dd><dt>Syntax</dt><dd><pre>begin vehicle.&lt;event_name&gt; event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_assigned event
     print &quot;job assigned&quot; to log
-end</pre></dd><dt>Notes</dt><dd>The GRS compiler lowers these event declarations to the engine&#x27;s existing internal callbacks. Existing project event keys still load for compatibility. The event actor Vehicle is available as this Vehicle. The same header works in OHT, AGV and AMR modules; steer change and for each ... in Vehicle are OHT only.</dd><dt>Related</dt><dd>Vehicle, Vehicle, OHT, AGV, AMR, GRS Events</dd></dl></article><article class="topic" id="vehicle-pickup" data-search="Vehicle pickup Arrives at the physical pickup boundary. begin vehicle.pickup event
+end</pre></dd><dt>Notes</dt><dd>The GRS compiler lowers these event declarations to the engine&#x27;s existing internal callbacks. Existing project event keys still load for compatibility. The event actor Vehicle is available as this Vehicle. The same header works in OHT, AGV and AMR modules; steer change and for each ... in Vehicle are OHT only.</dd><dt>Related</dt><dd>Vehicle, Vehicle, OHT, AGV, AMR, GRS Events</dd></dl></article>
+<article class="topic" id="vehicle-pickup" data-search="Vehicle pickup Arrives at the physical pickup boundary. begin vehicle.pickup event
     ...
 end Vehicle, print to log The Load is loaded at the existing physical pickup boundary. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-pickup">Vehicle pickup</a></h3><dl><dt>Purpose</dt><dd>Arrives at the physical pickup boundary.</dd><dt>Syntax</dt><dd><pre>begin vehicle.pickup event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.pickup event
     print &quot;Vehicle pickup&quot; to log
-end</pre></dd><dt>Notes</dt><dd>The Load is loaded at the existing physical pickup boundary. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-setdown" data-search="Vehicle setdown Arrives at the physical setdown boundary. begin vehicle.setdown event
+end</pre></dd><dt>Notes</dt><dd>The Load is loaded at the existing physical pickup boundary. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-setdown" data-search="Vehicle setdown Arrives at the physical setdown boundary. begin vehicle.setdown event
     ...
 end Vehicle, print to log The unloading completion occurs after the configured setdown dwell. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-setdown">Vehicle setdown</a></h3><dl><dt>Purpose</dt><dd>Arrives at the physical setdown boundary.</dd><dt>Syntax</dt><dd><pre>begin vehicle.setdown event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.setdown event
     print &quot;Vehicle setdown&quot; to log
-end</pre></dd><dt>Notes</dt><dd>The unloading completion occurs after the configured setdown dwell. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-speed-change" data-search="Vehicle speed change Physical Vehicle speed changes. begin vehicle.speed_change event
+end</pre></dd><dt>Notes</dt><dd>The unloading completion occurs after the configured setdown dwell. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-speed-change" data-search="Vehicle speed change Physical Vehicle speed changes. begin vehicle.speed_change event
     ...
 end Vehicle, print to log Uses existing engine speed transitions, not polling. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-speed-change">Vehicle speed change</a></h3><dl><dt>Purpose</dt><dd>Physical Vehicle speed changes.</dd><dt>Syntax</dt><dd><pre>begin vehicle.speed_change event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.speed_change event
     print &quot;Vehicle speed change&quot; to log
-end</pre></dd><dt>Notes</dt><dd>Uses existing engine speed transitions, not polling. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-resume-to-drive" data-search="Vehicle resume to drive A stopped Vehicle starts driving again. begin vehicle.resume_to_drive event
+end</pre></dd><dt>Notes</dt><dd>Uses existing engine speed transitions, not polling. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-resume-to-drive" data-search="Vehicle resume to drive A stopped Vehicle starts driving again. begin vehicle.resume_to_drive event
     ...
 end Vehicle, print to log Uses a real resume transition. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-resume-to-drive">Vehicle resume to drive</a></h3><dl><dt>Purpose</dt><dd>A stopped Vehicle starts driving again.</dd><dt>Syntax</dt><dd><pre>begin vehicle.resume_to_drive event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.resume_to_drive event
     print &quot;Vehicle resume to drive&quot; to log
-end</pre></dd><dt>Notes</dt><dd>Uses a real resume transition. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-start-to-move" data-search="Vehicle start to move The Vehicle starts actual travel. begin vehicle.start_to_move event
+end</pre></dd><dt>Notes</dt><dd>Uses a real resume transition. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-start-to-move" data-search="Vehicle start to move The Vehicle starts actual travel. begin vehicle.start_to_move event
     ...
 end Vehicle, print to log Ignores the internal near-zero wake probe. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-start-to-move">Vehicle start to move</a></h3><dl><dt>Purpose</dt><dd>The Vehicle starts actual travel.</dd><dt>Syntax</dt><dd><pre>begin vehicle.start_to_move event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.start_to_move event
     print &quot;Vehicle start to move&quot; to log
-end</pre></dd><dt>Notes</dt><dd>Ignores the internal near-zero wake probe. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-job-finished" data-search="Vehicle job finished A physical ScheduleJob reaches its completed handoff. begin vehicle.job_finished event
+end</pre></dd><dt>Notes</dt><dd>Ignores the internal near-zero wake probe. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-job-finished" data-search="Vehicle job finished A physical ScheduleJob reaches its completed handoff. begin vehicle.job_finished event
     ...
 end Vehicle, print to log Fires after setdown dwell. OHT: actor is the completed ScheduleJob (this Vehicle is its Vehicle). AMR / AGV: actor is the carrying Vehicle. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-job-finished">Vehicle job finished</a></h3><dl><dt>Purpose</dt><dd>A physical ScheduleJob reaches its completed handoff.</dd><dt>Syntax</dt><dd><pre>begin vehicle.job_finished event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_finished event
     print &quot;Vehicle job finished&quot; to log
-end</pre></dd><dt>Notes</dt><dd>Fires after setdown dwell. OHT: actor is the completed ScheduleJob (this Vehicle is its Vehicle). AMR / AGV: actor is the carrying Vehicle. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-job-selection" data-search="Vehicle job selection A live ScheduleJob becomes selected. begin vehicle.job_selection event
+end</pre></dd><dt>Notes</dt><dd>Fires after setdown dwell. OHT: actor is the completed ScheduleJob (this Vehicle is its Vehicle). AMR / AGV: actor is the carrying Vehicle. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-job-selection" data-search="Vehicle job selection A live ScheduleJob becomes selected. begin vehicle.job_selection event
     ...
 end Vehicle, print to log OHT: actor is the selected ScheduleJob; unchanged selection does not re-fire. AMR / AGV: actor is the Vehicle the Job was assigned to. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-job-selection">Vehicle job selection</a></h3><dl><dt>Purpose</dt><dd>A live ScheduleJob becomes selected.</dd><dt>Syntax</dt><dd><pre>begin vehicle.job_selection event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_selection event
     print &quot;Vehicle job selection&quot; to log
-end</pre></dd><dt>Notes</dt><dd>OHT: actor is the selected ScheduleJob; unchanged selection does not re-fire. AMR / AGV: actor is the Vehicle the Job was assigned to. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-decelerate-to-destination" data-search="Vehicle decelerate to destination The Vehicle reaches the final prepared travel span. begin vehicle.decelerate_to_destination event
+end</pre></dd><dt>Notes</dt><dd>OHT: actor is the selected ScheduleJob; unchanged selection does not re-fire. AMR / AGV: actor is the Vehicle the Job was assigned to. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-decelerate-to-destination" data-search="Vehicle decelerate to destination The Vehicle reaches the final prepared travel span. begin vehicle.decelerate_to_destination event
     ...
 end Vehicle, print to log Fires on actual movement in the final span. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-decelerate-to-destination">Vehicle decelerate to destination</a></h3><dl><dt>Purpose</dt><dd>The Vehicle reaches the final prepared travel span.</dd><dt>Syntax</dt><dd><pre>begin vehicle.decelerate_to_destination event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.decelerate_to_destination event
     print &quot;Vehicle decelerate to destination&quot; to log
-end</pre></dd><dt>Notes</dt><dd>Fires on actual movement in the final span. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-arrived-at-station" data-search="Vehicle arrived at station The Vehicle reaches its pickup or setdown Station. begin vehicle.arrived_at_station event
+end</pre></dd><dt>Notes</dt><dd>Fires on actual movement in the final span. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-arrived-at-station" data-search="Vehicle arrived at station The Vehicle reaches its pickup or setdown Station. begin vehicle.arrived_at_station event
     ...
 end Vehicle, print to log Fires once at the arrival boundary before the pickup/setdown event. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-arrived-at-station">Vehicle arrived at station</a></h3><dl><dt>Purpose</dt><dd>The Vehicle reaches its pickup or setdown Station.</dd><dt>Syntax</dt><dd><pre>begin vehicle.arrived_at_station event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.arrived_at_station event
     print &quot;Vehicle arrived at station&quot; to log
-end</pre></dd><dt>Notes</dt><dd>Fires once at the arrival boundary before the pickup/setdown event. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-job-assigned" data-search="Vehicle job assigned An idle OHT begins its next Job or explicit travel. begin vehicle.job_assigned event
+end</pre></dd><dt>Notes</dt><dd>Fires once at the arrival boundary before the pickup/setdown event. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-job-assigned" data-search="Vehicle job assigned An idle OHT begins its next Job or explicit travel. begin vehicle.job_assigned event
     ...
 end Vehicle, print to log 2026-10-17: fires on Idle-to-travel/Pickup transition; actor is the assigned Vehicle. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-job-assigned">Vehicle job assigned</a></h3><dl><dt>Purpose</dt><dd>An idle OHT begins its next Job or explicit travel.</dd><dt>Syntax</dt><dd><pre>begin vehicle.job_assigned event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.job_assigned event
     print &quot;Vehicle job assigned&quot; to log
-end</pre></dd><dt>Notes</dt><dd>2026-10-17: fires on Idle-to-travel/Pickup transition; actor is the assigned Vehicle. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-passing-station" data-search="Vehicle passing station The OHT passes a Station on its route. begin vehicle.passing_station event
+end</pre></dd><dt>Notes</dt><dd>2026-10-17: fires on Idle-to-travel/Pickup transition; actor is the assigned Vehicle. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-passing-station" data-search="Vehicle passing station The OHT passes a Station on its route. begin vehicle.passing_station event
     ...
 end Vehicle, print to log 2026-10-17: fires for each physically crossed Station, excluding departure; no fleet-wide polling. The engine uses an internal callback key; write the Vehicle event header in new GRS models. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT."><h3><a href="#vehicle-passing-station">Vehicle passing station</a></h3><dl><dt>Purpose</dt><dd>The OHT passes a Station on its route.</dd><dt>Syntax</dt><dd><pre>begin vehicle.passing_station event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.passing_station event
     print &quot;Vehicle passing station&quot; to log
-end</pre></dd><dt>Notes</dt><dd>2026-10-17: fires for each physically crossed Station, excluding departure; no fleet-wide polling. The engine uses an internal callback key; write the Vehicle event header in new GRS models. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-destination-change" data-search="Vehicle destination change The OHT starts a new travel leg toward its destination. begin vehicle.destination_change event
+end</pre></dd><dt>Notes</dt><dd>2026-10-17: fires for each physically crossed Station, excluding departure; no fleet-wide polling. The engine uses an internal callback key; write the Vehicle event header in new GRS models. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-destination-change" data-search="Vehicle destination change The OHT starts a new travel leg toward its destination. begin vehicle.destination_change event
     ...
 end Vehicle, print to log 2026-10-17: fires at travel-leg start (initial travel or post-pickup delivery), up to twice per Job. The engine uses an internal callback key; write the Vehicle event header in new GRS models."><h3><a href="#vehicle-destination-change">Vehicle destination change</a></h3><dl><dt>Purpose</dt><dd>The OHT starts a new travel leg toward its destination.</dd><dt>Syntax</dt><dd><pre>begin vehicle.destination_change event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.destination_change event
     print &quot;Vehicle destination change&quot; to log
-end</pre></dd><dt>Notes</dt><dd>2026-10-17: fires at travel-leg start (initial travel or post-pickup delivery), up to twice per Job. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article><article class="topic" id="vehicle-oht-agv-amr-differences" data-search="Vehicle OHT / AGV / AMR differences The vehicle.&lt;event_name&gt; header is the only spelling: there are no separate Def_OHT / Def_AGV / Def_AMR headers. It works in OHT, AGV (AMR Core Fixed Path) and AMR modules with the same 12 event names. begin vehicle.&lt;event_name&gt; event
+end</pre></dd><dt>Notes</dt><dd>2026-10-17: fires at travel-leg start (initial travel or post-pickup delivery), up to twice per Job. The engine uses an internal callback key; write the Vehicle event header in new GRS models.</dd><dt>Related</dt><dd>Vehicle, print to log</dd></dl></article>
+<article class="topic" id="vehicle-oht-agv-amr-differences" data-search="Vehicle OHT / AGV / AMR differences The vehicle.&lt;event_name&gt; header is the only spelling: there are no separate Def_OHT / Def_AGV / Def_AMR headers. It works in OHT, AGV (AMR Core Fixed Path) and AMR modules with the same 12 event names. begin vehicle.&lt;event_name&gt; event
     ...
 end Vehicle, AMR, AGV, OHT, GRS Events Observation is enabled only for events you implement and never changes physics. This Vehicle is the actor Vehicle. passing station radius for AMR / AGV is max(250 mm, body radius); vehicle.passing_station_name reads the station just passed. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT. for each ... in Vehicle is OHT only: an AMR / AGV module that uses it is rejected before the run."><h3><a href="#vehicle-oht-agv-amr-differences">Vehicle OHT / AGV / AMR differences</a></h3><dl><dt>Purpose</dt><dd>The vehicle.&lt;event_name&gt; header is the only spelling: there are no separate Def_OHT / Def_AGV / Def_AMR headers. It works in OHT, AGV (AMR Core Fixed Path) and AMR modules with the same 12 event names.</dd><dt>Syntax</dt><dd><pre>begin vehicle.&lt;event_name&gt; event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.passing_station event
     print &quot;passing &quot;, vehicle.passing_station_name to log
-end</pre></dd><dt>Notes</dt><dd>Observation is enabled only for events you implement and never changes physics. This Vehicle is the actor Vehicle. passing station radius for AMR / AGV is max(250 mm, body radius); vehicle.passing_station_name reads the station just passed. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT. for each ... in Vehicle is OHT only: an AMR / AGV module that uses it is rejected before the run.</dd><dt>Related</dt><dd>Vehicle, AMR, AGV, OHT, GRS Events</dd></dl></article><article class="topic" id="humanoid-event-syntax" data-search="Humanoid event syntax Humanoid uses the same 12 event names (begin humanoid.pickup event, ...). Job means humanoid_transfer; pickup/setdown fire when humanoid_pick/humanoid_place start. begin humanoid.&lt;event_name&gt; event
+end</pre></dd><dt>Notes</dt><dd>Observation is enabled only for events you implement and never changes physics. This Vehicle is the actor Vehicle. passing station radius for AMR / AGV is max(250 mm, body radius); vehicle.passing_station_name reads the station just passed. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT. for each ... in Vehicle is OHT only: an AMR / AGV module that uses it is rejected before the run.</dd><dt>Related</dt><dd>Vehicle, AMR, AGV, OHT, GRS Events</dd></dl></article>
+<article class="topic" id="amr-agv-battery-low" data-search="AMR / AGV battery low Fires at the downward crossing of the low battery threshold. begin vehicle.battery_low event
+    ...
+end amr_battery, amr_charge, vehicle.battery AMR / AGV only. Optional GRS observer; physical charging is controlled by the Core. Charger Stations require AMR_CHARGER or AGV_CHARGER text layers."><h3><a href="#amr-agv-battery-low">AMR / AGV battery low</a></h3><dl><dt>Purpose</dt><dd>Fires at the downward crossing of the low battery threshold.</dd><dt>Syntax</dt><dd><pre>begin vehicle.battery_low event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.battery_low event
+    print &quot;low&quot;, vehicle.battery to log
+    call amr_charge()
+end</pre></dd><dt>Notes</dt><dd>AMR / AGV only. Optional GRS observer; physical charging is controlled by the Core. Charger Stations require AMR_CHARGER or AGV_CHARGER text layers.</dd><dt>Related</dt><dd>amr_battery, amr_charge, vehicle.battery</dd></dl></article>
+<article class="topic" id="amr-agv-battery-critical" data-search="AMR / AGV battery critical Fires at the downward crossing of the critical battery threshold. begin vehicle.battery_critical event
+    ...
+end amr_battery, vehicle.battery AMR / AGV only. Time is interpolated inside the control step."><h3><a href="#amr-agv-battery-critical">AMR / AGV battery critical</a></h3><dl><dt>Purpose</dt><dd>Fires at the downward crossing of the critical battery threshold.</dd><dt>Syntax</dt><dd><pre>begin vehicle.battery_critical event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.battery_critical event
+    print &quot;critical&quot; to log
+end</pre></dd><dt>Notes</dt><dd>AMR / AGV only. Time is interpolated inside the control step.</dd><dt>Related</dt><dd>amr_battery, vehicle.battery</dd></dl></article>
+<article class="topic" id="amr-agv-battery-depleted" data-search="AMR / AGV battery depleted Fires at zero percent when the Vehicle becomes Disabled. begin vehicle.battery_depleted event
+    ...
+end amr_set_battery, vehicle.battery A Disabled Vehicle cannot be revived with amr_set_battery."><h3><a href="#amr-agv-battery-depleted">AMR / AGV battery depleted</a></h3><dl><dt>Purpose</dt><dd>Fires at zero percent when the Vehicle becomes Disabled.</dd><dt>Syntax</dt><dd><pre>begin vehicle.battery_depleted event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.battery_depleted event
+    print &quot;depleted&quot; to log
+end</pre></dd><dt>Notes</dt><dd>A Disabled Vehicle cannot be revived with amr_set_battery.</dd><dt>Related</dt><dd>amr_set_battery, vehicle.battery</dd></dl></article>
+<article class="topic" id="amr-agv-charge-start" data-search="AMR / AGV charge start Fires upon arrival and entry into Charging at a Charger Station. begin vehicle.charge_start event
+    ...
+end amr_charger_power, amr_charge The DXF Station text layer must be AMR_CHARGER or AGV_CHARGER; name alone does not create a charger."><h3><a href="#amr-agv-charge-start">AMR / AGV charge start</a></h3><dl><dt>Purpose</dt><dd>Fires upon arrival and entry into Charging at a Charger Station.</dd><dt>Syntax</dt><dd><pre>begin vehicle.charge_start event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.charge_start event
+    print &quot;charging started&quot; to log
+end</pre></dd><dt>Notes</dt><dd>The DXF Station text layer must be AMR_CHARGER or AGV_CHARGER; name alone does not create a charger.</dd><dt>Related</dt><dd>amr_charger_power, amr_charge</dd></dl></article>
+<article class="topic" id="amr-agv-charge-complete" data-search="AMR / AGV charge complete Fires at the configured charged percentage threshold. begin vehicle.charge_complete event
+    ...
+end amr_battery, amr_charge AMR / AGV only. The Vehicle returns to the normal dispatch flow."><h3><a href="#amr-agv-charge-complete">AMR / AGV charge complete</a></h3><dl><dt>Purpose</dt><dd>Fires at the configured charged percentage threshold.</dd><dt>Syntax</dt><dd><pre>begin vehicle.charge_complete event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin vehicle.charge_complete event
+    print &quot;charged&quot;, vehicle.battery to log
+end</pre></dd><dt>Notes</dt><dd>AMR / AGV only. The Vehicle returns to the normal dispatch flow.</dd><dt>Related</dt><dd>amr_battery, amr_charge</dd></dl></article>
+<article class="topic" id="model-run" data-search="model.run model.run runs once per OHT module at t=0 after all Init and ASRS.init handlers finish. wait for is allowed for simulation-time Job creation; no per-vehicle polling is introduced. begin model.run event
+    ...
+end create job, Global Init / default OHT AMR Humanoid, Init events Setting both vi_AMR = 0 and vi_Humanoid = 0 in model.init makes an OHT-only Global Init: one OHT module is created per OHT rail Level, vi_OHT is the vehicle count of each Level and vi_Level (1, 2, ...) tells the Level to each module. Global Init vehicle.init is once per Level (vi_Level available) and cannot wait; Native OHT/AMR vehicle.init is per vehicle. In OHT-only Global Init, separate per-vehicle vehicle.init declarations are unsupported: exactly one vehicle.init is required across all sources. model.run runs once per OHT module and allows wait; the scheduler wakes it without polling. Declaring model.run in a non-OHT module is rejected with GRS_MODEL_RUN_OWNER. For external From-To use open &quot;C:/GigaRoute/fromto/fromto_L1.txt&quot; for reading save as vf_FromTo (L2 on the second Level)."><h3><a href="#model-run">model.run</a></h3><dl><dt>Purpose</dt><dd>model.run runs once per OHT module at t=0 after all Init and ASRS.init handlers finish. wait for is allowed for simulation-time Job creation; no per-vehicle polling is introduced.</dd><dt>Syntax</dt><dd><pre>begin model.run event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin model.init event
+    set vi_OHT = 10
+    set vi_AMR = 0
+    set vi_Humanoid = 0
+end
+begin vehicle.init event
+    vs_From(1) = &quot;OHT_ST_01&quot;
+    vs_To(1) = &quot;OHT_ST_02&quot;
+    vi_Flows = 1
+end
+begin model.run event
+    vi_Made = 0
+    while vi_Made &lt; 6 do begin
+        create job from vs_From(1) to vs_To(1)
+        inc vi_Made by 1
+        wait for 5 sec
+    end
+    print &quot;made &quot;, vi_Made to log
+end</pre></dd><dt>Notes</dt><dd>Setting both vi_AMR = 0 and vi_Humanoid = 0 in model.init makes an OHT-only Global Init: one OHT module is created per OHT rail Level, vi_OHT is the vehicle count of each Level and vi_Level (1, 2, ...) tells the Level to each module. Global Init vehicle.init is once per Level (vi_Level available) and cannot wait; Native OHT/AMR vehicle.init is per vehicle. In OHT-only Global Init, separate per-vehicle vehicle.init declarations are unsupported: exactly one vehicle.init is required across all sources. model.run runs once per OHT module and allows wait; the scheduler wakes it without polling. Declaring model.run in a non-OHT module is rejected with GRS_MODEL_RUN_OWNER. For external From-To use open &quot;C:/GigaRoute/fromto/fromto_L1.txt&quot; for reading save as vf_FromTo (L2 on the second Level).</dd><dt>Related</dt><dd>create job, Global Init / default OHT AMR Humanoid, Init events</dd></dl></article>
+<article class="topic" id="humanoid-event-syntax" data-search="Humanoid event syntax Humanoid uses the same 12 event names (begin humanoid.pickup event, ...). Job means humanoid_transfer; pickup/setdown fire when humanoid_pick/humanoid_place start. begin humanoid.&lt;event_name&gt; event
     ...
 end Humanoid, GRS Events this Humanoid is humanoid_self(); humanoid_event_place() reads the place just passed (within 400 mm) inside passing station. resume to drive occurs only in live walking. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT."><h3><a href="#humanoid-event-syntax">Humanoid event syntax</a></h3><dl><dt>Purpose</dt><dd>Humanoid uses the same 12 event names (begin humanoid.pickup event, ...). Job means humanoid_transfer; pickup/setdown fire when humanoid_pick/humanoid_place start.</dd><dt>Syntax</dt><dd><pre>begin humanoid.&lt;event_name&gt; event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin humanoid.job_finished event
     print &quot;done &quot;, this Humanoid to log
-end</pre></dd><dt>Notes</dt><dd>this Humanoid is humanoid_self(); humanoid_event_place() reads the place just passed (within 400 mm) inside passing station. resume to drive occurs only in live walking. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT.</dd><dt>Related</dt><dd>Humanoid, GRS Events</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
+end</pre></dd><dt>Notes</dt><dd>this Humanoid is humanoid_self(); humanoid_event_place() reads the place just passed (within 400 mm) inside passing station. resume to drive occurs only in live walking. wait is not allowed inside a passing station event (the vehicle is moving through the Station): compile error GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT.</dd><dt>Related</dt><dd>Humanoid, GRS Events</dd></dl></article>
+<article class="topic" id="asrs-init" data-search="ASRS init Initializes the physical ASRS stocker before normal model.init work. begin ASRS.init event
+    ...
+end Init events, ASRS Stocker setup Optional callback invoked once per ASRS-enabled OHT module at t=0; do not wait or block in this synchronous event. Configure Shelf and Port Lane state here before requesting outbound."><h3><a href="#asrs-init">ASRS init</a></h3><dl><dt>Purpose</dt><dd>Initializes the physical ASRS stocker before normal model.init work.</dd><dt>Syntax</dt><dd><pre>begin ASRS.init event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    print &quot;ASRS ready&quot; to log
+end</pre></dd><dt>Notes</dt><dd>Optional callback invoked once per ASRS-enabled OHT module at t=0; do not wait or block in this synchronous event. Configure Shelf and Port Lane state here before requesting outbound.</dd><dt>Related</dt><dd>Init events, ASRS Stocker setup</dd></dl></article>
+<article class="topic" id="asrs-crane-events" data-search="ASRS crane events Observes ten physical Crane phase and lifecycle boundaries. begin asrs.job_assigned event
+begin asrs.start_to_move event
+begin asrs.arrived_at_position event
+begin asrs.pickup event
+begin asrs.pickup_complete event
+begin asrs.setdown event
+begin asrs.setdown_complete event
+begin asrs.job_finished event
+begin asrs.destination_change event
+begin asrs.speed_change event ASRS init, ASRS/OHT handoff Each listed name is a separate event declaration with its own begin ... event / end block. Idle and waiting are not available as ASRS events. Events reflect actual Core transitions; they do not introduce polling."><h3><a href="#asrs-crane-events">ASRS crane events</a></h3><dl><dt>Purpose</dt><dd>Observes ten physical Crane phase and lifecycle boundaries.</dd><dt>Syntax</dt><dd><pre>begin asrs.job_assigned event
+begin asrs.start_to_move event
+begin asrs.arrived_at_position event
+begin asrs.pickup event
+begin asrs.pickup_complete event
+begin asrs.setdown event
+begin asrs.setdown_complete event
+begin asrs.job_finished event
+begin asrs.destination_change event
+begin asrs.speed_change event</pre></dd><dt>Example</dt><dd><pre>begin asrs.job_assigned event
+    print &quot;crane assigned&quot; to log
+end</pre></dd><dt>Notes</dt><dd>Each listed name is a separate event declaration with its own begin ... event / end block. Idle and waiting are not available as ASRS events. Events reflect actual Core transitions; they do not introduce polling.</dd><dt>Related</dt><dd>ASRS init, ASRS/OHT handoff</dd></dl></article>
+<article class="topic" id="asrs-oht-handoff" data-search="ASRS/OHT handoff Observes acceptance of OHT Setdown by ASRS. begin asrs.oht_setdown_accepted event
+    ...
+end ASRS crane events, ASRS Port Lanes Emitted on physical inbound Lane acceptance, external handoff or successful out-buffer cell storage after OHT Setdown. This is the eleventh supported ASRS event."><h3><a href="#asrs-oht-handoff">ASRS/OHT handoff</a></h3><dl><dt>Purpose</dt><dd>Observes acceptance of OHT Setdown by ASRS.</dd><dt>Syntax</dt><dd><pre>begin asrs.oht_setdown_accepted event
+    ...
+end</pre></dd><dt>Example</dt><dd><pre>begin asrs.oht_setdown_accepted event
+    print &quot;ASRS accepted&quot; to log
+end</pre></dd><dt>Notes</dt><dd>Emitted on physical inbound Lane acceptance, external handoff or successful out-buffer cell storage after OHT Setdown. This is the eleventh supported ASRS event.</dd><dt>Related</dt><dd>ASRS crane events, ASRS Port Lanes</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
 </body>
 </html>

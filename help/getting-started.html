@@ -16,12 +16,27 @@
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
 <script src="/site-nav.js"></script>
-<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Getting Started</p><h1>Getting Started</h1><p class="lead">3 GRS reference entries.</p><article class="topic" id="grs-file" data-search="GRS file Simulation Studio Model Logic source file. *.grs Init events, Vehicle event syntax, if / else, while, print to log GRS uses UTF-8 text. 2026-10-20: GRS was reduced to a minimal surface ahead of a full redesign. Supported: init events, model.snap, the 12 Vehicle events, if / else, while / for each, set / inc / dec, attributes, + - * / %, print ... to log, and all Humanoid events/functions. Anything else is rejected at Compile with GRS_REMOVED_SYNTAX."><h3><a href="#grs-file">GRS file</a></h3><dl><dt>Purpose</dt><dd>Simulation Studio Model Logic source file.</dd><dt>Syntax</dt><dd><pre>*.grs</pre></dd><dt>Example</dt><dd><pre>begin model.init event
+<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Getting Started</p><h1>Getting Started</h1><p class="lead">3 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="grs-file" data-search="GRS file Simulation Studio Model Logic source file. *.grs Init events, Vehicle event syntax, if / else, while, print to log GRS is UTF-8 source compiled against the current frontend allowlist. Implemented: model.init/snap/run, vehicle.init, AMR.init, Humanoid.init, ASRS.init, 12 Vehicle events plus five battery events, 11 ASRS events, Humanoid events, if / else if / else, while / for each, set/inc/dec, attributes, time/numeric/string expressions, print ... to log, create job, send to die, move from buffer, event-count settings, create()/clone(), ASRS_* and supported AMR/Path/Humanoid functions, sim_time(), read-only open/read/eof, and arrays. Other actions are rejected at Compile (GRS_REMOVED_SYNTAX). Unimplemented reserved AutoMod-compatible Vehicle/Load attributes return null on read and reject set/inc/dec with false (one diagnostic per name). An explicit Studio Attribute Owner declaration permits the name on OHT; AMR currently has no declared-owner override."><h3><a href="#grs-file">GRS file</a></h3><dl><dt>Purpose</dt><dd>Simulation Studio Model Logic source file.</dd><dt>Syntax</dt><dd><pre>*.grs</pre></dd><dt>Example</dt><dd><pre>begin model.init event
     print &quot;ready&quot; to log
-end</pre></dd><dt>Notes</dt><dd>GRS uses UTF-8 text. 2026-10-20: GRS was reduced to a minimal surface ahead of a full redesign. Supported: init events, model.snap, the 12 Vehicle events, if / else, while / for each, set / inc / dec, attributes, + - * / %, print ... to log, and all Humanoid events/functions. Anything else is rejected at Compile with GRS_REMOVED_SYNTAX.</dd><dt>Related</dt><dd>Init events, Vehicle event syntax, if / else, while, print to log</dd></dl></article><article class="topic" id="init-events" data-search="Init events Runs once at simulation time zero to initialize model values. begin model.init event
+end</pre></dd><dt>Notes</dt><dd>GRS is UTF-8 source compiled against the current frontend allowlist. Implemented: model.init/snap/run, vehicle.init, AMR.init, Humanoid.init, ASRS.init, 12 Vehicle events plus five battery events, 11 ASRS events, Humanoid events, if / else if / else, while / for each, set/inc/dec, attributes, time/numeric/string expressions, print ... to log, create job, send to die, move from buffer, event-count settings, create()/clone(), ASRS_* and supported AMR/Path/Humanoid functions, sim_time(), read-only open/read/eof, and arrays. Other actions are rejected at Compile (GRS_REMOVED_SYNTAX). Unimplemented reserved AutoMod-compatible Vehicle/Load attributes return null on read and reject set/inc/dec with false (one diagnostic per name). An explicit Studio Attribute Owner declaration permits the name on OHT; AMR currently has no declared-owner override.</dd><dt>Related</dt><dd>Init events, Vehicle event syntax, if / else, while, print to log</dd></dl></article>
+<article class="topic" id="init-events" data-search="Init events Runs once at simulation time zero to initialize model values. begin model.init event
     ...
 end
-begin OHT.init event
+begin vehicle.init event
+    ...
+end
+begin AMR.init event
+    ...
+end
+begin Humanoid.init event
+    ...
+end
+begin ASRS.init event
+    ...
+end Global Init, ASRS init, set, print to log model.init runs once per model. Global Init vehicle.init runs once per OHT Level (vi_Level is available; wait is forbidden); native OHT/AMR vehicle.init remains per vehicle. AMR.init and Humanoid.init keep their existing behavior. ASRS.init is the optional synchronous ASRS/OHT initialization callback (no wait); it runs before normal model.init work."><h3><a href="#init-events">Init events</a></h3><dl><dt>Purpose</dt><dd>Runs once at simulation time zero to initialize model values.</dd><dt>Syntax</dt><dd><pre>begin model.init event
+    ...
+end
+begin vehicle.init event
     ...
 end
 begin AMR.init event
@@ -29,25 +44,18 @@ begin AMR.init event
 end
 begin Humanoid.init event
     ...
-end Global Init, set, print to log model.init runs once per model. OHT.init / AMR.init / Humanoid.init are the typed initializers used by Global Init."><h3><a href="#init-events">Init events</a></h3><dl><dt>Purpose</dt><dd>Runs once at simulation time zero to initialize model values.</dd><dt>Syntax</dt><dd><pre>begin model.init event
-    ...
 end
-begin OHT.init event
-    ...
-end
-begin AMR.init event
-    ...
-end
-begin Humanoid.init event
+begin ASRS.init event
     ...
 end</pre></dd><dt>Example</dt><dd><pre>begin model.init event
     set count = 0
     print &quot;model ready&quot; to log
-end</pre></dd><dt>Notes</dt><dd>model.init runs once per model. OHT.init / AMR.init / Humanoid.init are the typed initializers used by Global Init.</dd><dt>Related</dt><dd>Global Init, set, print to log</dd></dl></article><article class="topic" id="global-init-default-oht-amr-humanoid" data-search="Global Init / default OHT AMR Humanoid Create the default OHT, AMR and Humanoid counts directly from one global initialization event. begin model.init event
+end</pre></dd><dt>Notes</dt><dd>model.init runs once per model. Global Init vehicle.init runs once per OHT Level (vi_Level is available; wait is forbidden); native OHT/AMR vehicle.init remains per vehicle. AMR.init and Humanoid.init keep their existing behavior. ASRS.init is the optional synchronous ASRS/OHT initialization callback (no wait); it runs before normal model.init work.</dd><dt>Related</dt><dd>Global Init, ASRS init, set, print to log</dd></dl></article>
+<article class="topic" id="global-init-default-oht-amr-humanoid" data-search="Global Init / default OHT AMR Humanoid Create the default OHT, AMR and Humanoid counts directly from one global initialization event. begin model.init event
     vi_OHT = 10
     vi_Humanoid = 3
     vi_AMR = 3
-end model.init, OHT.init, AMR.init, Humanoid.init, print to log New global-init script has exactly one model.init with three positive integer vi_* values and these three typed events. At Compile the already-placed drawing supplies one OHT rail Level and one AMR floor Level (each with two distinct Stations); scripted Job Source is used with no synthetic traffic. Existing C++ Core creates vi_OHT/vi_AMR vehicles. Three-dimensional default humanoids are created at a floor Station. The typed init events run once at simulation time zero and print to the Studio message log. Other legacy and previously declared auto-bound scripts retain their existing behavior. All five previous helper initializers are NOT required for this opt-in."><h3><a href="#global-init-default-oht-amr-humanoid">Global Init / default OHT AMR Humanoid</a></h3><dl><dt>Purpose</dt><dd>Create the default OHT, AMR and Humanoid counts directly from one global initialization event.</dd><dt>Syntax</dt><dd><pre>begin model.init event
+end model.init, vehicle.init, AMR.init, Humanoid.init, print to log Mixed OHT/AMR/Humanoid Global Init uses one model.init with three positive integer vi_* counts and typed init events. OHT-only Global Init instead permits vi_OHT &gt; 0 with vi_AMR = 0 and vi_Humanoid = 0, and has exactly one vehicle.init across sources. At Compile the already-placed drawing supplies one OHT rail Level and one AMR floor Level (each with two distinct Stations); scripted Job Source is used with no synthetic traffic. Existing C++ Core creates vi_OHT/vi_AMR vehicles. Three-dimensional default humanoids are created at a floor Station. The typed init events run once at simulation time zero and print to the Studio message log. Other legacy and previously declared auto-bound scripts retain their existing behavior. All five previous helper initializers are NOT required for this opt-in."><h3><a href="#global-init-default-oht-amr-humanoid">Global Init / default OHT AMR Humanoid</a></h3><dl><dt>Purpose</dt><dd>Create the default OHT, AMR and Humanoid counts directly from one global initialization event.</dd><dt>Syntax</dt><dd><pre>begin model.init event
     vi_OHT = 10
     vi_Humanoid = 3
     vi_AMR = 3
@@ -56,7 +64,7 @@ end</pre></dd><dt>Example</dt><dd><pre>begin model.init event
     vi_Humanoid = 3
     vi_AMR = 3
 end
-begin OHT.init event
+begin vehicle.init event
     set i = 0
     while i &lt; vi_OHT
     begin
@@ -79,6 +87,6 @@ begin AMR.init event
         inc i by 1
         print &quot;AMR&quot;, i, &quot; is initialized&quot; to log
     end
-end</pre></dd><dt>Notes</dt><dd>New global-init script has exactly one model.init with three positive integer vi_* values and these three typed events. At Compile the already-placed drawing supplies one OHT rail Level and one AMR floor Level (each with two distinct Stations); scripted Job Source is used with no synthetic traffic. Existing C++ Core creates vi_OHT/vi_AMR vehicles. Three-dimensional default humanoids are created at a floor Station. The typed init events run once at simulation time zero and print to the Studio message log. Other legacy and previously declared auto-bound scripts retain their existing behavior. All five previous helper initializers are NOT required for this opt-in.</dd><dt>Related</dt><dd>model.init, OHT.init, AMR.init, Humanoid.init, print to log</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
+end</pre></dd><dt>Notes</dt><dd>Mixed OHT/AMR/Humanoid Global Init uses one model.init with three positive integer vi_* counts and typed init events. OHT-only Global Init instead permits vi_OHT &gt; 0 with vi_AMR = 0 and vi_Humanoid = 0, and has exactly one vehicle.init across sources. At Compile the already-placed drawing supplies one OHT rail Level and one AMR floor Level (each with two distinct Stations); scripted Job Source is used with no synthetic traffic. Existing C++ Core creates vi_OHT/vi_AMR vehicles. Three-dimensional default humanoids are created at a floor Station. The typed init events run once at simulation time zero and print to the Studio message log. Other legacy and previously declared auto-bound scripts retain their existing behavior. All five previous helper initializers are NOT required for this opt-in.</dd><dt>Related</dt><dd>model.init, vehicle.init, AMR.init, Humanoid.init, print to log</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
 </body>
 </html>

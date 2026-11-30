@@ -37,7 +37,7 @@
     "Math": "수학",
     "Collections": "컬렉션",
     "Text / Conversion": "텍스트 / 변환",
-    "File I/O": "파일 입출력",
+    "File I/O": "파일 읽기",
     "Simulation": "시뮬레이션",
     "ASRS": "ASRS",
     "Conveyor": "Conveyor",
@@ -65,7 +65,13 @@
     "/help/syntax.md – complete reference in Markdown": "<a href=\"/help/syntax.md\">/help/syntax.md</a> – 전체 레퍼런스(Markdown)",
     "/help/reference.json – structured data (title, category, purpose, syntax, example, notes, related)": "<a href=\"/help/reference.json\">/help/reference.json</a> – 구조화된 데이터(title, category, purpose, syntax, example, notes, related)",
     "/llms.txt – index for language-model crawlers": "<a href=\"/llms.txt\">/llms.txt</a> – 언어 모델 크롤러용 색인",
-    "Examples marked compiler-checked were compiled with the GRS compiler front end. A successful compile does not guarantee that a model behaves as intended when run.": "<b>compiler-checked</b>로 표시된 예제는 GRS 컴파일러 프런트엔드로 컴파일했습니다. 컴파일에 성공했다고 해서 실행 시 모델이 의도대로 동작한다는 보장은 아닙니다."
+    "Examples marked compiler-checked were compiled with the GRS compiler front end. A successful compile does not guarantee that a model behaves as intended when run.": "<b>compiler-checked</b>로 표시된 예제는 GRS 컴파일러 프런트엔드로 컴파일했습니다. 컴파일에 성공했다고 해서 실행 시 모델이 의도대로 동작한다는 보장은 아닙니다.",
+    "GigaSim User Guide": "GigaSim 사용 설명서",
+    "ASRS Functions": "AS/RS 함수",
+    "AMR / AGV Functions": "AMR / AGV 함수",
+    "Path Functions": "경로 함수",
+    "Material Rotation Functions": "물류 회전 함수",
+    "Simulation Time": "시뮬레이션 시간"
   },
-  "generated": "2026-10-26"
+  "generated": "2026-11-29"
 }

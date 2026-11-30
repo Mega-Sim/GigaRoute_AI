@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ASRS Functions | GigaRoute AI Help</title>
+<meta name="description" content="GRS Help: ASRS Functions (6 entries).">
+<link rel="canonical" href="https://gigaroute.ai/help/asrs-functions.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" type="text/markdown" href="/help/syntax.md">
+<link rel="stylesheet" href="/help/help.css?v=20261013-3">
+<script src="/help/help.js?v=20261026-1" defer></script>
+<link rel="stylesheet" href="/site-nav.css?v=20261016-1">
+</head>
+<body>
+<header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
+<script src="/site-nav.js"></script>
+<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / ASRS Functions</p><h1>ASRS Functions</h1><p class="lead">6 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="asrs-stocker-setup" data-search="ASRS Stocker setup Initializes an ASRS-enabled OHT module and gives its Shelf IDs a stocker prefix. ASRS_Stocker_Initialize()
+ASRS_Set_Stocker_ID(&quot;STK_01&quot;)
+ASRS_Set_Rack(...) ASRS init, ASRS Shelf inventory All three actions are in the frontend ASRS allowlist. Use ASRS_Set_Stocker_ID before seeding Shelf inventory. ASRS_Set_Rack parameters depend on your configured rack; do not call it with placeholders."><h3><a href="#asrs-stocker-setup">ASRS Stocker setup</a></h3><dl><dt>Purpose</dt><dd>Initializes an ASRS-enabled OHT module and gives its Shelf IDs a stocker prefix.</dd><dt>Syntax</dt><dd><pre>ASRS_Stocker_Initialize()
+ASRS_Set_Stocker_ID(&quot;STK_01&quot;)
+ASRS_Set_Rack(...)</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    ASRS_Set_Stocker_ID(&quot;STK_01&quot;)
+end</pre></dd><dt>Notes</dt><dd>All three actions are in the frontend ASRS allowlist. Use ASRS_Set_Stocker_ID before seeding Shelf inventory. ASRS_Set_Rack parameters depend on your configured rack; do not call it with placeholders.</dd><dt>Related</dt><dd>ASRS init, ASRS Shelf inventory</dd></dl></article>
+<article class="topic" id="asrs-shelf-inventory" data-search="ASRS Shelf inventory Creates and queries the stocker&#x27;s existing shelf inventory. ASRS_Seed_Shelf_FOUP(load [, shelf_id])
+ASRS_Shelf_ID(aisle, x, y)
+ASRS_Shelf_Load(shelf_id) create / clone, ASRS Stocker setup The Shelf ID uses the configured stocker prefix and 1-based coordinates. A created Load is reused across OHT handoff; duplicate stocking and invalid handles are rejected. ASRS_Shelf_ID and ASRS_Shelf_Load are expression-position query callables."><h3><a href="#asrs-shelf-inventory">ASRS Shelf inventory</a></h3><dl><dt>Purpose</dt><dd>Creates and queries the stocker&#x27;s existing shelf inventory.</dd><dt>Syntax</dt><dd><pre>ASRS_Seed_Shelf_FOUP(load [, shelf_id])
+ASRS_Shelf_ID(aisle, x, y)
+ASRS_Shelf_Load(shelf_id)</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    set load_1 = create(&quot;FOUP&quot;)
+    ASRS_Seed_Shelf_FOUP(load_1)
+end</pre></dd><dt>Notes</dt><dd>The Shelf ID uses the configured stocker prefix and 1-based coordinates. A created Load is reused across OHT handoff; duplicate stocking and invalid handles are rejected. ASRS_Shelf_ID and ASRS_Shelf_Load are expression-position query callables.</dd><dt>Related</dt><dd>create / clone, ASRS Stocker setup</dd></dl></article>
+<article class="topic" id="asrs-port-lanes" data-search="ASRS Port Lanes Defines the stocker port connections and N-slot in/out transfer lanes. ASRS_Add_In_Port(...)
+ASRS_Add_Out_Port(...)
+ASRS_Add_In_Lane(station, slots)
+ASRS_Add_Out_Lane(station, slots)
+ASRS_Add_Bidirectional_Lane(station, slots, direction)
+ASRS_Set_Lane_Direction(lane, direction)
+ASRS_Set_Lane_Slot_Move_Seconds(lane, seconds) ASRS Stocker setup, ASRS lane queries Port Lane stations must exist in the physical model. Lane slot capacity is 1..64; bidirectional direction is &quot;in&quot; or &quot;out&quot;. Define Lanes after Stocker initialization and before outbound requests."><h3><a href="#asrs-port-lanes">ASRS Port Lanes</a></h3><dl><dt>Purpose</dt><dd>Defines the stocker port connections and N-slot in/out transfer lanes.</dd><dt>Syntax</dt><dd><pre>ASRS_Add_In_Port(...)
+ASRS_Add_Out_Port(...)
+ASRS_Add_In_Lane(station, slots)
+ASRS_Add_Out_Lane(station, slots)
+ASRS_Add_Bidirectional_Lane(station, slots, direction)
+ASRS_Set_Lane_Direction(lane, direction)
+ASRS_Set_Lane_Slot_Move_Seconds(lane, seconds)</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    ASRS_Add_Out_Lane(&quot;STK_OUT_1&quot;, 2)
+end</pre></dd><dt>Notes</dt><dd>Port Lane stations must exist in the physical model. Lane slot capacity is 1..64; bidirectional direction is &quot;in&quot; or &quot;out&quot;. Define Lanes after Stocker initialization and before outbound requests.</dd><dt>Related</dt><dd>ASRS Stocker setup, ASRS lane queries</dd></dl></article>
+<article class="topic" id="asrs-lane-queries" data-search="ASRS lane queries Reads physical Port Lane count or the Load at a specific lane slot, and configures output buffering. ASRS_Lane_Count()
+ASRS_Lane_Slot_Load(lane, slot)
+ASRS_Set_Out_Buffer(...) ASRS Port Lanes, ASRS capacity ASRS_Lane_Count and ASRS_Lane_Slot_Load are queries. ASRS_Set_Out_Buffer is a setup action. Valid Lane/slot indexing is based on the configured ASRS Port Lane model."><h3><a href="#asrs-lane-queries">ASRS lane queries</a></h3><dl><dt>Purpose</dt><dd>Reads physical Port Lane count or the Load at a specific lane slot, and configures output buffering.</dd><dt>Syntax</dt><dd><pre>ASRS_Lane_Count()
+ASRS_Lane_Slot_Load(lane, slot)
+ASRS_Set_Out_Buffer(...)</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    set lanes = ASRS_Lane_Count()
+    print lanes to log
+end</pre></dd><dt>Notes</dt><dd>ASRS_Lane_Count and ASRS_Lane_Slot_Load are queries. ASRS_Set_Out_Buffer is a setup action. Valid Lane/slot indexing is based on the configured ASRS Port Lane model.</dd><dt>Related</dt><dd>ASRS Port Lanes, ASRS capacity</dd></dl></article>
+<article class="topic" id="asrs-capacity" data-search="ASRS capacity Returns the current Stocker capacity, occupied shelf count, and free shelf count. ASRS_Capacity()
+ASRS_Occupied_Count()
+ASRS_Free_Count() ASRS Shelf inventory, ASRS init Use these as expressions, not as call statements that discard the values. Values reflect the currently initialized stocker."><h3><a href="#asrs-capacity">ASRS capacity</a></h3><dl><dt>Purpose</dt><dd>Returns the current Stocker capacity, occupied shelf count, and free shelf count.</dd><dt>Syntax</dt><dd><pre>ASRS_Capacity()
+ASRS_Occupied_Count()
+ASRS_Free_Count()</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    set free = ASRS_Free_Count()
+    print free to log
+end</pre></dd><dt>Notes</dt><dd>Use these as expressions, not as call statements that discard the values. Values reflect the currently initialized stocker.</dd><dt>Related</dt><dd>ASRS Shelf inventory, ASRS init</dd></dl></article>
+<article class="topic" id="asrs-outbound-request" data-search="ASRS outbound request Requests the next seeded Shelf FOUP to enter the outbound Crane/Port transfer flow. ASRS_Request_First_Outbound() ASRS Shelf inventory, ASRS Port Lanes Seed inventory and configure any Lanes before requesting outbound. This action queues physical transport and does not create a second clock."><h3><a href="#asrs-outbound-request">ASRS outbound request</a></h3><dl><dt>Purpose</dt><dd>Requests the next seeded Shelf FOUP to enter the outbound Crane/Port transfer flow.</dd><dt>Syntax</dt><dd><pre>ASRS_Request_First_Outbound()</pre></dd><dt>Example</dt><dd><pre>begin ASRS.init event
+    ASRS_Stocker_Initialize()
+    ASRS_Seed_Shelf_FOUP(101)
+    ASRS_Request_First_Outbound()
+end</pre></dd><dt>Notes</dt><dd>Seed inventory and configure any Lanes before requesting outbound. This action queues physical transport and does not create a second clock.</dd><dt>Related</dt><dd>ASRS Shelf inventory, ASRS Port Lanes</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
+</body>
+</html>

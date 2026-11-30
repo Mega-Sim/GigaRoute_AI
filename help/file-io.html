@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>File I/O | GigaRoute AI Help</title>
+<meta name="description" content="GRS Help: File I/O (2 entries).">
+<link rel="canonical" href="https://gigaroute.ai/help/file-io.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" type="text/markdown" href="/help/syntax.md">
+<link rel="stylesheet" href="/help/help.css?v=20261013-3">
+<script src="/help/help.js?v=20261026-1" defer></script>
+<link rel="stylesheet" href="/site-nav.css?v=20261016-1">
+</head>
+<body>
+<header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
+<script src="/site-nav.js"></script>
+<main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / File I/O</p><h1>File I/O</h1><p class="lead">2 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="open-for-reading" data-search="open for reading Opens an external read-only text file and stores its handle. open &quot;&lt;path&gt;&quot; for reading save as &lt;file_variable&gt; read by, eof Absolute paths can point outside the project; relative paths are resolved under Model Root (parent traversal rejected). Missing or &gt;64 MB files are rejected at runtime. GRS_SURFACE_FILE_OPEN_SYNTAX reports unsupported modes; write/close are not part of the user surface."><h3><a href="#open-for-reading">open for reading</a></h3><dl><dt>Purpose</dt><dd>Opens an external read-only text file and stores its handle.</dd><dt>Syntax</dt><dd><pre>open &quot;&lt;path&gt;&quot; for reading save as &lt;file_variable&gt;</pre></dd><dt>Example</dt><dd><pre>begin model.run event
+    open &quot;fromto.txt&quot; for reading save as vf
+    print vf to log
+end</pre></dd><dt>Notes</dt><dd>Absolute paths can point outside the project; relative paths are resolved under Model Root (parent traversal rejected). Missing or &gt;64 MB files are rejected at runtime. GRS_SURFACE_FILE_OPEN_SYNTAX reports unsupported modes; write/close are not part of the user surface.</dd><dt>Related</dt><dd>read by, eof</dd></dl></article>
+<article class="topic" id="read-by-eof" data-search="read by / eof Reads delimited fields from the last opened file; tests whether a File has more records. read &lt;a&gt;, &lt;b&gt; by &#x27;\t&#x27;
+&lt;file_variable&gt; &lt;&gt; eof
+&lt;file_variable&gt; = eof open for reading, while read by accepts a field separator and writes named variables; EOF comparison uses &lt;&gt; (not at EOF) or = (at EOF). Read-only file opening must occur before read in the same event. Incorrect surface forms produce GRS_SURFACE_FILE_READ_SYNTAX."><h3><a href="#read-by-eof">read by / eof</a></h3><dl><dt>Purpose</dt><dd>Reads delimited fields from the last opened file; tests whether a File has more records.</dd><dt>Syntax</dt><dd><pre>read &lt;a&gt;, &lt;b&gt; by &#x27;\t&#x27;
+&lt;file_variable&gt; &lt;&gt; eof
+&lt;file_variable&gt; = eof</pre></dd><dt>Example</dt><dd><pre>begin model.run event
+    open &quot;fromto.txt&quot; for reading save as vf
+    while vf &lt;&gt; eof do
+    begin
+        read from_station, to_station by &#x27;\t&#x27;
+        print from_station, to_station to log
+    end
+end</pre></dd><dt>Notes</dt><dd>read by accepts a field separator and writes named variables; EOF comparison uses &lt;&gt; (not at EOF) or = (at EOF). Read-only file opening must occur before read in the same event. Incorrect surface forms produce GRS_SURFACE_FILE_READ_SYNTAX.</dd><dt>Related</dt><dd>open for reading, while</dd></dl></article></div></main><footer><div class="wrap">GigaRoute AI Help &middot; GRS (GigaRoute Script) reference &middot; Machine-readable: <a href="/help/syntax.md">syntax.md</a>, <a href="/help/reference.json">reference.json</a>, <a href="/llms.txt">llms.txt</a></div></footer>
+</body>
+</html>

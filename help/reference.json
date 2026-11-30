@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated": "2026-10-26",
-  "count": 135,
+  "generated": "2026-11-29",
+  "count": 196,
   "language_basics": [],
   "entries": [
     {
@@ -12,7 +12,7 @@
       "syntax": "<number> sec | <number> min | <number> hour",
       "example": "begin model.init event\n    set pickupTime = 10 sec\n    set cycleTime = 2 hour + 30 min\n    set halfTime = cycleTime / 2\n    print cycleTime to log\nend",
       "example_status": "source",
-      "notes": "Time is different from Integer/Real. Time + Time and Time - Time yield Time; Time multiplied or divided by a number yields Time; Time / Time yields a ratio. Comparisons require two Time values. Logs render durations in seconds. Unit aliases sec/secs/second(s), min/mins/minute(s), hr/hrs/hour(s), day(s) are accepted. Plain numbers remain Integer/Real. Ordinary user-authored wait statements remain restricted by the current GRS syntax policy.",
+      "notes": "Time is different from Integer/Real. Time + Time and Time - Time yield Time; Time multiplied or divided by a number yields Time; Time / Time yields a ratio. Comparisons require two Time values. Logs render durations in seconds. Unit aliases sec/secs/second(s), min/mins/minute(s), hr/hrs/hour(s), day(s) are accepted. Plain numbers remain Integer/Real. Numeric wait for a Time is supported in model.run and humanoid.run; other Humanoid motion-completion waits are supported where the frontend allows them. Numeric wait in AMR.init or ordinary Vehicle events is rejected.",
       "related": "Variable, set, print to log"
     },
     {
@@ -23,7 +23,7 @@
       "syntax": "*.grs",
       "example": "begin model.init event\n    print \"ready\" to log\nend",
       "example_status": "source",
-      "notes": "GRS uses UTF-8 text. 2026-10-20: GRS was reduced to a minimal surface ahead of a full redesign. Supported: init events, model.snap, the 12 Vehicle events, if / else, while / for each, set / inc / dec, attributes, + - * / %, print ... to log, and all Humanoid events/functions. Anything else is rejected at Compile with GRS_REMOVED_SYNTAX.",
+      "notes": "GRS is UTF-8 source compiled against the current frontend allowlist. Implemented: model.init/snap/run, vehicle.init, AMR.init, Humanoid.init, ASRS.init, 12 Vehicle events plus five battery events, 11 ASRS events, Humanoid events, if / else if / else, while / for each, set/inc/dec, attributes, time/numeric/string expressions, print ... to log, create job, send to die, move from buffer, event-count settings, create()/clone(), ASRS_* and supported AMR/Path/Humanoid functions, sim_time(), read-only open/read/eof, and arrays. Other actions are rejected at Compile (GRS_REMOVED_SYNTAX). Unimplemented reserved AutoMod-compatible Vehicle/Load attributes return null on read and reject set/inc/dec with false (one diagnostic per name). An explicit Studio Attribute Owner declaration permits the name on OHT; AMR currently has no declared-owner override.",
       "related": "Init events, Vehicle event syntax, if / else, while, print to log"
     },
     {
@@ -34,7 +34,7 @@
       "syntax": "begin model.snap event\n    ...\nend",
       "example": "begin model.init event\n    set snapCount = 0\nend\nbegin model.snap event\n    inc snapCount by 1\n    print \"model snap\", snapCount to log\nend",
       "example_status": "source",
-      "notes": "The first event runs at simulation time 0 after Init. Thereafter one event runs for each successful forward ModelExecutionSession.advanceTo() call, after all physics modules finish. Re-reading the immutable snapshot, pausing, or advancing to the same time does not fire it again. Each module executes its own defined model.snap handler, if present. This is not triggered by Qt paint/repaint and it is not a request to save the project file. 'begin model snap event' is accepted as an alias. Normal GRS restrictions on wait and functions still apply.",
+      "notes": "The first event runs at simulation time 0 after Init. When Run Setting enables Snap Length, model.snap runs at each exact Snap Length multiple after all modules advance, including the final Snap. Without a Snap schedule, the legacy behavior remains one event per successful forward model time advancement call. Re-reading the immutable snapshot, pausing, or advancing to the same time does not fire it again. Each module executes its own defined model.snap handler, if present. This is not triggered by Qt paint/repaint and it is not a request to save the project file. 'begin model snap event' is accepted as an alias. Normal GRS restrictions on wait and functions still apply.",
       "related": "model.init, Time duration, print to log"
     },
     {
@@ -42,11 +42,11 @@
       "subcategory": "",
       "title": "Init events",
       "purpose": "Runs once at simulation time zero to initialize model values.",
-      "syntax": "begin model.init event\n    ...\nend\nbegin OHT.init event\n    ...\nend\nbegin AMR.init event\n    ...\nend\nbegin Humanoid.init event\n    ...\nend",
+      "syntax": "begin model.init event\n    ...\nend\nbegin vehicle.init event\n    ...\nend\nbegin AMR.init event\n    ...\nend\nbegin Humanoid.init event\n    ...\nend\nbegin ASRS.init event\n    ...\nend",
       "example": "begin model.init event\n    set count = 0\n    print \"model ready\" to log\nend",
       "example_status": "source",
-      "notes": "model.init runs once per model. OHT.init / AMR.init / Humanoid.init are the typed initializers used by Global Init.",
-      "related": "Global Init, set, print to log"
+      "notes": "model.init runs once per model. Global Init vehicle.init runs once per OHT Level (vi_Level is available; wait is forbidden); native OHT/AMR vehicle.init remains per vehicle. AMR.init and Humanoid.init keep their existing behavior. ASRS.init is the optional synchronous ASRS/OHT initialization callback (no wait); it runs before normal model.init work.",
+      "related": "Global Init, ASRS init, set, print to log"
     },
     {
       "category": "Getting Started",
@@ -54,10 +54,10 @@
       "title": "Global Init / default OHT AMR Humanoid",
       "purpose": "Create the default OHT, AMR and Humanoid counts directly from one global initialization event.",
       "syntax": "begin model.init event\n    vi_OHT = 10\n    vi_Humanoid = 3\n    vi_AMR = 3\nend",
-      "example": "begin model.init event\n    vi_OHT = 10\n    vi_Humanoid = 3\n    vi_AMR = 3\nend\nbegin OHT.init event\n    set i = 0\n    while i < vi_OHT\n    begin\n        inc i by 1\n        print \"OHT\", i, \" is initialized\" to log\n    end\nend\nbegin Humanoid.init event\n    set i = 0\n    while i < vi_Humanoid\n    begin\n        inc i by 1\n        print \"Humanoid\", i, \" is initialized\" to log\n    end\nend\nbegin AMR.init event\n    set i = 0\n    while i < vi_AMR\n    begin\n        inc i by 1\n        print \"AMR\", i, \" is initialized\" to log\n    end\nend",
+      "example": "begin model.init event\n    vi_OHT = 10\n    vi_Humanoid = 3\n    vi_AMR = 3\nend\nbegin vehicle.init event\n    set i = 0\n    while i < vi_OHT\n    begin\n        inc i by 1\n        print \"OHT\", i, \" is initialized\" to log\n    end\nend\nbegin Humanoid.init event\n    set i = 0\n    while i < vi_Humanoid\n    begin\n        inc i by 1\n        print \"Humanoid\", i, \" is initialized\" to log\n    end\nend\nbegin AMR.init event\n    set i = 0\n    while i < vi_AMR\n    begin\n        inc i by 1\n        print \"AMR\", i, \" is initialized\" to log\n    end\nend",
       "example_status": "source",
-      "notes": "New global-init script has exactly one model.init with three positive integer vi_* values and these three typed events. At Compile the already-placed drawing supplies one OHT rail Level and one AMR floor Level (each with two distinct Stations); scripted Job Source is used with no synthetic traffic. Existing C++ Core creates vi_OHT/vi_AMR vehicles. Three-dimensional default humanoids are created at a floor Station. The typed init events run once at simulation time zero and print to the Studio message log. Other legacy and previously declared auto-bound scripts retain their existing behavior. All five previous helper initializers are NOT required for this opt-in.",
-      "related": "model.init, OHT.init, AMR.init, Humanoid.init, print to log"
+      "notes": "Mixed OHT/AMR/Humanoid Global Init uses one model.init with three positive integer vi_* counts and typed init events. OHT-only Global Init instead permits vi_OHT > 0 with vi_AMR = 0 and vi_Humanoid = 0, and has exactly one vehicle.init across sources. At Compile the already-placed drawing supplies one OHT rail Level and one AMR floor Level (each with two distinct Stations); scripted Job Source is used with no synthetic traffic. Existing C++ Core creates vi_OHT/vi_AMR vehicles. Three-dimensional default humanoids are created at a floor Station. The typed init events run once at simulation time zero and print to the Studio message log. Other legacy and previously declared auto-bound scripts retain their existing behavior. All five previous helper initializers are NOT required for this opt-in.",
+      "related": "model.init, vehicle.init, AMR.init, Humanoid.init, print to log"
     },
     {
       "category": "Events",
@@ -216,6 +216,94 @@
     {
       "category": "Events",
       "subcategory": "",
+      "title": "AMR / AGV battery low",
+      "purpose": "Fires at the downward crossing of the low battery threshold.",
+      "syntax": "begin vehicle.battery_low event\n    ...\nend",
+      "example": "begin vehicle.battery_low event\n    print \"low\", vehicle.battery to log\n    call amr_charge()\nend",
+      "example_status": "source",
+      "notes": "AMR / AGV only. Optional GRS observer; physical charging is controlled by the Core. Charger Stations require AMR_CHARGER or AGV_CHARGER text layers.",
+      "related": "amr_battery, amr_charge, vehicle.battery"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "AMR / AGV battery critical",
+      "purpose": "Fires at the downward crossing of the critical battery threshold.",
+      "syntax": "begin vehicle.battery_critical event\n    ...\nend",
+      "example": "begin vehicle.battery_critical event\n    print \"critical\" to log\nend",
+      "example_status": "source",
+      "notes": "AMR / AGV only. Time is interpolated inside the control step.",
+      "related": "amr_battery, vehicle.battery"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "AMR / AGV battery depleted",
+      "purpose": "Fires at zero percent when the Vehicle becomes Disabled.",
+      "syntax": "begin vehicle.battery_depleted event\n    ...\nend",
+      "example": "begin vehicle.battery_depleted event\n    print \"depleted\" to log\nend",
+      "example_status": "source",
+      "notes": "A Disabled Vehicle cannot be revived with amr_set_battery.",
+      "related": "amr_set_battery, vehicle.battery"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "AMR / AGV charge start",
+      "purpose": "Fires upon arrival and entry into Charging at a Charger Station.",
+      "syntax": "begin vehicle.charge_start event\n    ...\nend",
+      "example": "begin vehicle.charge_start event\n    print \"charging started\" to log\nend",
+      "example_status": "source",
+      "notes": "The DXF Station text layer must be AMR_CHARGER or AGV_CHARGER; name alone does not create a charger.",
+      "related": "amr_charger_power, amr_charge"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "AMR / AGV charge complete",
+      "purpose": "Fires at the configured charged percentage threshold.",
+      "syntax": "begin vehicle.charge_complete event\n    ...\nend",
+      "example": "begin vehicle.charge_complete event\n    print \"charged\", vehicle.battery to log\nend",
+      "example_status": "source",
+      "notes": "AMR / AGV only. The Vehicle returns to the normal dispatch flow.",
+      "related": "amr_battery, amr_charge"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "model.run",
+      "purpose": "model.run runs once per OHT module at t=0 after all Init and ASRS.init handlers finish. wait for is allowed for simulation-time Job creation; no per-vehicle polling is introduced.",
+      "syntax": "begin model.run event\n    ...\nend",
+      "example": "begin model.init event\n    set vi_OHT = 10\n    set vi_AMR = 0\n    set vi_Humanoid = 0\nend\nbegin vehicle.init event\n    vs_From(1) = \"OHT_ST_01\"\n    vs_To(1) = \"OHT_ST_02\"\n    vi_Flows = 1\nend\nbegin model.run event\n    vi_Made = 0\n    while vi_Made < 6 do begin\n        create job from vs_From(1) to vs_To(1)\n        inc vi_Made by 1\n        wait for 5 sec\n    end\n    print \"made \", vi_Made to log\nend",
+      "example_status": "source",
+      "notes": "Setting both vi_AMR = 0 and vi_Humanoid = 0 in model.init makes an OHT-only Global Init: one OHT module is created per OHT rail Level, vi_OHT is the vehicle count of each Level and vi_Level (1, 2, ...) tells the Level to each module. Global Init vehicle.init is once per Level (vi_Level available) and cannot wait; Native OHT/AMR vehicle.init is per vehicle. In OHT-only Global Init, separate per-vehicle vehicle.init declarations are unsupported: exactly one vehicle.init is required across all sources. model.run runs once per OHT module and allows wait; the scheduler wakes it without polling. Declaring model.run in a non-OHT module is rejected with GRS_MODEL_RUN_OWNER. For external From-To use open \"C:/GigaRoute/fromto/fromto_L1.txt\" for reading save as vf_FromTo (L2 on the second Level).",
+      "related": "create job, Global Init / default OHT AMR Humanoid, Init events"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "create job",
+      "purpose": "Creates one transport Job from a From Station to a To Station. It does not wait for the Job to finish.",
+      "syntax": "create job from <From> to <To>",
+      "example": "begin model.run event\n    create job from \"OHT_ST_01\" to \"OHT_ST_02\"\n    create job from vs_From(j) to vs_To(j)\nend",
+      "example_status": "source",
+      "notes": "From / To are Station names: quote a literal name (\"STK_01\"); an unquoted name is read as a variable (for example vs_From(j)). After the Job is created, dispatch is the same as Auto Simulation From-To (route assembly, idle Vehicle assignment, otherwise the pending queue); GRS only decides when Jobs are created. A pair whose route cannot be assembled is skipped and the run continues. A malformed statement is rejected at Compile with GRS_CREATE_JOB_SYNTAX. OHT only.",
+      "related": "model.run, set, print to log"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "send to die",
+      "purpose": "Removes a Load from the simulation (like AutoMod send to die) and frees its memory.",
+      "syntax": "send to die\nsend <Load> to die",
+      "example": "begin vehicle.job_finished event\n    send to die\nend",
+      "example_status": "source",
+      "notes": "Without a target, the Load of the current event is used (a Job event uses that Job's Load, a Vehicle event uses the Load it carries). A Load that a Vehicle carries or that is in a physical transfer is rejected with [GRS_SEND_TO_DIE_REJECTED]; not-yet-started Jobs, transport requests, queues and Buffer cells of that Load are cleaned up. Memory is freed at the next Vehicle Idle boundary. Loads made by create() / clone() are freed only by send to die. A malformed statement is rejected at Compile with GRS_SEND_TO_DIE_SYNTAX. OHT only.",
+      "related": "create job, clone, set"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
       "title": "Humanoid event syntax",
       "purpose": "Humanoid uses the same 12 event names (begin humanoid.pickup event, ...). Job means humanoid_transfer; pickup/setdown fire when humanoid_pick/humanoid_place start.",
       "syntax": "begin humanoid.<event_name> event\n    ...\nend",
@@ -232,7 +320,7 @@
       "syntax": "model_init.grs + humanoid_logic.grs",
       "example": "begin Humanoid walk resume event\n    wait for 0.5 sec\nend\nbegin Humanoid walk start event\n    print this humanoid, \" walk start now\" to log\nend\nbegin Humanoid arrived at station event\n    if (current station = humanoid_1)\n        dispatch this humanoid to humanoid_2\n    else if (current station = humanoid_2)\n        dispatch this humanoid to humanoid_1\nend",
       "example_status": "source",
-      "notes": "Opt-in requires two GRS files: model_init.grs with vi_OHT, vi_AMR, vi_Humanoid and OHT.init, AMR.init, Humanoid.init; and humanoid_logic.grs with walk resume/start/arrived at station events. All three Init callbacks must complete across all modules before any regular t=0 event or initial humanoid walk begins. A waiting/failed Init rejects Run before simulation time advances. In model_init.grs the authored spwan Humanoid(1 or 2) to humanoid_1 or humanoid_2 is accepted as compatibility syntax. These compile to native humanoid_create, humanoid_walk_to, humanoid.arrived and a suspended 0.5-second wait. Each physical arrival triggers the next leg, without every-event polling. Humanoid 3 remains idle until explicitly dispatched; Job flows removed from this project are not auto restored. Existing auto-bound and explicitly declared module behavior is unchanged.",
+      "notes": "Opt-in requires two GRS files: model_init.grs with vi_OHT, vi_AMR, vi_Humanoid and vehicle.init, AMR.init, Humanoid.init; and humanoid_logic.grs with walk resume/start/arrived at station events. All three Init callbacks must complete across all modules before any regular t=0 event or initial humanoid walk begins. A waiting/failed Init rejects Run before simulation time advances. In model_init.grs the authored spwan Humanoid(1 or 2) to humanoid_1 or humanoid_2 is accepted as compatibility syntax. These compile to native humanoid_create, humanoid_walk_to, humanoid.arrived and a suspended 0.5-second wait. Each physical arrival triggers the next leg, without every-event polling. Humanoid 3 remains idle until explicitly dispatched; Job flows removed from this project are not auto restored. Existing auto-bound and explicitly declared module behavior is unchanged.",
       "related": "Humanoid.init, humanoid.arrived, humanoid_create, humanoid_walk_to, print to log"
     },
     {
@@ -240,21 +328,21 @@
       "subcategory": "",
       "title": "if / else if / else",
       "purpose": "Executes conditional branches.",
-      "syntax": "if <condition> then begin\n    ...\nend\nelse begin\n    ...\nend",
-      "example": "if vehicle.id = 1 then begin\n    print \"first vehicle\" to log\nend\nelse begin\n    print \"other vehicle\" to log\nend",
+      "syntax": "if <condition> then begin\n    ...\nend\nelse if <condition> then begin\n    ...\nend\nelse begin\n    ...\nend\n\nTwo-line: if/else if ... then or else, followed by a standalone begin on the next line.",
+      "example": "begin model.run event\n    if vi_Level = 1 then\n    begin\n        print \"first level\" to log\n    end\n    else if vi_Level = 2 then begin\n        print \"second level\" to log\n    end\n    else\n    begin\n        print \"other level\" to log\n    end\nend",
       "example_status": "source",
-      "notes": "The AutoMod-style two-line form is also accepted: write if (condition) or else if (condition) and put begin on the next line. In conditions = is comparison.",
+      "notes": "Both one-line and two-line openers are valid for if ... then, else if ... then and else. The older if (condition) followed by begin is also accepted. A standalone begin belongs to the preceding control statement: the number of closing end statements is unchanged. = is comparison in conditions.",
       "related": "comparison operators, and, or, not"
     },
     {
       "category": "Control Flow",
       "subcategory": "",
       "title": "while",
-      "purpose": "Repeats a block while its condition is true.",
-      "syntax": "while <condition> do begin\n    ...\nend",
-      "example": "set i = 0\nwhile i < 5\nbegin\n    inc i by 1\n    print \"i = \", i to log\nend",
+      "purpose": "Repeats a block while the condition remains true.",
+      "syntax": "while <condition> do begin\n    ...\nend\n\nTwo-line: while <condition> do\nbegin\n    ...\nend",
+      "example": "begin model.run event\n    set i = 0\n    while i < 5 do\n    begin\n        inc i by 1\n        print i to log\n    end\nend",
       "example_status": "source",
-      "notes": "The two-line form (while condition, then begin on the next line) is accepted.",
+      "notes": "Both while condition do begin and while condition do followed by a standalone begin are supported. The do-omitted two-line while condition / begin form is also supported. Both forms use one closing end for the loop.",
       "related": "break, continue, inc"
     },
     {
@@ -262,10 +350,10 @@
       "subcategory": "",
       "title": "for each",
       "purpose": "Iterates a list snapshot.",
-      "syntax": "for each <item> in <list> do begin\n    ...\nend",
-      "example": "for each v in Vehicle\nbegin\n    print v to log\nend",
+      "syntax": "for each <item> in <list> do begin\n    ...\nend\n\nTwo-line: for each <item> in <list> do\nbegin\n    ...\nend",
+      "example": "begin model.run event\n    for each v in Vehicle do\n    begin\n        print v to log\n    end\nend",
       "example_status": "source",
-      "notes": "for each v in Vehicle iterates all OHT vehicles (OHT only). The list is evaluated once when the loop begins.",
+      "notes": "for each v in Vehicle iterates OHT vehicles (OHT only). Both do begin and do followed by a standalone begin are valid; the do-omitted two-line form is also supported. The list is evaluated once at the start; both forms use one closing end.",
       "related": "while, break, continue"
     },
     {
@@ -340,7 +428,7 @@
       "title": "vehicle.id",
       "purpose": "Dense Vehicle identifier for the current Vehicle actor.",
       "syntax": "vehicle.id",
-      "example": "print(vehicle.id);",
+      "example": "begin vehicle.job_assigned event\n    print vehicle.id to log\nend",
       "example_status": "source",
       "notes": "Read-only physical identity.",
       "related": "vehicle.station, vehicle.phase"
@@ -351,7 +439,7 @@
       "title": "vehicle.station / from / destination",
       "purpose": "Reads the current Station, job source and job destination from the SimulationEngine snapshot.",
       "syntax": "vehicle.station\nvehicle.from\nvehicle.destination",
-      "example": "print(vehicle.station, vehicle.destination);",
+      "example": "begin vehicle.job_assigned event\n    print vehicle.station, vehicle.destination to log\nend",
       "example_status": "source",
       "notes": "Returns null when the corresponding Station is invalid/unset.",
       "related": "vehicle.phase"
@@ -384,10 +472,329 @@
       "title": "vehicle / self",
       "purpose": "Provides the current Vehicle actor surface and current actor custom-attribute surface.",
       "syntax": "vehicle.id\nvehicle.station\nvehicle.phase\nself.<custom_attribute>",
-      "example": "set(self.priority, 3);\nprint(self.priority);",
+      "example": "begin vehicle.job_assigned event\n    set self.priority = 3\n    print self.priority to log\nend",
       "example_status": "source",
       "notes": "Custom modeling state is script-side and does not overwrite physical Vehicle state.",
-      "related": "set, configure, Vehicle Attributes"
+      "related": "set, Vehicle Attributes"
+    },
+    {
+      "category": "GRS Language",
+      "subcategory": "",
+      "title": "Integer / Real / String",
+      "purpose": "Numeric literals without a decimal are Integer; decimal literals are Real. Quoted text is String.",
+      "syntax": "set count = 3\nset ratio = 1.5\nset name = \"OHT_01\"",
+      "example": "begin model.init event\n    set count = 3\n    set ratio = 1.5\n    set label = \"OHT_01\"\n    print count, ratio, label to log\nend",
+      "example_status": "source",
+      "notes": "Numeric type is inferred from the literal and arithmetic operation; integer division yields Real. Straight or typographic double quotes are accepted for strings. Do not compare a Time duration directly against a plain Number (GRS_SEMA_TIME_NUMBER_COMPARE).",
+      "related": "Time duration, operators, set"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "wait for",
+      "purpose": "Suspends a permitted script process for simulation duration, without wall-clock polling.",
+      "syntax": "wait for <Time>",
+      "example": "begin model.run event\n    print \"before\" to log\n    wait for 5 sec\n    print \"after\" to log\nend",
+      "example_status": "source",
+      "notes": "Numeric Time waits are allowed in model.run and humanoid.run. Specific Humanoid action-completion waits are also supported in the allowed scopes. A numeric wait in AMR.init or regular vehicle.* events is not generally allowed (GRS_REMOVED_SYNTAX); vehicle.passing_station also prohibits waits (GRS_SEMA_WAIT_IN_PASSING_STATION_EVENT).",
+      "related": "Time duration, model.run"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "ASRS init",
+      "purpose": "Initializes the physical ASRS stocker before normal model.init work.",
+      "syntax": "begin ASRS.init event\n    ...\nend",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    print \"ASRS ready\" to log\nend",
+      "example_status": "source",
+      "notes": "Optional callback invoked once per ASRS-enabled OHT module at t=0; do not wait or block in this synchronous event. Configure Shelf and Port Lane state here before requesting outbound.",
+      "related": "Init events, ASRS Stocker setup"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "ASRS crane events",
+      "purpose": "Observes ten physical Crane phase and lifecycle boundaries.",
+      "syntax": "begin asrs.job_assigned event\nbegin asrs.start_to_move event\nbegin asrs.arrived_at_position event\nbegin asrs.pickup event\nbegin asrs.pickup_complete event\nbegin asrs.setdown event\nbegin asrs.setdown_complete event\nbegin asrs.job_finished event\nbegin asrs.destination_change event\nbegin asrs.speed_change event",
+      "example": "begin asrs.job_assigned event\n    print \"crane assigned\" to log\nend",
+      "example_status": "source",
+      "notes": "Each listed name is a separate event declaration with its own begin ... event / end block. Idle and waiting are not available as ASRS events. Events reflect actual Core transitions; they do not introduce polling.",
+      "related": "ASRS init, ASRS/OHT handoff"
+    },
+    {
+      "category": "Events",
+      "subcategory": "",
+      "title": "ASRS/OHT handoff",
+      "purpose": "Observes acceptance of OHT Setdown by ASRS.",
+      "syntax": "begin asrs.oht_setdown_accepted event\n    ...\nend",
+      "example": "begin asrs.oht_setdown_accepted event\n    print \"ASRS accepted\" to log\nend",
+      "example_status": "source",
+      "notes": "Emitted on physical inbound Lane acceptance, external handoff or successful out-buffer cell storage after OHT Setdown. This is the eleventh supported ASRS event.",
+      "related": "ASRS crane events, ASRS Port Lanes"
+    },
+    {
+      "category": "ASRS Functions",
+      "subcategory": "",
+      "title": "ASRS Stocker setup",
+      "purpose": "Initializes an ASRS-enabled OHT module and gives its Shelf IDs a stocker prefix.",
+      "syntax": "ASRS_Stocker_Initialize()\nASRS_Set_Stocker_ID(\"STK_01\")\nASRS_Set_Rack(...)",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    ASRS_Set_Stocker_ID(\"STK_01\")\nend",
+      "example_status": "source",
+      "notes": "All three actions are in the frontend ASRS allowlist. Use ASRS_Set_Stocker_ID before seeding Shelf inventory. ASRS_Set_Rack parameters depend on your configured rack; do not call it with placeholders.",
+      "related": "ASRS init, ASRS Shelf inventory"
+    },
+    {
+      "category": "ASRS Functions",
+      "subcategory": "",
+      "title": "ASRS Shelf inventory",
+      "purpose": "Creates and queries the stocker's existing shelf inventory.",
+      "syntax": "ASRS_Seed_Shelf_FOUP(load [, shelf_id])\nASRS_Shelf_ID(aisle, x, y)\nASRS_Shelf_Load(shelf_id)",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    set load_1 = create(\"FOUP\")\n    ASRS_Seed_Shelf_FOUP(load_1)\nend",
+      "example_status": "source",
+      "notes": "The Shelf ID uses the configured stocker prefix and 1-based coordinates. A created Load is reused across OHT handoff; duplicate stocking and invalid handles are rejected. ASRS_Shelf_ID and ASRS_Shelf_Load are expression-position query callables.",
+      "related": "create / clone, ASRS Stocker setup"
+    },
+    {
+      "category": "ASRS Functions",
+      "subcategory": "",
+      "title": "ASRS Port Lanes",
+      "purpose": "Defines the stocker port connections and N-slot in/out transfer lanes.",
+      "syntax": "ASRS_Add_In_Port(...)\nASRS_Add_Out_Port(...)\nASRS_Add_In_Lane(station, slots)\nASRS_Add_Out_Lane(station, slots)\nASRS_Add_Bidirectional_Lane(station, slots, direction)\nASRS_Set_Lane_Direction(lane, direction)\nASRS_Set_Lane_Slot_Move_Seconds(lane, seconds)",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    ASRS_Add_Out_Lane(\"STK_OUT_1\", 2)\nend",
+      "example_status": "source",
+      "notes": "Port Lane stations must exist in the physical model. Lane slot capacity is 1..64; bidirectional direction is \"in\" or \"out\". Define Lanes after Stocker initialization and before outbound requests.",
+      "related": "ASRS Stocker setup, ASRS lane queries"
+    },
+    {
+      "category": "ASRS Functions",
+      "subcategory": "",
+      "title": "ASRS lane queries",
+      "purpose": "Reads physical Port Lane count or the Load at a specific lane slot, and configures output buffering.",
+      "syntax": "ASRS_Lane_Count()\nASRS_Lane_Slot_Load(lane, slot)\nASRS_Set_Out_Buffer(...)",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    set lanes = ASRS_Lane_Count()\n    print lanes to log\nend",
+      "example_status": "source",
+      "notes": "ASRS_Lane_Count and ASRS_Lane_Slot_Load are queries. ASRS_Set_Out_Buffer is a setup action. Valid Lane/slot indexing is based on the configured ASRS Port Lane model.",
+      "related": "ASRS Port Lanes, ASRS capacity"
+    },
+    {
+      "category": "ASRS Functions",
+      "subcategory": "",
+      "title": "ASRS capacity",
+      "purpose": "Returns the current Stocker capacity, occupied shelf count, and free shelf count.",
+      "syntax": "ASRS_Capacity()\nASRS_Occupied_Count()\nASRS_Free_Count()",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    set free = ASRS_Free_Count()\n    print free to log\nend",
+      "example_status": "source",
+      "notes": "Use these as expressions, not as call statements that discard the values. Values reflect the currently initialized stocker.",
+      "related": "ASRS Shelf inventory, ASRS init"
+    },
+    {
+      "category": "ASRS Functions",
+      "subcategory": "",
+      "title": "ASRS outbound request",
+      "purpose": "Requests the next seeded Shelf FOUP to enter the outbound Crane/Port transfer flow.",
+      "syntax": "ASRS_Request_First_Outbound()",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    ASRS_Seed_Shelf_FOUP(101)\n    ASRS_Request_First_Outbound()\nend",
+      "example_status": "source",
+      "notes": "Seed inventory and configure any Lanes before requesting outbound. This action queues physical transport and does not create a second clock.",
+      "related": "ASRS Shelf inventory, ASRS Port Lanes"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "move from buffer",
+      "purpose": "Moves a real Load out of a Buffer cell to a Station or another Buffer cell.",
+      "syntax": "move from buffer <Buffer> to <Station> [using vehicle <Vehicle>]\nmove from buffer <A> to buffer <B>",
+      "example": "begin model.run event\n    move from buffer BUFFER_A to STK_IN_1\n    move from buffer BUFFER_A to buffer BUFFER_B\nend",
+      "example_status": "source",
+      "notes": "OHT-only; transfer completion suspends the calling process without polling. An empty/reserved Load is rejected at runtime. Bad spelling is GRS_EASY_MOVE_SYNTAX. The optional using vehicle clause applies to Station transport.",
+      "related": "model.run, ASRS Port Lanes"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "create / clone",
+      "purpose": "Creates a physical script Load or clones an existing Load as a value expression.",
+      "syntax": "set <load> = create(\"FOUP\")\nset <copy> = clone(<load>)",
+      "example": "begin ASRS.init event\n    ASRS_Stocker_Initialize()\n    set foup_1 = create(\"FOUP\")\n    set foup_2 = clone(foup_1)\n    ASRS_Seed_Shelf_FOUP(foup_1)\nend",
+      "example_status": "source",
+      "notes": "These are expression-position calls, not process-fork statements. Created loads require explicit lifecycle handling (e.g. ASRS seeding and send to die when appropriate). OHT/ASRS host support applies.",
+      "related": "ASRS Shelf inventory, send to die"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "Equipment event count",
+      "purpose": "Limits the number of vehicles whose authored GRS events are dispatched without changing physics.",
+      "syntax": "set OHT event count to <N>\nset AGV event count to <N>\nset AMR event count to <N>\nset Humanoid event count to <N>",
+      "example": "begin model.init event\n    set OHT event count to 10\n    set AMR event count to 2\nend",
+      "example_status": "source",
+      "notes": "Declare a nonnegative decimal integer in model.init. Zero disables authored events for the equipment type; omitted means all vehicles. Physical vehicle counts, Jobs and movement remain unchanged. Invalid values produce GRS_EVENT_COUNT_SYNTAX.",
+      "related": "Init events, Vehicle event syntax"
+    },
+    {
+      "category": "File I/O",
+      "subcategory": "",
+      "title": "open for reading",
+      "purpose": "Opens an external read-only text file and stores its handle.",
+      "syntax": "open \"<path>\" for reading save as <file_variable>",
+      "example": "begin model.run event\n    open \"fromto.txt\" for reading save as vf\n    print vf to log\nend",
+      "example_status": "source",
+      "notes": "Absolute paths can point outside the project; relative paths are resolved under Model Root (parent traversal rejected). Missing or >64 MB files are rejected at runtime. GRS_SURFACE_FILE_OPEN_SYNTAX reports unsupported modes; write/close are not part of the user surface.",
+      "related": "read by, eof"
+    },
+    {
+      "category": "File I/O",
+      "subcategory": "",
+      "title": "read by / eof",
+      "purpose": "Reads delimited fields from the last opened file; tests whether a File has more records.",
+      "syntax": "read <a>, <b> by '\\t'\n<file_variable> <> eof\n<file_variable> = eof",
+      "example": "begin model.run event\n    open \"fromto.txt\" for reading save as vf\n    while vf <> eof do\n    begin\n        read from_station, to_station by '\\t'\n        print from_station, to_station to log\n    end\nend",
+      "example_status": "source",
+      "notes": "read by accepts a field separator and writes named variables; EOF comparison uses <> (not at EOF) or = (at EOF). Read-only file opening must occur before read in the same event. Incorrect surface forms produce GRS_SURFACE_FILE_READ_SYNTAX.",
+      "related": "open for reading, while"
+    },
+    {
+      "category": "GRS Language",
+      "subcategory": "",
+      "title": "arrays",
+      "purpose": "Declares and assigns indexed arrays; 1D/2D arrays can have fixed extents or be dynamic.",
+      "syntax": "x()\nx(,)\nx(5)\nx(3,4)\nname(index) = value",
+      "example": "begin model.init event\n    values(5)\n    values(1) = 42\n    print values(1) to log\nend",
+      "example_status": "source",
+      "notes": "Indices are 1-based; zero/negative indices reject at runtime. An indexed array can be read if it has been declared or written in the same source. Invalid declarations produce GRS_SURFACE_ARRAY_DECL_SYNTAX.",
+      "related": "set, open for reading"
+    },
+    {
+      "category": "Core Actions",
+      "subcategory": "",
+      "title": "postfix increment / decrement",
+      "purpose": "Increments or decrements an existing numeric variable by one.",
+      "syntax": "i++\ni--",
+      "example": "begin model.init event\n    set i = 0\n    i++\n    i--\n    print i to log\nend",
+      "example_status": "source",
+      "notes": "Equivalent to set i = i + 1 / set i = i - 1. This is a GRS shorthand.",
+      "related": "inc, dec, arrays"
+    },
+    {
+      "category": "Material Rotation Functions",
+      "subcategory": "",
+      "title": "Rotate_Load_By(load, angle_deg, duration)",
+      "purpose": "Rotates an onboard material by a signed relative yaw angle in degrees.",
+      "syntax": "call Rotate_Load_By(load, angle_deg, duration)",
+      "example": "call Rotate_Load_By(load, angle_deg, duration)",
+      "example_status": "source",
+      "notes": "Duration accepts GRS Time or seconds. The OHT must be stationary in Pickup/Setdown; overlapping rotation is rejected. Implementation spelling: rotate_load_by().",
+      "related": "Material Rotation"
+    },
+    {
+      "category": "Material Rotation Functions",
+      "subcategory": "",
+      "title": "Rotate_Load_To(load, heading_deg, duration)",
+      "purpose": "Rotates an onboard material to an absolute world yaw heading in degrees using the shortest direction.",
+      "syntax": "call Rotate_Load_To(load, heading_deg, duration)",
+      "example": "call Rotate_Load_To(load, heading_deg, duration)",
+      "example_status": "source",
+      "notes": "Duration accepts GRS Time or seconds. Vehicle heading remains unchanged. Implementation spelling: rotate_load_to().",
+      "related": "Material Rotation"
+    },
+    {
+      "category": "Simulation Time",
+      "subcategory": "",
+      "title": "Sim_Time()",
+      "purpose": "Returns the current simulation clock in seconds as a Number.",
+      "syntax": "set result = Sim_Time()",
+      "example": "set result = Sim_Time()",
+      "example_status": "source",
+      "notes": "Read-only, zero arguments. Available in OHT, AMR/AGV, Humanoid, Conveyor, Equipment and Robot script Hosts. Does not schedule work. Implementation spelling: sim_time().",
+      "related": "Simulation Time"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Battery(capacity_wh, drive_wh_per_m, idle_w, low_percent, critical_percent, charged_percent [, start_percent])",
+      "purpose": "Configures AMR/AGV battery consumption and thresholds from Wh, Wh/m, W and percentages.",
+      "syntax": "call AMR_Battery(capacity_wh, drive_wh_per_m, idle_w, low_percent, critical_percent, charged_percent [, start_percent])",
+      "example": "call AMR_Battery(capacity_wh, drive_wh_per_m, idle_w, low_percent, critical_percent, charged_percent [, start_percent])",
+      "example_status": "source",
+      "notes": "Call in model.init before the first time step. critical <= low < charged; start defaults to 100 percent. Requires a prepared AMR/AGV fleet. Implementation spelling: amr_battery().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Charger_Power(charger_station, power_kw)",
+      "purpose": "Sets the charging power of an AMR_CHARGER or AGV_CHARGER layer Station in kW.",
+      "syntax": "call AMR_Charger_Power(charger_station, power_kw)",
+      "example": "call AMR_Charger_Power(charger_station, power_kw)",
+      "example_status": "source",
+      "notes": "Call after amr_battery. Charger classification uses the DXF Station text layer, not the Station name. Implementation spelling: amr_charger_power().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Set_Battery([amr_number,] percent)",
+      "purpose": "Sets one AMR/AGV Vehicle battery level in percent.",
+      "syntax": "call AMR_Set_Battery([amr_number,] percent)",
+      "example": "call AMR_Set_Battery([amr_number,] percent)",
+      "example_status": "source",
+      "notes": "Vehicle events may omit amr_number. IDs start at 1. A depleted/disabled Vehicle cannot be reactivated with this function. Implementation spelling: amr_set_battery().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Charge([amr_number])",
+      "purpose": "Requests travel to a charging Station for the specified AMR/AGV Vehicle.",
+      "syntax": "call AMR_Charge([amr_number])",
+      "example": "call AMR_Charge([amr_number])",
+      "example_status": "source",
+      "notes": "Vehicle events may omit amr_number. An active transport Job finishes before the Vehicle heads to a charger. Implementation spelling: amr_charge().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Spawn(amr_number, station)",
+      "purpose": "Places the numbered AMR at a prepared Station before the first Job.",
+      "syntax": "call AMR_Spawn(amr_number, station)",
+      "example": "call AMR_Spawn(amr_number, station)",
+      "example_status": "source",
+      "notes": "Call during AMR.init. AMR numbers start at 1; returns true on success. Implementation spelling: amr_spawn().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Patrol(amr_number, station_a, station_b)",
+      "purpose": "Starts alternating empty AMR trips between two distinct prepared Stations.",
+      "syntax": "call AMR_Patrol(amr_number, station_a, station_b)",
+      "example": "call AMR_Patrol(amr_number, station_a, station_b)",
+      "example_status": "source",
+      "notes": "Continues after each completed patrol Job without polling; returns true on success. Implementation spelling: amr_patrol().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Request(amr_number, from_station, to_station)",
+      "purpose": "Enqueues a transport Job restricted to the numbered AMR.",
+      "syntax": "call AMR_Request(amr_number, from_station, to_station)",
+      "example": "call AMR_Request(amr_number, from_station, to_station)",
+      "example_status": "source",
+      "notes": "Endpoints must exist in the prepared AMR scenario; returns true on success. Implementation spelling: amr_request().",
+      "related": "AMR / AGV"
+    },
+    {
+      "category": "AMR / AGV Functions",
+      "subcategory": "",
+      "title": "AMR_Send_To_Conveyor(conveyor_entry, conveyor_exit)",
+      "purpose": "Hands the AMR-carried FOUP to the specified Conveyor entry/exit pair.",
+      "syntax": "call AMR_Send_To_Conveyor(conveyor_entry, conveyor_exit)",
+      "example": "call AMR_Send_To_Conveyor(conveyor_entry, conveyor_exit)",
+      "example_status": "source",
+      "notes": "Use in AMR vehicle.setdown; requires an AMR+Humanoid handoff module and prepared transfer endpoints. Implementation spelling: amr_send_to_conveyor().",
+      "related": "AMR / AGV"
     },
     {
       "category": "Humanoid Functions",
@@ -408,7 +815,7 @@
       "syntax": "call Humanoid_Create(name, place | name, x_m, y_m)",
       "example": "call Humanoid_Create(name, place | name, x_m, y_m)",
       "example_status": "source",
-      "notes": "Battery starts full. Spec: gigaroute/humanoid/humanoid_spec.hpp (175 cm adult male). Implementation spelling: humanoid_create().",
+      "notes": "Battery starts full. Spec: (175 cm adult male). Implementation spelling: humanoid_create().",
       "related": "Humanoid"
     },
     {
@@ -458,10 +865,54 @@
     {
       "category": "Humanoid Functions",
       "subcategory": "",
+      "title": "Humanoid_Define_Cart(name, x_m, y_m [, heading_deg [, level_id]] | name, station [, heading_deg])",
+      "purpose": "Registers a pushable cart (rigid body) parked at the given pose. Size, handle, FOUP slots and attach tolerances come from the cart spec (override with humanoid_set_cart).",
+      "syntax": "call Humanoid_Define_Cart(name, x_m, y_m [, heading_deg [, level_id]] | name, station [, heading_deg])",
+      "example": "call Humanoid_Define_Cart(name, x_m, y_m [, heading_deg [, level_id]] | name, station [, heading_deg])",
+      "example_status": "source",
+      "notes": "While attached (humanoid_attach_cart) the cart pose is derived from the humanoid pose. Unregistered cart names keep the old label-only behaviour. Implementation spelling: humanoid_define_cart().",
+      "related": "Humanoid"
+    },
+    {
+      "category": "Humanoid Functions",
+      "subcategory": "",
+      "title": "Humanoid_Set_Cart(cart, parameter, value)",
+      "purpose": "Overrides one cart spec value (width, depth, height, mass_kg, handle_height, handle_width, handle_gap in m; slot_count, slot_columns, slot_pitch_x, slot_pitch_y, slot_z, attach_tolerance, attach_heading_tolerance_deg, push_lateral_limit). Returns false if rejected.",
+      "syntax": "call Humanoid_Set_Cart(cart, parameter, value)",
+      "example": "call Humanoid_Set_Cart(cart, parameter, value)",
+      "example_status": "source",
+      "notes": "Rejected while the cart is attached. Implementation spelling: humanoid_set_cart().",
+      "related": "Humanoid"
+    },
+    {
+      "category": "Humanoid Functions",
+      "subcategory": "",
+      "title": "Humanoid_Cart_State(cart, key)",
+      "purpose": "Cart value at the current time: x, y, z (m), heading (deg), level, holder (humanoid name or empty), or any cart spec parameter. null if unknown.",
+      "syntax": "call Humanoid_Cart_State(cart, key)",
+      "example": "call Humanoid_Cart_State(cart, key)",
+      "example_status": "source",
+      "notes": "Implemented runtime callable. Implementation spelling: humanoid_cart_state().",
+      "related": "Humanoid"
+    },
+    {
+      "category": "Humanoid Functions",
+      "subcategory": "",
+      "title": "Humanoid_Cart_Slot(cart, index, axis)",
+      "purpose": "World x/y/z (m) of the cart's FOUP slot `index` (0-based) at the current time. axis is \"x\", \"y\" or \"z\".",
+      "syntax": "call Humanoid_Cart_Slot(cart, index, axis)",
+      "example": "call Humanoid_Cart_Slot(cart, index, axis)",
+      "example_status": "source",
+      "notes": "Implemented runtime callable. Implementation spelling: humanoid_cart_slot().",
+      "related": "Humanoid"
+    },
+    {
+      "category": "Humanoid Functions",
+      "subcategory": "",
       "title": "Humanoid_Route_Distance(robot, place)",
       "purpose": "Planned walking distance in m (obstacle detour x route_factor) without moving; -1 if unknown or unroutable.",
-      "syntax": "call Humanoid_Route_Distance(robot, place)",
-      "example": "call Humanoid_Route_Distance(robot, place)",
+      "syntax": "set result = Humanoid_Route_Distance(robot, place)",
+      "example": "set result = Humanoid_Route_Distance(robot, place)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_route_distance().",
       "related": "Humanoid"
@@ -471,8 +922,8 @@
       "subcategory": "",
       "title": "Humanoid_Zone_Wait(robot)",
       "purpose": "Total seconds the Humanoid has waited at zone entrances.",
-      "syntax": "call Humanoid_Zone_Wait(robot)",
-      "example": "call Humanoid_Zone_Wait(robot)",
+      "syntax": "set result = Humanoid_Zone_Wait(robot)",
+      "example": "set result = Humanoid_Zone_Wait(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_zone_wait().",
       "related": "Humanoid"
@@ -493,8 +944,8 @@
       "subcategory": "",
       "title": "Humanoid_Spec([robot,] parameter)",
       "purpose": "Returns a spec/body value (height_mm, shoulder_height_mm, max_reach_height_mm, forward_reach_mm, walk_speed, ...).",
-      "syntax": "call Humanoid_Spec([robot,] parameter)",
-      "example": "call Humanoid_Spec([robot,] parameter)",
+      "syntax": "set result = Humanoid_Spec([robot,] parameter)",
+      "example": "set result = Humanoid_Spec([robot,] parameter)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_spec().",
       "related": "Humanoid"
@@ -540,7 +991,7 @@
       "syntax": "call Humanoid_Queue_Initial_Dispatch(robot, place)",
       "example": "call Humanoid_Queue_Initial_Dispatch(robot, place)",
       "example_status": "source",
-      "notes": "Started at t=0 only after every OHT.init, AMR.init and Humanoid.init has completed (global Init barrier). Implementation spelling: humanoid_queue_initial_dispatch().",
+      "notes": "Started at t=0 only after Global Init Level vehicle.init, AMR.init and Humanoid.init have all completed (global Init barrier). Implementation spelling: humanoid_queue_initial_dispatch().",
       "related": "Humanoid"
     },
     {
@@ -629,6 +1080,17 @@
       "example": "call Humanoid_Handover(giver, receiver [, item])",
       "example_status": "source",
       "notes": "Both robots are busy until completion. Fires humanoid.handover_complete. Implementation spelling: humanoid_handover().",
+      "related": "Humanoid"
+    },
+    {
+      "category": "Humanoid Functions",
+      "subcategory": "",
+      "title": "Humanoid_Give_AMR(robot)",
+      "purpose": "Hands the FOUP in its hand to the AMR that is in its Pickup phase. Returns seconds.",
+      "syntax": "call Humanoid_Give_AMR(robot)",
+      "example": "call Humanoid_Give_AMR(robot)",
+      "example_status": "source",
+      "notes": "Call it inside an AMR `begin vehicle.pickup event` (AMR/Humanoid module). The AMR waits at the pickup Station for the returned seconds, then carries the FOUP (hand item must be named FOUP_<n>). Fires no event; the hand becomes empty. Implementation spelling: humanoid_give_amr().",
       "related": "Humanoid"
     },
     {
@@ -812,8 +1274,8 @@
       "subcategory": "",
       "title": "Humanoid_Location(robot)",
       "purpose": "Returns the current place name or null.",
-      "syntax": "call Humanoid_Location(robot)",
-      "example": "call Humanoid_Location(robot)",
+      "syntax": "set result = Humanoid_Location(robot)",
+      "example": "set result = Humanoid_Location(robot)",
       "example_status": "source",
       "notes": "Committed place (the destination while walking). Implementation spelling: humanoid_location().",
       "related": "Humanoid"
@@ -823,8 +1285,8 @@
       "subcategory": "",
       "title": "Humanoid_X(robot)",
       "purpose": "Returns x (m).",
-      "syntax": "call Humanoid_X(robot)",
-      "example": "call Humanoid_X(robot)",
+      "syntax": "set result = Humanoid_X(robot)",
+      "example": "set result = Humanoid_X(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_x().",
       "related": "Humanoid"
@@ -834,8 +1296,8 @@
       "subcategory": "",
       "title": "Humanoid_Y(robot)",
       "purpose": "Returns y (m).",
-      "syntax": "call Humanoid_Y(robot)",
-      "example": "call Humanoid_Y(robot)",
+      "syntax": "set result = Humanoid_Y(robot)",
+      "example": "set result = Humanoid_Y(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_y().",
       "related": "Humanoid"
@@ -845,8 +1307,8 @@
       "subcategory": "",
       "title": "Humanoid_Z(robot)",
       "purpose": "Returns z (m) at the Humanoid position.",
-      "syntax": "call Humanoid_Z(robot)",
-      "example": "call Humanoid_Z(robot)",
+      "syntax": "set result = Humanoid_Z(robot)",
+      "example": "set result = Humanoid_Z(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_z().",
       "related": "Humanoid"
@@ -856,8 +1318,8 @@
       "subcategory": "",
       "title": "Humanoid_Level(robot)",
       "purpose": "Returns the Level ID the Humanoid stands on.",
-      "syntax": "call Humanoid_Level(robot)",
-      "example": "call Humanoid_Level(robot)",
+      "syntax": "set result = Humanoid_Level(robot)",
+      "example": "set result = Humanoid_Level(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_level().",
       "related": "Humanoid"
@@ -867,8 +1329,8 @@
       "subcategory": "",
       "title": "Humanoid_Holding(robot [, hand])",
       "purpose": "Returns the held item (left/right/any) or null.",
-      "syntax": "call Humanoid_Holding(robot [, hand])",
-      "example": "call Humanoid_Holding(robot [, hand])",
+      "syntax": "set result = Humanoid_Holding(robot [, hand])",
+      "example": "set result = Humanoid_Holding(robot [, hand])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_holding().",
       "related": "Humanoid"
@@ -878,8 +1340,8 @@
       "subcategory": "",
       "title": "Humanoid_Free_Hands(robot)",
       "purpose": "Returns the number of free hands (0..2).",
-      "syntax": "call Humanoid_Free_Hands(robot)",
-      "example": "call Humanoid_Free_Hands(robot)",
+      "syntax": "set result = Humanoid_Free_Hands(robot)",
+      "example": "set result = Humanoid_Free_Hands(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_free_hands().",
       "related": "Humanoid"
@@ -889,8 +1351,8 @@
       "subcategory": "",
       "title": "Humanoid_Battery(robot)",
       "purpose": "Returns battery percent.",
-      "syntax": "call Humanoid_Battery(robot)",
-      "example": "call Humanoid_Battery(robot)",
+      "syntax": "set result = Humanoid_Battery(robot)",
+      "example": "set result = Humanoid_Battery(robot)",
       "example_status": "source",
       "notes": "Fires humanoid.battery_low when crossing low_battery_percent. Implementation spelling: humanoid_battery().",
       "related": "Humanoid"
@@ -900,8 +1362,8 @@
       "subcategory": "",
       "title": "Humanoid_Busy(robot)",
       "purpose": "Returns true until the current action ends.",
-      "syntax": "call Humanoid_Busy(robot)",
-      "example": "call Humanoid_Busy(robot)",
+      "syntax": "set result = Humanoid_Busy(robot)",
+      "example": "set result = Humanoid_Busy(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_busy().",
       "related": "Humanoid"
@@ -911,8 +1373,8 @@
       "subcategory": "",
       "title": "Humanoid_State(robot)",
       "purpose": "Returns the current action name or idle.",
-      "syntax": "call Humanoid_State(robot)",
-      "example": "call Humanoid_State(robot)",
+      "syntax": "set result = Humanoid_State(robot)",
+      "example": "set result = Humanoid_State(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_state().",
       "related": "Humanoid"
@@ -922,8 +1384,8 @@
       "subcategory": "",
       "title": "Humanoid_Posture(robot)",
       "purpose": "Returns the current posture name.",
-      "syntax": "call Humanoid_Posture(robot)",
-      "example": "call Humanoid_Posture(robot)",
+      "syntax": "set result = Humanoid_Posture(robot)",
+      "example": "set result = Humanoid_Posture(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_posture().",
       "related": "Humanoid"
@@ -933,8 +1395,8 @@
       "subcategory": "",
       "title": "Humanoid_Distance(robot)",
       "purpose": "Returns walked distance (m).",
-      "syntax": "call Humanoid_Distance(robot)",
-      "example": "call Humanoid_Distance(robot)",
+      "syntax": "set result = Humanoid_Distance(robot)",
+      "example": "set result = Humanoid_Distance(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_distance().",
       "related": "Humanoid"
@@ -944,8 +1406,8 @@
       "subcategory": "",
       "title": "Humanoid_Utilization(robot)",
       "purpose": "Returns busy time / elapsed time since creation (0..1).",
-      "syntax": "call Humanoid_Utilization(robot)",
-      "example": "call Humanoid_Utilization(robot)",
+      "syntax": "set result = Humanoid_Utilization(robot)",
+      "example": "set result = Humanoid_Utilization(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_utilization().",
       "related": "Humanoid"
@@ -955,8 +1417,8 @@
       "subcategory": "",
       "title": "Humanoid_Actions(robot)",
       "purpose": "Returns completed action count.",
-      "syntax": "call Humanoid_Actions(robot)",
-      "example": "call Humanoid_Actions(robot)",
+      "syntax": "set result = Humanoid_Actions(robot)",
+      "example": "set result = Humanoid_Actions(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_actions().",
       "related": "Humanoid"
@@ -966,8 +1428,8 @@
       "subcategory": "",
       "title": "Humanoid_Last_Error(robot)",
       "purpose": "Returns the last rejection reason or null.",
-      "syntax": "call Humanoid_Last_Error(robot)",
-      "example": "call Humanoid_Last_Error(robot)",
+      "syntax": "set result = Humanoid_Last_Error(robot)",
+      "example": "set result = Humanoid_Last_Error(robot)",
       "example_status": "source",
       "notes": "Rejected actions return 0 seconds and fire humanoid.rejected. Implementation spelling: humanoid_last_error().",
       "related": "Humanoid"
@@ -977,8 +1439,8 @@
       "subcategory": "",
       "title": "Humanoid_Self()",
       "purpose": "Inside a humanoid.* event returns the Humanoid name.",
-      "syntax": "call Humanoid_Self()",
-      "example": "call Humanoid_Self()",
+      "syntax": "set result = Humanoid_Self()",
+      "example": "set result = Humanoid_Self()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_self().",
       "related": "Humanoid"
@@ -988,8 +1450,8 @@
       "subcategory": "",
       "title": "Humanoid_Event_Action()",
       "purpose": "Inside a humanoid.* event returns the action name.",
-      "syntax": "call Humanoid_Event_Action()",
-      "example": "call Humanoid_Event_Action()",
+      "syntax": "set result = Humanoid_Event_Action()",
+      "example": "set result = Humanoid_Event_Action()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_event_action().",
       "related": "Humanoid"
@@ -999,8 +1461,8 @@
       "subcategory": "",
       "title": "Humanoid_Event_Place()",
       "purpose": "Inside a Humanoid passing station event returns the place name that was just passed (lower case).",
-      "syntax": "call Humanoid_Event_Place()",
-      "example": "call Humanoid_Event_Place()",
+      "syntax": "set result = Humanoid_Event_Place()",
+      "example": "set result = Humanoid_Event_Place()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_event_place().",
       "related": "Humanoid"
@@ -1010,8 +1472,8 @@
       "subcategory": "",
       "title": "Humanoid_Count()",
       "purpose": "Returns the number of Humanoids in this module.",
-      "syntax": "call Humanoid_Count()",
-      "example": "call Humanoid_Count()",
+      "syntax": "set result = Humanoid_Count()",
+      "example": "set result = Humanoid_Count()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_count().",
       "related": "Humanoid"
@@ -1021,11 +1483,121 @@
       "subcategory": "",
       "title": "Humanoid_Joint_Deg(robot, joint_name)",
       "purpose": "Returns the committed target angle of one Humanoid joint.",
-      "syntax": "call Humanoid_Joint_Deg(robot, joint_name)",
-      "example": "call Humanoid_Joint_Deg(robot, joint_name)",
+      "syntax": "set result = Humanoid_Joint_Deg(robot, joint_name)",
+      "example": "set result = Humanoid_Joint_Deg(robot, joint_name)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_joint_deg().",
       "related": "Humanoid"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Search_Path(from_station, to_station)",
+      "purpose": "Returns the current minimum-cost directed Path id list.",
+      "syntax": "call Search_Path(from_station, to_station)",
+      "example": "call Search_Path(from_station, to_station)",
+      "example_status": "source",
+      "notes": "OHT path cost declaration required; topology query only, no assignment; null when unavailable. Implementation spelling: search_path().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Count()",
+      "purpose": "Returns the number of guide Paths in the running OHT model.",
+      "syntax": "set result = Path_Count()",
+      "example": "set result = Path_Count()",
+      "example_status": "source",
+      "notes": "OHT only. Valid path ids are 0 .. path_count() - 1. Implementation spelling: path_count().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Length(path_id)",
+      "purpose": "Returns the physical Path length in mm.",
+      "syntax": "set result = Path_Length(path_id)",
+      "example": "set result = Path_Length(path_id)",
+      "example_status": "source",
+      "notes": "Read-only. Independent of weight factor. Invalid id returns null. Implementation spelling: path_length().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Radius(path_id)",
+      "purpose": "Returns the ARC Path radius in mm.",
+      "syntax": "set result = Path_Radius(path_id)",
+      "example": "set result = Path_Radius(path_id)",
+      "example_status": "source",
+      "notes": "Read-only. LINE Paths and invalid ids return null. Implementation spelling: path_radius().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Weight_Factor(path_id)",
+      "purpose": "Returns the effective route search weight (weight factor) of a Path.",
+      "syntax": "set result = Path_Weight_Factor(path_id)",
+      "example": "set result = Path_Weight_Factor(path_id)",
+      "example_status": "source",
+      "notes": "1.0 means no bias. A runtime write changes this Run only and is cleared at Run restart. Implementation spelling: path_weight_factor().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Set_Path_Weight_Factor(path_id, factor)",
+      "purpose": "Changes one Path's route search weight for future route selection.",
+      "syntax": "call Set_Path_Weight_Factor(path_id, factor)",
+      "example": "call Set_Path_Weight_Factor(path_id, factor)",
+      "example_status": "source",
+      "notes": "Requires a valid Path id and finite positive Number factor. Returns false without changing the current catalog on invalid input or a replacement-catalog preparation failure. Existing Vehicle routes are preserved; physical length/radius/speed do not change. Implementation spelling: set_path_weight_factor().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Vehicle_Count(path_id)",
+      "purpose": "Returns how many Vehicles currently occupy a Path.",
+      "syntax": "set result = Path_Vehicle_Count(path_id)",
+      "example": "set result = Path_Vehicle_Count(path_id)",
+      "example_status": "source",
+      "notes": "Read-only. Invalid id returns 0. Implementation spelling: path_vehicle_count().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Vehicle_List(path_id)",
+      "purpose": "Returns the Vehicles currently on a Path, sorted by Vehicle id.",
+      "syntax": "set result = Path_Vehicle_List(path_id)",
+      "example": "set result = Path_Vehicle_List(path_id)",
+      "example_status": "source",
+      "notes": "Read-only snapshot list; usable with for each. Invalid id returns an empty list. Implementation spelling: path_vehicle_list().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Path_Color(path_id)",
+      "purpose": "Returns the runtime color set by set_path_color, or null.",
+      "syntax": "set result = Path_Color(path_id)",
+      "example": "set result = Path_Color(path_id)",
+      "example_status": "source",
+      "notes": "Presentation value only; reset at Run restart. Implementation spelling: path_color().",
+      "related": "Path"
+    },
+    {
+      "category": "Path Functions",
+      "subcategory": "",
+      "title": "Set_Path_Color(path_id, color)",
+      "purpose": "Sets a runtime display color (text or number) on a Path; null clears it.",
+      "syntax": "call Set_Path_Color(path_id, color)",
+      "example": "call Set_Path_Color(path_id, color)",
+      "example_status": "source",
+      "notes": "Does not change routing, physics or results. Studio 3D draws only \"#RRGGBB\"/\"#RRGGBBAA\" text or a 0..16777215 integer; other text (e.g. a color name) is stored for path_color but not drawn. Implementation spelling: set_path_color().",
+      "related": "Path"
     },
     {
       "category": "Attribute Reference",
@@ -1047,7 +1619,7 @@
       "example": "print(vehicle.station);",
       "example_status": "source",
       "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR. Alias vehicle.location resolves to the same value.",
-      "related": "vehicle.location"
+      "related": "vehicle.location, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1057,8 +1629,8 @@
       "syntax": "vehicle.from",
       "example": "print(vehicle.from);",
       "example_status": "source",
-      "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR.",
-      "related": "vehicle.fromstation"
+      "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR. ",
+      "related": "vehicle.fromstation, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1068,8 +1640,8 @@
       "syntax": "vehicle.destination",
       "example": "print(vehicle.destination);",
       "example_status": "source",
-      "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR.",
-      "related": "vehicle.destinationstation"
+      "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR. ",
+      "related": "vehicle.destinationstation, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1080,7 +1652,7 @@
       "example": "print(vehicle.phase);",
       "example_status": "source",
       "notes": "Type: String. Access: read-only. Modules: OHT, AMR. Alias vehicle.status resolves to the same value.",
-      "related": "vehicle.status"
+      "related": "vehicle.status, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1091,7 +1663,7 @@
       "example": "print(vehicle.current_speed);",
       "example_status": "source",
       "notes": "Type: Number (mm/s). Access: read-only. Modules: OHT, AMR. OHT reads the Rail Vehicle motion speed; AMR reads the robot linear speed.",
-      "related": "vehicle.speed / vehicle.velocity"
+      "related": "vehicle.speed / vehicle.velocity, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1102,7 +1674,7 @@
       "example": "print(vehicle.remaining_distance);",
       "example_status": "source",
       "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR. Zero is valid at a destination or when no route is active.",
-      "related": "vehicle.route_remaining / vehicle.route_remaining_distance"
+      "related": "vehicle.route_remaining / vehicle.route_remaining_distance, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1112,8 +1684,8 @@
       "syntax": "vehicle.x",
       "example": "print(vehicle.x);",
       "example_status": "source",
-      "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR.",
-      "related": "vehicle.x_mm"
+      "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR. ",
+      "related": "vehicle.x_mm, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1123,8 +1695,8 @@
       "syntax": "vehicle.y",
       "example": "print(vehicle.y);",
       "example_status": "source",
-      "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR.",
-      "related": "vehicle.y_mm"
+      "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR. ",
+      "related": "vehicle.y_mm, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1135,7 +1707,7 @@
       "example": "print(vehicle.heading);",
       "example_status": "source",
       "notes": "Type: Number (rad) or null. Access: read-only. Modules: OHT, AMR. OHT can return null only when a legacy snapshot has no authoritative heading.",
-      "related": "vehicle.heading_rad"
+      "related": "vehicle.heading_rad, OHT, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1145,7 +1717,7 @@
       "syntax": "vehicle.rotating_in_place",
       "example": "print(vehicle.rotating_in_place);",
       "example_status": "source",
-      "notes": "Type: Bool. Access: read-only. Modules: OHT, AMR.",
+      "notes": "Type: Bool. Access: read-only. Modules: OHT, AMR. ",
       "related": "OHT, AMR"
     },
     {
@@ -1157,7 +1729,7 @@
       "example": "print(vehicle.current_path);",
       "example_status": "source",
       "notes": "Type: Number or null. Access: read-only. Modules: OHT. AMR free-floor motion has no equivalent Rail Path ID.",
-      "related": "vehicle.path"
+      "related": "vehicle.path, OHT"
     },
     {
       "category": "Attribute Reference",
@@ -1195,13 +1767,79 @@
     {
       "category": "Attribute Reference",
       "subcategory": "",
+      "title": "vehicle.color [OHT]",
+      "purpose": "Sets or reads the Vehicle display color shown in Studio 3D; set null to clear it.",
+      "syntax": "vehicle.color",
+      "example": "set vehicle.color = \"#ff8000\";",
+      "example_status": "source",
+      "notes": "Type: String, Number or null. Access: read/write. Modules: OHT. Accepts \"#RRGGBB\", \"#RRGGBBAA\" or a number 0..0xFFFFFF; named colors (red) are rejected. Reading returns the value you set, or null. Alpha is accepted but not drawn. Overrides the Phase color and still shows after oht.color_fixed. Display only: routing, physics and results do not change. AMR is not supported yet.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "vehicle.type [OHT]",
+      "purpose": "Returns the Vehicle type name assigned when the Run placed the Vehicle, or null when none was assigned.",
+      "syntax": "vehicle.type",
+      "example": "print(vehicle.type);",
+      "example_status": "source",
+      "notes": "Type: String or null. Access: read-only. Modules: OHT. Writes are rejected. vehicle.length/width/height remain unavailable until a per-Vehicle size owner exists.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "vehicle.defined_velocity [OHT]",
+      "purpose": "Sets or reads the maximum speed limit of this one Vehicle.",
+      "syntax": "vehicle.defined_velocity",
+      "example": "set vehicle.defined_velocity = 1500;",
+      "example_status": "source",
+      "notes": "Type: Number (mm/s). Access: read/write. Modules: OHT. Accepts a finite positive number only (set; ++/--, null, text and bool are rejected). A value at or above the Run speed is limited to the Run speed. Reading returns the limit now in effect (the Run speed when you never set one). Only lowers this Vehicle's top speed; braking and following distances are unchanged. Applied from the next speed decision and cleared at Run restart. AMR is not supported yet.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "vehicle.acceleration [OHT]",
+      "purpose": "Sets or reads this Vehicle's acceleration used by the OHT motion integrator.",
+      "syntax": "vehicle.acceleration",
+      "example": "set vehicle.acceleration = 1200;",
+      "example_status": "source",
+      "notes": "Type: Number (mm/s^2). Access: read/write. Modules: OHT. Accepts a finite positive Number with set only; ++/--, null, text and bool are rejected. Unset Vehicles use the Run acceleration. The value applies from the next integration and is cleared at Run restart. AMR is not supported.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "vehicle.deceleration [OHT]",
+      "purpose": "Sets or reads this Vehicle's deceleration used by the OHT motion integrator.",
+      "syntax": "vehicle.deceleration",
+      "example": "set vehicle.deceleration = 1500;",
+      "example_status": "source",
+      "notes": "Type: Number (mm/s^2). Access: read/write. Modules: OHT. Accepts a finite positive Number at or above the Run deceleration with set only. Lower values, ++/--, null, text and bool are rejected without changing the current value. Safety-distance planning keeps the conservative Run assumptions. Cleared at Run restart. AMR is not supported.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "vehicle.target_velocity [OHT]",
+      "purpose": "Requests this Vehicle's target speed and reads the effective target used by the engine.",
+      "syntax": "vehicle.target_velocity",
+      "example": "set vehicle.target_velocity = 900;",
+      "example_status": "source",
+      "notes": "Type: Number (mm/s). Access: read/write. Modules: OHT. Accepts a finite non-negative Number with set only. Zero requests a normal integrated stop. The effective target cannot exceed defined_velocity, Run, path/curve, Sensor or safety limits; reading returns that effective engine target rather than the raw request. Cleared at Run restart. AMR is not supported.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
       "title": "vehicle.angular_speed [AMR]",
       "purpose": "Returns current AMR angular speed.",
       "syntax": "vehicle.angular_speed",
       "example": "print(vehicle.angular_speed);",
       "example_status": "source",
-      "notes": "Type: Number (rad/s). Access: read-only. Modules: AMR.",
-      "related": "vehicle.angular_speed_rad_s"
+      "notes": "Type: Number (rad/s). Access: read-only. Modules: AMR. ",
+      "related": "vehicle.angular_speed_rad_s, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1211,8 +1849,8 @@
       "syntax": "vehicle.z",
       "example": "print(vehicle.z);",
       "example_status": "source",
-      "notes": "Type: Number (mm). Access: read-only. Modules: AMR.",
-      "related": "vehicle.z_mm"
+      "notes": "Type: Number (mm). Access: read-only. Modules: AMR. ",
+      "related": "vehicle.z_mm, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1222,8 +1860,8 @@
       "syntax": "vehicle.traffic_state",
       "example": "print(vehicle.traffic_state);",
       "example_status": "source",
-      "notes": "Type: String. Access: read-only. Modules: AMR.",
-      "related": "vehicle.traffic"
+      "notes": "Type: String. Access: read-only. Modules: AMR. ",
+      "related": "vehicle.traffic, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1234,7 +1872,7 @@
       "example": "print(vehicle.schedjobs.size);",
       "example_status": "source",
       "notes": "Type: List<ScheduleJob>. Access: read-only. Modules: OHT. AMR automatic dispatch does not expose this OHT ScheduleJob list.",
-      "related": "vehicle.schedulejobs"
+      "related": "vehicle.schedulejobs, OHT"
     },
     {
       "category": "Attribute Reference",
@@ -1245,7 +1883,7 @@
       "example": "set(vehicle.current_schedjob, job);",
       "example_status": "source",
       "notes": "Type: ScheduleJob or null. Access: read/write. Modules: OHT. Only a live job owned by the same Vehicle can be selected.",
-      "related": "vehicle.currentschedjob"
+      "related": "vehicle.currentschedjob, OHT"
     },
     {
       "category": "Attribute Reference",
@@ -1256,7 +1894,7 @@
       "example": "print(vehicle.battery);",
       "example_status": "source",
       "notes": "Type: Number. Access: read-only. Modules: AMR. OHT does not expose a battery attribute through this Host.",
-      "related": "vehicle.batterypercent"
+      "related": "vehicle.batterypercent, AMR"
     },
     {
       "category": "Attribute Reference",
@@ -1277,7 +1915,7 @@
       "syntax": "vehicle.blocked_since_seconds",
       "example": "print(vehicle.blocked_since_seconds);",
       "example_status": "source",
-      "notes": "Type: Number (s) or null. Access: read-only. Modules: OHT, AMR.",
+      "notes": "Type: Number (s) or null. Access: read-only. Modules: OHT, AMR. ",
       "related": "OHT, AMR"
     },
     {
@@ -1310,7 +1948,7 @@
       "syntax": "load.id",
       "example": "print(load.id);",
       "example_status": "source",
-      "notes": "Type: Number. Access: read-only. Modules: OHT.",
+      "notes": "Type: Number. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1321,7 +1959,7 @@
       "syntax": "load.name",
       "example": "print(load.name);",
       "example_status": "source",
-      "notes": "Type: String. Access: read-only. Modules: OHT.",
+      "notes": "Type: String. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1332,7 +1970,7 @@
       "syntax": "load.vehicle",
       "example": "print(load.vehicle);",
       "example_status": "source",
-      "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT.",
+      "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1344,7 +1982,7 @@
       "example": "print(load.location);",
       "example_status": "source",
       "notes": "Type: Number or null. Access: read/write. Modules: OHT. Writes participate in pending scripted transport endpoint binding.",
-      "related": "load.from / load.source aliases are accepted by transport binding"
+      "related": "load.from / load.source aliases are accepted by transport binding, OHT"
     },
     {
       "category": "Attribute Reference",
@@ -1355,7 +1993,7 @@
       "example": "print(load.destination);",
       "example_status": "source",
       "notes": "Type: Number or null. Access: read/write. Modules: OHT. Writes participate in pending scripted transport endpoint binding.",
-      "related": "load.to / load.target aliases are accepted by transport binding"
+      "related": "load.to / load.target aliases are accepted by transport binding, OHT"
     },
     {
       "category": "Attribute Reference",
@@ -1365,7 +2003,40 @@
       "syntax": "load.onboard",
       "example": "print(load.onboard);",
       "example_status": "source",
-      "notes": "Type: Bool. Access: read-only. Modules: OHT.",
+      "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "load.heading [OHT]",
+      "purpose": "Returns material world yaw in degrees when direction is known.",
+      "syntax": "load.heading",
+      "example": "print(load.heading);",
+      "example_status": "source",
+      "notes": "Type: Number (deg) or null. Access: read-only. Modules: OHT. Unlike vehicle.heading, this value is degrees.",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "load.is_rotating [OHT]",
+      "purpose": "Returns true while the material Gripper rotation is active.",
+      "syntax": "load.is_rotating",
+      "example": "print(load.is_rotating);",
+      "example_status": "source",
+      "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
+      "related": "OHT"
+    },
+    {
+      "category": "Attribute Reference",
+      "subcategory": "",
+      "title": "load.rotation_remaining [OHT]",
+      "purpose": "Returns remaining material rotation time in seconds.",
+      "syntax": "load.rotation_remaining",
+      "example": "print(load.rotation_remaining);",
+      "example_status": "source",
+      "notes": "Type: Number (s). Access: read-only. Modules: OHT. Returns zero when inactive.",
       "related": "OHT"
     },
     {
@@ -1376,7 +2047,7 @@
       "syntax": "load.alive",
       "example": "print(load.alive);",
       "example_status": "source",
-      "notes": "Type: Bool. Access: read-only. Modules: OHT.",
+      "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1398,7 +2069,7 @@
       "syntax": "job.id",
       "example": "print(job.id);",
       "example_status": "source",
-      "notes": "Type: Number. Access: read-only. Modules: OHT.",
+      "notes": "Type: Number. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1409,7 +2080,7 @@
       "syntax": "job.type",
       "example": "print(job.type);",
       "example_status": "source",
-      "notes": "Type: String. Access: read-only. Modules: OHT.",
+      "notes": "Type: String. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1420,7 +2091,7 @@
       "syntax": "job.vehicle",
       "example": "print(job.vehicle);",
       "example_status": "source",
-      "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT.",
+      "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1431,7 +2102,7 @@
       "syntax": "job.load",
       "example": "print(job.load);",
       "example_status": "source",
-      "notes": "Type: Load or null. Access: read-only. Modules: OHT.",
+      "notes": "Type: Load or null. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1453,7 +2124,7 @@
       "syntax": "job.released_us",
       "example": "print(job.released_us);",
       "example_status": "source",
-      "notes": "Type: Number. Access: read-only. Modules: OHT.",
+      "notes": "Type: Number. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1464,7 +2135,7 @@
       "syntax": "job.alive",
       "example": "print(job.alive);",
       "example_status": "source",
-      "notes": "Type: Bool. Access: read-only. Modules: OHT.",
+      "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
@@ -1475,7 +2146,7 @@
       "syntax": "job.current",
       "example": "print(job.current);",
       "example_status": "source",
-      "notes": "Type: Bool. Access: read-only. Modules: OHT.",
+      "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
       "related": "OHT"
     },
     {
