@@ -184,14 +184,12 @@ html[lang="ko"] .hero h1.hero-platform-title{line-height:1.16;padding-bottom:.12
 .gradient{padding-bottom:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* Layout consistency pass: unify section headers, vertical rhythm and card alignment. Override-only. */
-#history .history-head h2,#solutions .solution-title,#consulting .heading h2,#research .heading h2{font-size:clamp(28px,3.4vw,42px);font-weight:900;line-height:1.15;letter-spacing:-.045em}
+#solutions .solution-title,#consulting .heading h2,#research .heading h2{font-size:clamp(28px,3.4vw,42px);font-weight:900;line-height:1.15;letter-spacing:-.045em}
 #solutions .solution-title{color:var(--ink)}
 #solutions .solution-heading .kicker{margin-bottom:10px}
-#history,#solutions,#consulting,#research,#tutorial,main>section:last-of-type{padding-top:56px;padding-bottom:56px}
+#solutions,#consulting,#research,#tutorial,main>section:last-of-type{padding-top:56px;padding-bottom:56px}
 #engine-performance{padding:0 0 56px}
 #consulting .heading,#research .heading{align-items:end;margin-bottom:24px}
-#history .history-head{margin-bottom:22px}
-#history .history-item:not(.history-item--development){grid-template-columns:128px minmax(0,1fr);column-gap:18px}
 .consulting-services article{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .consulting-services article b{display:block}
 .consulting-services article h4{margin:0;text-wrap:pretty;word-break:keep-all}
@@ -202,10 +200,9 @@ html[lang="ko"] .hero h1.hero-platform-title{line-height:1.16;padding-bottom:.12
 #research .research-card{gap:6px}
 .tutorial-heading .kicker{margin-bottom:12px}
 @media(max-width:760px){
-#history,#solutions,#consulting,#research,#tutorial,main>section:last-of-type{padding-top:36px;padding-bottom:36px}
+#solutions,#consulting,#research,#tutorial,main>section:last-of-type{padding-top:36px;padding-bottom:36px}
 #engine-performance{padding-bottom:36px}
-#history .history-item:not(.history-item--development){grid-template-columns:92px minmax(0,1fr);column-gap:10px}
-#history .history-head h2,#solutions .solution-title,#consulting .heading h2,#research .heading h2{font-size:clamp(26px,7.4vw,34px)}
+#solutions .solution-title,#consulting .heading h2,#research .heading h2{font-size:clamp(26px,7.4vw,34px)}
 }
 .cta h2{font-size:clamp(30px,4vw,48px);line-height:1.14;letter-spacing:-.05em}
 .performance-section-heading{margin:0 0 20px}
@@ -240,3 +237,31 @@ html[lang="ko"] .hero h1.hero-platform-title{line-height:1.16;padding-bottom:.12
 #engine-performance .performance-panel .performance-compare{margin-top:30px;padding-top:30px;border-top:1px solid rgba(55,96,145,.16)}
 #engine-performance .performance-panel .performance-shot-title{margin-top:30px;padding-top:30px;border-top:1px solid rgba(55,96,145,.16)}
 #engine-performance .performance-panel .performance-title-sub{font-size:.62em;font-weight:800;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+
+/* 2026-11-30: AI software company positioning */
+.lead strong{color:var(--deep);font-weight:900}
+.hero.hero-simple{grid-template-columns:minmax(0,840px);min-height:610px;justify-content:start;align-content:center;padding-top:82px;padding-bottom:82px}
+.hero-simple .lead{max-width:680px}
+#solutions .solution-heading{margin-bottom:26px}
+#solutions .solution-heading .kicker{margin:0 0 10px;color:var(--brand);font-size:13px;font-weight:900;line-height:1.5;letter-spacing:.08em}
+#solutions .solution-title{margin:0;color:var(--ink);font-size:clamp(32px,3.4vw,44px);font-weight:900;line-height:1.12;letter-spacing:-.045em}
+.business-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.business-card{min-width:0;min-height:430px;padding:32px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:var(--shadow)}
+.business-sim{background:linear-gradient(145deg,rgba(222,235,244,.97),rgba(255,255,255,.86))}
+.business-mcp{background:linear-gradient(145deg,rgba(235,232,247,.97),rgba(255,255,255,.86))}
+.business-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.business-index{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.76);color:var(--brand);font-size:12px;font-weight:950}
+.business-category{color:var(--muted);font-size:10px;font-weight:950;letter-spacing:.09em}
+.business-card h3{margin:36px 0 12px;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.055em}
+.business-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.business-card .business-lead{margin-bottom:10px;color:var(--ink);font-size:18px;font-weight:850;line-height:1.5}
+.business-card .tags{margin-top:24px}
+.business-card .tags span{font-size:12px}
+.business-link{align-self:flex-start;margin-top:auto;padding-top:28px;color:var(--deep);font-size:13px;font-weight:900;border-bottom:1px solid rgba(41,75,88,.25)}
+#consulting .heading .kicker{margin:0 0 10px;color:var(--brand);font-size:13px;font-weight:900;line-height:1.5;letter-spacing:.08em}
+#consulting .heading h2{font-size:clamp(32px,3.4vw,44px);font-weight:900;line-height:1.12;letter-spacing:-.045em}
+.consulting-panel.mcp-solutions{border-color:rgba(122,118,170,.26);background:linear-gradient(145deg,rgba(235,232,247,.96),rgba(255,255,255,.84))}
+.mcp-solutions .consulting-label{background:rgba(122,118,170,.13);color:#68658d}
+.mcp-solutions .consulting-services article{background:rgba(255,255,255,.9)}
+@media(max-width:1050px){.hero.hero-simple{min-height:520px}.business-grid{grid-template-columns:1fr}.business-card{min-height:390px}}
+@media(max-width:680px){.hero.hero-simple{min-height:430px;padding-top:52px;padding-bottom:52px}.business-grid{gap:12px}.business-card{min-height:0;padding:22px;border-radius:24px}.business-card h3{margin-top:24px}.business-card .business-lead{font-size:16px}.business-card .business-link{padding-top:22px}}

@@ -11,11 +11,11 @@
 <link rel="alternate" type="text/markdown" href="/help/syntax.md">
 <link rel="stylesheet" href="/help/help.css?v=20261013-3">
 <script src="/help/help.js?v=20261026-1" defer></script>
-<link rel="stylesheet" href="/site-nav.css?v=20261016-1">
+<link rel="stylesheet" href="/site-nav.css?v=20261130-1">
 </head>
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
-<script src="/site-nav.js"></script>
+<script src="/site-nav.js?v=20261130-1"></script>
 <main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Core Actions</p><h1>Core Actions</h1><p class="lead">11 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="create-job" data-search="create job Creates one transport Job from a From Station to a To Station. It does not wait for the Job to finish. create job from &lt;From&gt; to &lt;To&gt; model.run, set, print to log From / To are Station names: quote a literal name (&quot;STK_01&quot;); an unquoted name is read as a variable (for example vs_From(j)). After the Job is created, dispatch is the same as Auto Simulation From-To (route assembly, idle Vehicle assignment, otherwise the pending queue); GRS only decides when Jobs are created. A pair whose route cannot be assembled is skipped and the run continues. A malformed statement is rejected at Compile with GRS_CREATE_JOB_SYNTAX. OHT only."><h3><a href="#create-job">create job</a></h3><dl><dt>Purpose</dt><dd>Creates one transport Job from a From Station to a To Station. It does not wait for the Job to finish.</dd><dt>Syntax</dt><dd><pre>create job from &lt;From&gt; to &lt;To&gt;</pre></dd><dt>Example</dt><dd><pre>begin model.run event
     create job from &quot;OHT_ST_01&quot; to &quot;OHT_ST_02&quot;
     create job from vs_From(j) to vs_To(j)

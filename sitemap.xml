@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gigaroute.ai/</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://gigaroute.ai/business/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://gigaroute.ai/privatepc-bridge/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://gigaroute.ai/gigasim/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://gigaroute.ai/help/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gigaroute.ai/help/language.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gigaroute.ai/help/getting-started.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -13,11 +16,6 @@
   <url><loc>https://gigaroute.ai/help/humanoid.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gigaroute.ai/help/syntax.md</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gigaroute.ai/help/reference.json</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://gigaroute.ai/history/</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://gigaroute.ai/history/index-en.html</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://gigaroute.ai/history/index-zh.html</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://gigaroute.ai/history/index-es.html</loc><lastmod>2026-10-15</lastmod></url>
-  <url><loc>https://gigaroute.ai/history/index-ja.html</loc><lastmod>2026-10-15</lastmod></url>
   <url><loc>https://gigaroute.ai/help/asrs-functions.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gigaroute.ai/help/file-io.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://gigaroute.ai/help/material-rotation.html</loc><lastmod>2026-11-29</lastmod></url>

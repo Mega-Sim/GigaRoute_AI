@@ -4,23 +4,30 @@
   if (!header) return;
   var lang = document.documentElement.lang || 'en';
   var T = {
-    ko: { home: '/', hist: '/history/', yt: '/youtube/', help: 'Help', homeLabel: '홈', prod: '제품', cons: '컨설팅', res: 'Research' },
-    en: { home: '/index-en.html', hist: '/history/index-en.html', yt: '/youtube/index-en.html', help: 'Help', homeLabel: 'Home', prod: 'Products', cons: 'Consulting', res: 'Research' },
-    es: { home: '/index-es.html', hist: '/history/index-es.html', yt: '/youtube/index-en.html', help: 'Help', homeLabel: 'Inicio', prod: 'Productos', cons: 'Consultoría', res: 'Investigación' },
-    ja: { home: '/index-ja.html', hist: '/history/index-ja.html', yt: '/youtube/index-en.html', help: 'Help', homeLabel: 'ホーム', prod: '製品', cons: 'コンサルティング', res: '研究' },
-    'zh-CN': { home: '/index-zh.html', hist: '/history/index-zh.html', yt: '/youtube/index-en.html', help: 'Help', homeLabel: '首页', prod: '产品', cons: '咨询', res: '研究' }
+    ko: { home: '/', homeLabel: '홈', business: 'Business', smart: 'Smart Manufacturing', overview: '소개', performance: '성능', research: 'Research', help: 'Help', download: 'Download' },
+    en: { home: '/index-en.html', homeLabel: 'Home', business: 'Business', smart: 'Smart Manufacturing', overview: 'Overview', performance: 'Performance', research: 'Research', help: 'Help', download: 'Download' },
+    es: { home: '/index-es.html', homeLabel: 'Inicio', business: 'Negocio', smart: 'Fabricación inteligente', overview: 'Descripción', performance: 'Rendimiento', research: 'Investigación', help: 'Ayuda', download: 'Descargar' },
+    ja: { home: '/index-ja.html', homeLabel: 'ホーム', business: '事業', smart: 'スマート製造', overview: '概要', performance: '性能', research: '研究', help: 'ヘルプ', download: 'ダウンロード' },
+    'zh-CN': { home: '/index-zh.html', homeLabel: '首页', business: '业务', smart: '智能制造', overview: '产品介绍', performance: '性能', research: '研究', help: '帮助', download: '下载' }
   };
   var t = T[lang] || T.en;
   var home = header.getAttribute('data-site-nav-home') || t.home;
-  var path = location.pathname;
-  var cur = path.indexOf('/history/') === 0 ? 'history' : path.indexOf('/youtube/') === 0 ? 'youtube' : path.indexOf('/help/') === 0 ? 'help' : '';
   var search = header.querySelector('.searchbox');
-  function link(key, href, label) {
-    return '<a href="' + href + '"' + (cur === key ? ' aria-current="page"' : '') + '>' + label + '</a>';
-  }
+  var youtube = lang === 'ko' ? '/youtube/' : '/youtube/index-en.html';
+  var download = 'https://updates.gigaroute.ai/stable/GigaSim_Setup_latest.exe';
+  var business = '<details class="site-business"><summary>' + t.business + '</summary><div class="site-business-menu">' +
+    '<a class="site-business-product" href="/privatepc-bridge/"><span>AI SW</span><strong>PrivatePC Bridge</strong></a>' +
+    '<details class="site-gigasim"><summary><span>' + t.smart + '</span><strong>GigaSim</strong></summary><div class="site-gigasim-menu">' +
+    '<a href="/gigasim/">' + t.overview + '</a>' +
+    '<a href="/gigasim/#engine-performance">' + t.performance + '</a>' +
+    '<a href="' + youtube + '">YouTube</a>' +
+    '<a href="/gigasim/#research">' + t.research + '</a>' +
+    '<a href="/help/">' + t.help + '</a>' +
+    '<a href="' + download + '" target="_blank" rel="noopener noreferrer">' + t.download + '</a>' +
+    '</div></details></div></details>';
   header.innerHTML = '<div class="wrap"><nav>' +
     '<a class="brand" href="' + home + '"><span class="mark">GR</span>GigaRoute AI</a>' +
-    '<div class="links">' + link('history', t.hist, 'History') + link('', home + '#solutions', t.prod) + link('', home + '#consulting', t.cons) + link('', home + '#research', t.res) + link('youtube', t.yt, 'YouTube') + link('help', '/help/', t.help) + '</div>' +
+    '<div class="links">' + business + '</div>' +
     '<div class="nav-right"><a class="nav-home" href="' + home + '">' + t.homeLabel + '</a></div></nav></div>';
   if (search) header.querySelector('.nav-right').insertAdjacentElement('afterbegin', search);
 })();

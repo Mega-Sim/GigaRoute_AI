@@ -11,11 +11,11 @@
 <link rel="alternate" type="text/markdown" href="/help/syntax.md">
 <link rel="stylesheet" href="/help/help.css?v=20261013-3">
 <script src="/help/help.js?v=20261026-1" defer></script>
-<link rel="stylesheet" href="/site-nav.css?v=20261016-1">
+<link rel="stylesheet" href="/site-nav.css?v=20261130-1">
 </head>
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
-<script src="/site-nav.js"></script>
+<script src="/site-nav.js?v=20261130-1"></script>
 <main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / GRS Language</p><h1>GRS Language</h1><p class="lead">3 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="time-duration" data-search="Time duration Time represents an elapsed simulation duration, stored as signed integer microseconds. &lt;number&gt; sec | &lt;number&gt; min | &lt;number&gt; hour Variable, set, print to log Time is different from Integer/Real. Time + Time and Time - Time yield Time; Time multiplied or divided by a number yields Time; Time / Time yields a ratio. Comparisons require two Time values. Logs render durations in seconds. Unit aliases sec/secs/second(s), min/mins/minute(s), hr/hrs/hour(s), day(s) are accepted. Plain numbers remain Integer/Real. Numeric wait for a Time is supported in model.run and humanoid.run; other Humanoid motion-completion waits are supported where the frontend allows them. Numeric wait in AMR.init or ordinary Vehicle events is rejected."><h3><a href="#time-duration">Time duration</a></h3><dl><dt>Purpose</dt><dd>Time represents an elapsed simulation duration, stored as signed integer microseconds.</dd><dt>Syntax</dt><dd><pre>&lt;number&gt; sec | &lt;number&gt; min | &lt;number&gt; hour</pre></dd><dt>Example</dt><dd><pre>begin model.init event
     set pickupTime = 10 sec
     set cycleTime = 2 hour + 30 min
