@@ -16,7 +16,7 @@
   var youtube = lang === 'ko' ? '/youtube/' : '/youtube/index-en.html';
   var download = 'https://updates.gigaroute.ai/stable/GigaSim_Setup_latest.exe';
   var business = '<details class="site-business"><summary>' + t.business + '</summary><div class="site-business-menu">' +
-    '<a class="site-business-product" href="/privatepc-bridge/"><span>AI SW</span><strong>PrivatePC Bridge</strong></a>' +
+    '<a class="site-business-product" href="https://bridge.gigaroute.ai"><span>AI SW</span><strong>PrivatePC Bridge</strong></a>' +
     '<details class="site-gigasim"><summary><span>' + t.smart + '</span><strong>GigaSim</strong></summary><div class="site-gigasim-menu">' +
     '<a href="/gigasim/">' + t.overview + '</a>' +
     '<a href="/gigasim/#engine-performance">' + t.performance + '</a>' +
