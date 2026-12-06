@@ -3115,18 +3115,25 @@ set result = Humanoid_Joint_Deg(robot, joint_name)
 **Syntax:**
 
 ~~~grs
-call Search_Path(from_station, to_station)
+set result = Search_Path(from_station, to_station)
 ~~~
 
-**Example:**
+**Example (source-derived, not newly compiled):**
 
 ~~~grs
-call Search_Path(from_station, to_station)
+begin path.cost event
+    set cost = distance
+end
+
+begin model.run event
+    set result = Search_Path("OHT_ST_01", "OHT_ST_02")
+    print result to log
+end
 ~~~
 
-**Notes:** OHT path cost declaration required; topology query only, no assignment; null when unavailable. Implementation spelling: search_path().
+**Notes:** OHT only. Requires a path.cost declaration; topology query only, no assignment or dispatch. Returns a list of numeric directed Path IDs, or null when unavailable. The declaration contains exactly one set cost expression, a nonnegative linear combination of distance, path_weight and traffic, with no standalone constant and a positive coefficient for distance or path_weight. The path cost declaration is compile-time metadata, not an ordinary runtime event. Replace Station names with actual reachable Stations. Invalid cost expressions: GRS_PATH_COST_EXPRESSION. Implementation spelling: search_path().
 
-**Related:** Path
+**Related:** Path, path.cost, model.run
 
 ### Path_Count()
 
@@ -3323,7 +3330,7 @@ vehicle.id
 **Example:**
 
 ~~~grs
-print(vehicle.id);
+print vehicle.id to log
 ~~~
 
 **Notes:** Type: Number. Access: read-only. Modules: OHT, AMR. Physical runtime identity; not a user-defined attribute.
@@ -3343,7 +3350,7 @@ vehicle.station
 **Example:**
 
 ~~~grs
-print(vehicle.station);
+print vehicle.station to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read-only. Modules: OHT, AMR. Alias vehicle.location resolves to the same value.
@@ -3363,7 +3370,7 @@ vehicle.from
 **Example:**
 
 ~~~grs
-print(vehicle.from);
+print vehicle.from to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read-only. Modules: OHT, AMR. 
@@ -3383,7 +3390,7 @@ vehicle.destination
 **Example:**
 
 ~~~grs
-print(vehicle.destination);
+print vehicle.destination to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read-only. Modules: OHT, AMR. 
@@ -3403,7 +3410,7 @@ vehicle.phase
 **Example:**
 
 ~~~grs
-print(vehicle.phase);
+print vehicle.phase to log
 ~~~
 
 **Notes:** Type: String. Access: read-only. Modules: OHT, AMR. Alias vehicle.status resolves to the same value.
@@ -3423,7 +3430,7 @@ vehicle.current_speed
 **Example:**
 
 ~~~grs
-print(vehicle.current_speed);
+print vehicle.current_speed to log
 ~~~
 
 **Notes:** Type: Number (mm/s). Access: read-only. Modules: OHT, AMR. OHT reads the Rail Vehicle motion speed; AMR reads the robot linear speed.
@@ -3443,7 +3450,7 @@ vehicle.remaining_distance
 **Example:**
 
 ~~~grs
-print(vehicle.remaining_distance);
+print vehicle.remaining_distance to log
 ~~~
 
 **Notes:** Type: Number (mm). Access: read-only. Modules: OHT, AMR. Zero is valid at a destination or when no route is active.
@@ -3463,7 +3470,7 @@ vehicle.x
 **Example:**
 
 ~~~grs
-print(vehicle.x);
+print vehicle.x to log
 ~~~
 
 **Notes:** Type: Number (mm). Access: read-only. Modules: OHT, AMR. 
@@ -3483,7 +3490,7 @@ vehicle.y
 **Example:**
 
 ~~~grs
-print(vehicle.y);
+print vehicle.y to log
 ~~~
 
 **Notes:** Type: Number (mm). Access: read-only. Modules: OHT, AMR. 
@@ -3503,7 +3510,7 @@ vehicle.heading
 **Example:**
 
 ~~~grs
-print(vehicle.heading);
+print vehicle.heading to log
 ~~~
 
 **Notes:** Type: Number (rad) or null. Access: read-only. Modules: OHT, AMR. OHT can return null only when a legacy snapshot has no authoritative heading.
@@ -3523,7 +3530,7 @@ vehicle.rotating_in_place
 **Example:**
 
 ~~~grs
-print(vehicle.rotating_in_place);
+print vehicle.rotating_in_place to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT, AMR. 
@@ -3543,7 +3550,7 @@ vehicle.current_path
 **Example:**
 
 ~~~grs
-print(vehicle.current_path);
+print vehicle.current_path to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read-only. Modules: OHT. AMR free-floor motion has no equivalent Rail Path ID.
@@ -3563,7 +3570,7 @@ vehicle.has_assigned_job
 **Example:**
 
 ~~~grs
-print(vehicle.has_assigned_job);
+print vehicle.has_assigned_job to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. This is physical Job ownership, not merely a script custom attribute.
@@ -3583,7 +3590,7 @@ vehicle.service_remaining_seconds
 **Example:**
 
 ~~~grs
-print(vehicle.service_remaining_seconds);
+print vehicle.service_remaining_seconds to log
 ~~~
 
 **Notes:** Type: Number (s). Access: read-only. Modules: OHT. Returns zero outside Pickup/Setdown.
@@ -3603,7 +3610,7 @@ vehicle.service_duration_seconds
 **Example:**
 
 ~~~grs
-print(vehicle.service_duration_seconds);
+print vehicle.service_duration_seconds to log
 ~~~
 
 **Notes:** Type: Number (s). Access: read-only. Modules: OHT. Returns zero outside Pickup/Setdown.
@@ -3623,7 +3630,7 @@ vehicle.color
 **Example:**
 
 ~~~grs
-set vehicle.color = "#ff8000";
+set vehicle.color = "#ff8000"
 ~~~
 
 **Notes:** Type: String, Number or null. Access: read/write. Modules: OHT. Accepts "#RRGGBB", "#RRGGBBAA" or a number 0..0xFFFFFF; named colors (red) are rejected. Reading returns the value you set, or null. Alpha is accepted but not drawn. Overrides the Phase color and still shows after oht.color_fixed. Display only: routing, physics and results do not change. AMR is not supported yet.
@@ -3643,7 +3650,7 @@ vehicle.type
 **Example:**
 
 ~~~grs
-print(vehicle.type);
+print vehicle.type to log
 ~~~
 
 **Notes:** Type: String or null. Access: read-only. Modules: OHT. Writes are rejected. vehicle.length/width/height remain unavailable until a per-Vehicle size owner exists.
@@ -3663,7 +3670,7 @@ vehicle.defined_velocity
 **Example:**
 
 ~~~grs
-set vehicle.defined_velocity = 1500;
+set vehicle.defined_velocity = 1500
 ~~~
 
 **Notes:** Type: Number (mm/s). Access: read/write. Modules: OHT. Accepts a finite positive number only (set; ++/--, null, text and bool are rejected). A value at or above the Run speed is limited to the Run speed. Reading returns the limit now in effect (the Run speed when you never set one). Only lowers this Vehicle's top speed; braking and following distances are unchanged. Applied from the next speed decision and cleared at Run restart. AMR is not supported yet.
@@ -3683,7 +3690,7 @@ vehicle.acceleration
 **Example:**
 
 ~~~grs
-set vehicle.acceleration = 1200;
+set vehicle.acceleration = 1200
 ~~~
 
 **Notes:** Type: Number (mm/s^2). Access: read/write. Modules: OHT. Accepts a finite positive Number with set only; ++/--, null, text and bool are rejected. Unset Vehicles use the Run acceleration. The value applies from the next integration and is cleared at Run restart. AMR is not supported.
@@ -3703,7 +3710,7 @@ vehicle.deceleration
 **Example:**
 
 ~~~grs
-set vehicle.deceleration = 1500;
+set vehicle.deceleration = 1500
 ~~~
 
 **Notes:** Type: Number (mm/s^2). Access: read/write. Modules: OHT. Accepts a finite positive Number at or above the Run deceleration with set only. Lower values, ++/--, null, text and bool are rejected without changing the current value. Safety-distance planning keeps the conservative Run assumptions. Cleared at Run restart. AMR is not supported.
@@ -3723,7 +3730,7 @@ vehicle.target_velocity
 **Example:**
 
 ~~~grs
-set vehicle.target_velocity = 900;
+set vehicle.target_velocity = 900
 ~~~
 
 **Notes:** Type: Number (mm/s). Access: read/write. Modules: OHT. Accepts a finite non-negative Number with set only. Zero requests a normal integrated stop. The effective target cannot exceed defined_velocity, Run, path/curve, Sensor or safety limits; reading returns that effective engine target rather than the raw request. Cleared at Run restart. AMR is not supported.
@@ -3743,7 +3750,7 @@ vehicle.angular_speed
 **Example:**
 
 ~~~grs
-print(vehicle.angular_speed);
+print vehicle.angular_speed to log
 ~~~
 
 **Notes:** Type: Number (rad/s). Access: read-only. Modules: AMR. 
@@ -3763,7 +3770,7 @@ vehicle.z
 **Example:**
 
 ~~~grs
-print(vehicle.z);
+print vehicle.z to log
 ~~~
 
 **Notes:** Type: Number (mm). Access: read-only. Modules: AMR. 
@@ -3783,7 +3790,7 @@ vehicle.traffic_state
 **Example:**
 
 ~~~grs
-print(vehicle.traffic_state);
+print vehicle.traffic_state to log
 ~~~
 
 **Notes:** Type: String. Access: read-only. Modules: AMR. 
@@ -3803,7 +3810,7 @@ vehicle.schedjobs
 **Example:**
 
 ~~~grs
-print(vehicle.schedjobs.size);
+print vehicle.schedjobs.size to log
 ~~~
 
 **Notes:** Type: List<ScheduleJob>. Access: read-only. Modules: OHT. AMR automatic dispatch does not expose this OHT ScheduleJob list.
@@ -3823,7 +3830,7 @@ vehicle.current_schedjob
 **Example:**
 
 ~~~grs
-set(vehicle.current_schedjob, job);
+set vehicle.current_schedjob = job
 ~~~
 
 **Notes:** Type: ScheduleJob or null. Access: read/write. Modules: OHT. Only a live job owned by the same Vehicle can be selected.
@@ -3843,7 +3850,7 @@ vehicle.battery
 **Example:**
 
 ~~~grs
-print(vehicle.battery);
+print vehicle.battery to log
 ~~~
 
 **Notes:** Type: Number. Access: read-only. Modules: AMR. OHT does not expose a battery attribute through this Host.
@@ -3863,7 +3870,7 @@ vehicle.blocked_by
 **Example:**
 
 ~~~grs
-print(vehicle.blocked_by);
+print vehicle.blocked_by to log
 ~~~
 
 **Notes:** Type: Vehicle or null. Access: read-only. Modules: OHT, AMR. Only the Core-recorded direct blocker is returned. Dependency chains and root cause are not inferred.
@@ -3883,7 +3890,7 @@ vehicle.blocked_since_seconds
 **Example:**
 
 ~~~grs
-print(vehicle.blocked_since_seconds);
+print vehicle.blocked_since_seconds to log
 ~~~
 
 **Notes:** Type: Number (s) or null. Access: read-only. Modules: OHT, AMR. 
@@ -3903,7 +3910,7 @@ vehicle.blocked_elapsed_seconds
 **Example:**
 
 ~~~grs
-print(vehicle.blocked_elapsed_seconds);
+print vehicle.blocked_elapsed_seconds to log
 ~~~
 
 **Notes:** Type: Number (s) or null. Access: read-only. Modules: OHT, AMR. Computed on read from the existing blocked_since timestamp; no extra polling state is created.
@@ -3923,7 +3930,7 @@ vehicle.waiting_for_station
 **Example:**
 
 ~~~grs
-print(vehicle.waiting_for_station);
+print vehicle.waiting_for_station to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: AMR. Event-driven: re-evaluated only when the Station frees, not polled.
@@ -3943,7 +3950,7 @@ load.id
 **Example:**
 
 ~~~grs
-print(load.id);
+print load.id to log
 ~~~
 
 **Notes:** Type: Number. Access: read-only. Modules: OHT. 
@@ -3963,7 +3970,7 @@ load.name
 **Example:**
 
 ~~~grs
-print(load.name);
+print load.name to log
 ~~~
 
 **Notes:** Type: String. Access: read-only. Modules: OHT. 
@@ -3983,7 +3990,7 @@ load.vehicle
 **Example:**
 
 ~~~grs
-print(load.vehicle);
+print load.vehicle to log
 ~~~
 
 **Notes:** Type: Vehicle or null. Access: read-only. Modules: OHT. 
@@ -4003,7 +4010,7 @@ load.location
 **Example:**
 
 ~~~grs
-print(load.location);
+print load.location to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read/write. Modules: OHT. Writes participate in pending scripted transport endpoint binding.
@@ -4023,7 +4030,7 @@ load.destination
 **Example:**
 
 ~~~grs
-print(load.destination);
+print load.destination to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read/write. Modules: OHT. Writes participate in pending scripted transport endpoint binding.
@@ -4043,7 +4050,7 @@ load.onboard
 **Example:**
 
 ~~~grs
-print(load.onboard);
+print load.onboard to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. 
@@ -4063,7 +4070,7 @@ load.heading
 **Example:**
 
 ~~~grs
-print(load.heading);
+print load.heading to log
 ~~~
 
 **Notes:** Type: Number (deg) or null. Access: read-only. Modules: OHT. Unlike vehicle.heading, this value is degrees.
@@ -4083,7 +4090,7 @@ load.is_rotating
 **Example:**
 
 ~~~grs
-print(load.is_rotating);
+print load.is_rotating to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. 
@@ -4103,7 +4110,7 @@ load.rotation_remaining
 **Example:**
 
 ~~~grs
-print(load.rotation_remaining);
+print load.rotation_remaining to log
 ~~~
 
 **Notes:** Type: Number (s). Access: read-only. Modules: OHT. Returns zero when inactive.
@@ -4123,7 +4130,7 @@ load.alive
 **Example:**
 
 ~~~grs
-print(load.alive);
+print load.alive to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. 
@@ -4143,7 +4150,7 @@ load.state
 **Example:**
 
 ~~~grs
-print(load.state);
+print load.state to log
 ~~~
 
 **Notes:** Type: String. Access: read-only. Modules: OHT. Derived from current script material ownership/location.
@@ -4163,7 +4170,7 @@ job.id
 **Example:**
 
 ~~~grs
-print(job.id);
+print job.id to log
 ~~~
 
 **Notes:** Type: Number. Access: read-only. Modules: OHT. 
@@ -4183,7 +4190,7 @@ job.type
 **Example:**
 
 ~~~grs
-print(job.type);
+print job.type to log
 ~~~
 
 **Notes:** Type: String. Access: read-only. Modules: OHT. 
@@ -4203,7 +4210,7 @@ job.vehicle
 **Example:**
 
 ~~~grs
-print(job.vehicle);
+print job.vehicle to log
 ~~~
 
 **Notes:** Type: Vehicle or null. Access: read-only. Modules: OHT. 
@@ -4223,7 +4230,7 @@ job.load
 **Example:**
 
 ~~~grs
-print(job.load);
+print job.load to log
 ~~~
 
 **Notes:** Type: Load or null. Access: read-only. Modules: OHT. 
@@ -4243,7 +4250,7 @@ job.location
 **Example:**
 
 ~~~grs
-print(job.location);
+print job.location to log
 ~~~
 
 **Notes:** Type: Number or null. Access: read/write before commit. Modules: OHT. Committed physical jobs reject location rewrites.
@@ -4263,7 +4270,7 @@ job.released_us
 **Example:**
 
 ~~~grs
-print(job.released_us);
+print job.released_us to log
 ~~~
 
 **Notes:** Type: Number. Access: read-only. Modules: OHT. 
@@ -4283,7 +4290,7 @@ job.alive
 **Example:**
 
 ~~~grs
-print(job.alive);
+print job.alive to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. 
@@ -4303,7 +4310,7 @@ job.current
 **Example:**
 
 ~~~grs
-print(job.current);
+print job.current to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. 
@@ -4323,7 +4330,7 @@ job.physical_committed
 **Example:**
 
 ~~~grs
-print(job.physical_committed);
+print job.physical_committed to log
 ~~~
 
 **Notes:** Type: Bool. Access: read-only. Modules: OHT. #30 P4: source/destination Station, assigned/pickup/setdown/completed timestamps, and cancel state/reason are Not Implemented as ScheduleJob Attributes -- the current ScheduleJob struct does not own that state, and this Issue does not fabricate a sidecar owner for it.

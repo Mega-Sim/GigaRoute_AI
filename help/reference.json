@@ -684,7 +684,10 @@
       "example": "call Rotate_Load_By(load, angle_deg, duration)",
       "example_status": "source",
       "notes": "Duration accepts GRS Time or seconds. The OHT must be stationary in Pickup/Setdown; overlapping rotation is rejected. Implementation spelling: rotate_load_by().",
-      "related": "Material Rotation"
+      "related": "Material Rotation",
+      "function_name": "rotate_load_by",
+      "parameter_signature": "load, angle_deg, duration",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Material Rotation Functions",
@@ -695,7 +698,10 @@
       "example": "call Rotate_Load_To(load, heading_deg, duration)",
       "example_status": "source",
       "notes": "Duration accepts GRS Time or seconds. Vehicle heading remains unchanged. Implementation spelling: rotate_load_to().",
-      "related": "Material Rotation"
+      "related": "Material Rotation",
+      "function_name": "rotate_load_to",
+      "parameter_signature": "load, heading_deg, duration",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Simulation Time",
@@ -706,7 +712,10 @@
       "example": "set result = Sim_Time()",
       "example_status": "source",
       "notes": "Read-only, zero arguments. Available in OHT, AMR/AGV, Humanoid, Conveyor, Equipment and Robot script Hosts. Does not schedule work. Implementation spelling: sim_time().",
-      "related": "Simulation Time"
+      "related": "Simulation Time",
+      "function_name": "sim_time",
+      "parameter_signature": "",
+      "usage_kind": "value_expression"
     },
     {
       "category": "AMR / AGV Functions",
@@ -717,7 +726,10 @@
       "example": "call AMR_Battery(capacity_wh, drive_wh_per_m, idle_w, low_percent, critical_percent, charged_percent [, start_percent])",
       "example_status": "source",
       "notes": "Call in model.init before the first time step. critical <= low < charged; start defaults to 100 percent. Requires a prepared AMR/AGV fleet. Implementation spelling: amr_battery().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_battery",
+      "parameter_signature": "capacity_wh, drive_wh_per_m, idle_w, low_percent, critical_percent, charged_percent [, start_percent]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -728,7 +740,10 @@
       "example": "call AMR_Charger_Power(charger_station, power_kw)",
       "example_status": "source",
       "notes": "Call after amr_battery. Charger classification uses the DXF Station text layer, not the Station name. Implementation spelling: amr_charger_power().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_charger_power",
+      "parameter_signature": "charger_station, power_kw",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -739,7 +754,10 @@
       "example": "call AMR_Set_Battery([amr_number,] percent)",
       "example_status": "source",
       "notes": "Vehicle events may omit amr_number. IDs start at 1. A depleted/disabled Vehicle cannot be reactivated with this function. Implementation spelling: amr_set_battery().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_set_battery",
+      "parameter_signature": "[amr_number,] percent",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -750,7 +768,10 @@
       "example": "call AMR_Charge([amr_number])",
       "example_status": "source",
       "notes": "Vehicle events may omit amr_number. An active transport Job finishes before the Vehicle heads to a charger. Implementation spelling: amr_charge().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_charge",
+      "parameter_signature": "[amr_number]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -761,7 +782,10 @@
       "example": "call AMR_Spawn(amr_number, station)",
       "example_status": "source",
       "notes": "Call during AMR.init. AMR numbers start at 1; returns true on success. Implementation spelling: amr_spawn().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_spawn",
+      "parameter_signature": "amr_number, station",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -772,7 +796,10 @@
       "example": "call AMR_Patrol(amr_number, station_a, station_b)",
       "example_status": "source",
       "notes": "Continues after each completed patrol Job without polling; returns true on success. Implementation spelling: amr_patrol().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_patrol",
+      "parameter_signature": "amr_number, station_a, station_b",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -783,7 +810,10 @@
       "example": "call AMR_Request(amr_number, from_station, to_station)",
       "example_status": "source",
       "notes": "Endpoints must exist in the prepared AMR scenario; returns true on success. Implementation spelling: amr_request().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_request",
+      "parameter_signature": "amr_number, from_station, to_station",
+      "usage_kind": "call_statement"
     },
     {
       "category": "AMR / AGV Functions",
@@ -794,7 +824,10 @@
       "example": "call AMR_Send_To_Conveyor(conveyor_entry, conveyor_exit)",
       "example_status": "source",
       "notes": "Use in AMR vehicle.setdown; requires an AMR+Humanoid handoff module and prepared transfer endpoints. Implementation spelling: amr_send_to_conveyor().",
-      "related": "AMR / AGV"
+      "related": "AMR / AGV",
+      "function_name": "amr_send_to_conveyor",
+      "parameter_signature": "conveyor_entry, conveyor_exit",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -805,7 +838,9 @@
       "example": "call humanoid.color_fixed()",
       "example_status": "source",
       "notes": "Call from model.init. Only the display color changes; motion, timing and results are unchanged. Implementation spelling: humanoid.color_fixed().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "parameter_signature": "",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -816,7 +851,10 @@
       "example": "call Humanoid_Create(name, place | name, x_m, y_m)",
       "example_status": "source",
       "notes": "Battery starts full. Spec: (175 cm adult male). Implementation spelling: humanoid_create().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_create",
+      "parameter_signature": "name, place | name, x_m, y_m",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -827,7 +865,10 @@
       "example": "call Humanoid_Define_Place(name, work_height_mm | name, x_m, y_m [, work_height_mm])",
       "example_status": "source",
       "notes": "Defined places win over Station names. Default work height is 900 mm. Implementation spelling: humanoid_define_place().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_define_place",
+      "parameter_signature": "name, work_height_mm | name, x_m, y_m [, work_height_mm]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -838,7 +879,10 @@
       "example": "call Humanoid_Define_Obstacle(name, x1_m, y1_m, x2_m, y2_m [, level_id [, z_min_m [, z_max_m]]])",
       "example_status": "source",
       "notes": "On a level with at least one obstacle, humanoid_walk_to/walk/transfer plan a detour (AMR grid A*, body half-width + 50 mm clearance) and use its length x route_factor. Levels without obstacles keep straight-line x route_factor. A walk with no route is rejected. Already planned walks are not re-planned. Height range (default floor to ceiling): an obstacle blocks a Humanoid only if z_max > 0.1 m and z_min < its height, so a low curb is stepped over and an overhead beam is walked under. AMR positions at request time are treated as temporary obstacles on the walk. Implementation spelling: humanoid_define_obstacle().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_define_obstacle",
+      "parameter_signature": "name, x1_m, y1_m, x2_m, y2_m [, level_id [, z_min_m [, z_max_m]]]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -849,7 +893,10 @@
       "example": "call Humanoid_Remove_Obstacle(name)",
       "example_status": "source",
       "notes": "Affects walks requested afterwards. Implementation spelling: humanoid_remove_obstacle().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_remove_obstacle",
+      "parameter_signature": "name",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -860,7 +907,10 @@
       "example": "call Humanoid_Define_Zone(name, x1_m, y1_m, x2_m, y2_m [, capacity [, level_id]])",
       "example_status": "source",
       "notes": "A Humanoid entering from outside waits at the entrance until the zone has room (first-requested first-served). Only walking time inside the zone is counted; standing Humanoids and other vehicle types do not occupy it. Zones on one level must not overlap. Implementation spelling: humanoid_define_zone().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_define_zone",
+      "parameter_signature": "name, x1_m, y1_m, x2_m, y2_m [, capacity [, level_id]]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -871,7 +921,10 @@
       "example": "call Humanoid_Define_Cart(name, x_m, y_m [, heading_deg [, level_id]] | name, station [, heading_deg])",
       "example_status": "source",
       "notes": "While attached (humanoid_attach_cart) the cart pose is derived from the humanoid pose. Unregistered cart names keep the old label-only behaviour. Implementation spelling: humanoid_define_cart().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_define_cart",
+      "parameter_signature": "name, x_m, y_m [, heading_deg [, level_id]] | name, station [, heading_deg]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -882,7 +935,10 @@
       "example": "call Humanoid_Set_Cart(cart, parameter, value)",
       "example_status": "source",
       "notes": "Rejected while the cart is attached. Implementation spelling: humanoid_set_cart().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_set_cart",
+      "parameter_signature": "cart, parameter, value",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -893,7 +949,10 @@
       "example": "call Humanoid_Cart_State(cart, key)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_cart_state().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_cart_state",
+      "parameter_signature": "cart, key",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -904,7 +963,10 @@
       "example": "call Humanoid_Cart_Slot(cart, index, axis)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_cart_slot().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_cart_slot",
+      "parameter_signature": "cart, index, axis",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -915,7 +977,10 @@
       "example": "set result = Humanoid_Route_Distance(robot, place)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_route_distance().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_route_distance",
+      "parameter_signature": "robot, place",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -926,7 +991,10 @@
       "example": "set result = Humanoid_Zone_Wait(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_zone_wait().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_zone_wait",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -937,7 +1005,10 @@
       "example": "call Humanoid_Set(robot, parameter, value)",
       "example_status": "source",
       "notes": "walk_speed/carry_speed/cart_speed/accel/decel are m/s(^2); turn_speed deg/s; payload_one_arm/payload_two_arm/item_mass kg; *_seconds, robot_time_factor, route_factor, battery_capacity_wh, battery_percent, *_power_w, low_battery_percent, mass_kg. Implementation spelling: humanoid_set().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_set",
+      "parameter_signature": "robot, parameter, value",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -948,7 +1019,10 @@
       "example": "set result = Humanoid_Spec([robot,] parameter)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_spec().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_spec",
+      "parameter_signature": "[robot,] parameter",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -959,7 +1033,10 @@
       "example": "call Humanoid_Walk_To(robot, place)",
       "example_status": "source",
       "notes": "Straight-line distance x route_factor with trapezoidal speed; carry/cart speeds apply automatically. Fires humanoid.arrived. Implementation spelling: humanoid_walk_to().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_walk_to",
+      "parameter_signature": "robot, place",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -970,7 +1047,10 @@
       "example": "call Humanoid_Walk(robot, meters)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_walk().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_walk",
+      "parameter_signature": "robot, meters",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -981,7 +1061,10 @@
       "example": "call Humanoid_Dispatch_Async(robot, place)",
       "example_status": "source",
       "notes": "Same physical walk as humanoid_walk_to, but the calling GRS process continues; the next leg is driven by humanoid.arrived. Implementation spelling: humanoid_dispatch_async().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_dispatch_async",
+      "parameter_signature": "robot, place",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -992,7 +1075,10 @@
       "example": "call Humanoid_Queue_Initial_Dispatch(robot, place)",
       "example_status": "source",
       "notes": "Started at t=0 only after Global Init Level vehicle.init, AMR.init and Humanoid.init have all completed (global Init barrier). Implementation spelling: humanoid_queue_initial_dispatch().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_queue_initial_dispatch",
+      "parameter_signature": "robot, place",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1003,7 +1089,10 @@
       "example": "call Humanoid_Turn(robot, degrees)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_turn().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_turn",
+      "parameter_signature": "robot, degrees",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1014,7 +1103,10 @@
       "example": "call Humanoid_Face(robot, place)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_face().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_face",
+      "parameter_signature": "robot, place",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1025,7 +1117,10 @@
       "example": "call Humanoid_Stairs(robot, steps)",
       "example_status": "source",
       "notes": "Rejected while a cart is attached. Implementation spelling: humanoid_stairs().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_stairs",
+      "parameter_signature": "robot, steps",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1036,7 +1131,10 @@
       "example": "call Humanoid_Pose(robot, pose)",
       "example_status": "source",
       "notes": "Joint-space synchronized move; the slowest joint (trapezoidal profile) sets the time. Implementation spelling: humanoid_pose().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_pose",
+      "parameter_signature": "robot, pose",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1047,7 +1145,10 @@
       "example": "call Humanoid_Pick(robot, item [, height_mm [, mass_kg]])",
       "example_status": "source",
       "notes": "Items above payload_one_arm use both hands. Height outside the reach envelope is rejected. Fires humanoid.pick_complete. Implementation spelling: humanoid_pick().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_pick",
+      "parameter_signature": "robot, item [, height_mm [, mass_kg]]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1058,7 +1159,10 @@
       "example": "call Humanoid_Place(robot [, item] [, height_mm])",
       "example_status": "source",
       "notes": "Fires humanoid.place_complete. Implementation spelling: humanoid_place().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_place",
+      "parameter_signature": "robot [, item] [, height_mm]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1069,7 +1173,10 @@
       "example": "call Humanoid_Transfer(robot, item, from_place, to_place [, from_height_mm, to_height_mm])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_transfer().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_transfer",
+      "parameter_signature": "robot, item, from_place, to_place [, from_height_mm, to_height_mm]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1080,7 +1187,10 @@
       "example": "call Humanoid_Handover(giver, receiver [, item])",
       "example_status": "source",
       "notes": "Both robots are busy until completion. Fires humanoid.handover_complete. Implementation spelling: humanoid_handover().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_handover",
+      "parameter_signature": "giver, receiver [, item]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1091,7 +1201,10 @@
       "example": "call Humanoid_Give_AMR(robot)",
       "example_status": "source",
       "notes": "Call it inside an AMR `begin vehicle.pickup event` (AMR/Humanoid module). The AMR waits at the pickup Station for the returned seconds, then carries the FOUP (hand item must be named FOUP_<n>). Fires no event; the hand becomes empty. Implementation spelling: humanoid_give_amr().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_give_amr",
+      "parameter_signature": "robot",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1102,7 +1215,10 @@
       "example": "call Humanoid_Attach_Cart(robot, cart)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_attach_cart().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_attach_cart",
+      "parameter_signature": "robot, cart",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1113,7 +1229,10 @@
       "example": "call Humanoid_Detach_Cart(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_detach_cart().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_detach_cart",
+      "parameter_signature": "robot",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1124,7 +1243,10 @@
       "example": "call Humanoid_Open_Door(robot [, door])",
       "example_status": "source",
       "notes": "Standard time x robot_time_factor. Implementation spelling: humanoid_open_door().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_open_door",
+      "parameter_signature": "robot [, door]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1135,7 +1257,10 @@
       "example": "call Humanoid_Close_Door(robot [, door])",
       "example_status": "source",
       "notes": "Standard time x robot_time_factor. Implementation spelling: humanoid_close_door().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_close_door",
+      "parameter_signature": "robot [, door]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1146,7 +1271,10 @@
       "example": "call Humanoid_Press_Button(robot [, count])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_press_button().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_press_button",
+      "parameter_signature": "robot [, count]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1157,7 +1285,10 @@
       "example": "call Humanoid_Turn_Valve(robot, turns)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_turn_valve().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_turn_valve",
+      "parameter_signature": "robot, turns",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1168,7 +1299,10 @@
       "example": "call Humanoid_Type(robot, text | character_count)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_type().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_type",
+      "parameter_signature": "robot, text | character_count",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1179,7 +1313,10 @@
       "example": "call Humanoid_Scan(robot [, target])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_scan().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_scan",
+      "parameter_signature": "robot [, target]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1190,7 +1327,10 @@
       "example": "call Humanoid_Inspect(robot [, seconds [, target]])",
       "example_status": "source",
       "notes": "Without seconds uses inspect_seconds x robot_time_factor. Implementation spelling: humanoid_inspect().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_inspect",
+      "parameter_signature": "robot [, seconds [, target]]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1201,7 +1341,10 @@
       "example": "call Humanoid_Fasten(robot [, count])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_fasten().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_fasten",
+      "parameter_signature": "robot [, count]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1212,7 +1355,10 @@
       "example": "call Humanoid_Tool_Change(robot [, tool])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_tool_change().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_tool_change",
+      "parameter_signature": "robot [, tool]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1223,7 +1369,10 @@
       "example": "call Humanoid_Work(robot, seconds [, label])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_work().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_work",
+      "parameter_signature": "robot, seconds [, label]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1234,7 +1383,10 @@
       "example": "call Humanoid_Wait(robot, seconds)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_wait().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_wait",
+      "parameter_signature": "robot, seconds",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1245,7 +1397,10 @@
       "example": "call Humanoid_Charge(robot [, target_percent])",
       "example_status": "source",
       "notes": "Fires humanoid.charged. Implementation spelling: humanoid_charge().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_charge",
+      "parameter_signature": "robot [, target_percent]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1256,7 +1411,10 @@
       "example": "call Humanoid_Joint(robot, joint_name, degrees)",
       "example_status": "source",
       "notes": "Joint limits and motion speed follow humanoid_spec.hpp. Implementation spelling: humanoid_joint().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_joint",
+      "parameter_signature": "robot, joint_name, degrees",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1267,7 +1425,10 @@
       "example": "call Humanoid_Joints(robot, joint_name, degrees [, joint_name, degrees ...])",
       "example_status": "source",
       "notes": "The slowest joint determines the synchronized duration. Implementation spelling: humanoid_joints().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_joints",
+      "parameter_signature": "robot, joint_name, degrees [, joint_name, degrees ...]",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Humanoid Functions",
@@ -1278,7 +1439,10 @@
       "example": "set result = Humanoid_Location(robot)",
       "example_status": "source",
       "notes": "Committed place (the destination while walking). Implementation spelling: humanoid_location().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_location",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1289,7 +1453,10 @@
       "example": "set result = Humanoid_X(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_x().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_x",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1300,7 +1467,10 @@
       "example": "set result = Humanoid_Y(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_y().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_y",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1311,7 +1481,10 @@
       "example": "set result = Humanoid_Z(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_z().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_z",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1322,7 +1495,10 @@
       "example": "set result = Humanoid_Level(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_level().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_level",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1333,7 +1509,10 @@
       "example": "set result = Humanoid_Holding(robot [, hand])",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_holding().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_holding",
+      "parameter_signature": "robot [, hand]",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1344,7 +1523,10 @@
       "example": "set result = Humanoid_Free_Hands(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_free_hands().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_free_hands",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1355,7 +1537,10 @@
       "example": "set result = Humanoid_Battery(robot)",
       "example_status": "source",
       "notes": "Fires humanoid.battery_low when crossing low_battery_percent. Implementation spelling: humanoid_battery().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_battery",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1366,7 +1551,10 @@
       "example": "set result = Humanoid_Busy(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_busy().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_busy",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1377,7 +1565,10 @@
       "example": "set result = Humanoid_State(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_state().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_state",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1388,7 +1579,10 @@
       "example": "set result = Humanoid_Posture(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_posture().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_posture",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1399,7 +1593,10 @@
       "example": "set result = Humanoid_Distance(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_distance().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_distance",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1410,7 +1607,10 @@
       "example": "set result = Humanoid_Utilization(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_utilization().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_utilization",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1421,7 +1621,10 @@
       "example": "set result = Humanoid_Actions(robot)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_actions().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_actions",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1432,7 +1635,10 @@
       "example": "set result = Humanoid_Last_Error(robot)",
       "example_status": "source",
       "notes": "Rejected actions return 0 seconds and fire humanoid.rejected. Implementation spelling: humanoid_last_error().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_last_error",
+      "parameter_signature": "robot",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1443,7 +1649,10 @@
       "example": "set result = Humanoid_Self()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_self().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_self",
+      "parameter_signature": "",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1454,7 +1663,10 @@
       "example": "set result = Humanoid_Event_Action()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_event_action().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_event_action",
+      "parameter_signature": "",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1465,7 +1677,10 @@
       "example": "set result = Humanoid_Event_Place()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_event_place().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_event_place",
+      "parameter_signature": "",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1476,7 +1691,10 @@
       "example": "set result = Humanoid_Count()",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_count().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_count",
+      "parameter_signature": "",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Humanoid Functions",
@@ -1487,18 +1705,38 @@
       "example": "set result = Humanoid_Joint_Deg(robot, joint_name)",
       "example_status": "source",
       "notes": "Implemented runtime callable. Implementation spelling: humanoid_joint_deg().",
-      "related": "Humanoid"
+      "related": "Humanoid",
+      "function_name": "humanoid_joint_deg",
+      "parameter_signature": "robot, joint_name",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
       "subcategory": "",
       "title": "Search_Path(from_station, to_station)",
       "purpose": "Returns the current minimum-cost directed Path id list.",
-      "syntax": "call Search_Path(from_station, to_station)",
-      "example": "call Search_Path(from_station, to_station)",
-      "example_status": "source",
-      "notes": "OHT path cost declaration required; topology query only, no assignment; null when unavailable. Implementation spelling: search_path().",
-      "related": "Path"
+      "syntax": "set result = Search_Path(from_station, to_station)",
+      "example": "begin path.cost event\n    set cost = distance\nend\n\nbegin model.run event\n    set result = Search_Path(\"OHT_ST_01\", \"OHT_ST_02\")\n    print result to log\nend",
+      "example_status": "source_derived_not_compiled",
+      "notes": "OHT only. Requires a path.cost declaration; topology query only, no assignment or dispatch. Returns a list of numeric directed Path IDs, or null when unavailable. The declaration contains exactly one set cost expression, a nonnegative linear combination of distance, path_weight and traffic, with no standalone constant and a positive coefficient for distance or path_weight. The path cost declaration is compile-time metadata, not an ordinary runtime event. Replace Station names with actual reachable Stations. Invalid cost expressions: GRS_PATH_COST_EXPRESSION. Implementation spelling: search_path().",
+      "related": "Path, path.cost, model.run",
+      "return_type": "List<Number> or null",
+      "modules": [
+        "OHT"
+      ],
+      "parameters": [
+        {
+          "name": "from_station",
+          "meaning": "source Station"
+        },
+        {
+          "name": "to_station",
+          "meaning": "destination Station"
+        }
+      ],
+      "usage_kind": "value_expression",
+      "function_name": "search_path",
+      "parameter_signature": "from_station, to_station"
     },
     {
       "category": "Path Functions",
@@ -1509,7 +1747,10 @@
       "example": "set result = Path_Count()",
       "example_status": "source",
       "notes": "OHT only. Valid path ids are 0 .. path_count() - 1. Implementation spelling: path_count().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_count",
+      "parameter_signature": "",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1520,7 +1761,10 @@
       "example": "set result = Path_Length(path_id)",
       "example_status": "source",
       "notes": "Read-only. Independent of weight factor. Invalid id returns null. Implementation spelling: path_length().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_length",
+      "parameter_signature": "path_id",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1531,7 +1775,10 @@
       "example": "set result = Path_Radius(path_id)",
       "example_status": "source",
       "notes": "Read-only. LINE Paths and invalid ids return null. Implementation spelling: path_radius().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_radius",
+      "parameter_signature": "path_id",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1542,7 +1789,10 @@
       "example": "set result = Path_Weight_Factor(path_id)",
       "example_status": "source",
       "notes": "1.0 means no bias. A runtime write changes this Run only and is cleared at Run restart. Implementation spelling: path_weight_factor().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_weight_factor",
+      "parameter_signature": "path_id",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1553,7 +1803,10 @@
       "example": "call Set_Path_Weight_Factor(path_id, factor)",
       "example_status": "source",
       "notes": "Requires a valid Path id and finite positive Number factor. Returns false without changing the current catalog on invalid input or a replacement-catalog preparation failure. Existing Vehicle routes are preserved; physical length/radius/speed do not change. Implementation spelling: set_path_weight_factor().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "set_path_weight_factor",
+      "parameter_signature": "path_id, factor",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Path Functions",
@@ -1564,7 +1817,10 @@
       "example": "set result = Path_Vehicle_Count(path_id)",
       "example_status": "source",
       "notes": "Read-only. Invalid id returns 0. Implementation spelling: path_vehicle_count().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_vehicle_count",
+      "parameter_signature": "path_id",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1575,7 +1831,10 @@
       "example": "set result = Path_Vehicle_List(path_id)",
       "example_status": "source",
       "notes": "Read-only snapshot list; usable with for each. Invalid id returns an empty list. Implementation spelling: path_vehicle_list().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_vehicle_list",
+      "parameter_signature": "path_id",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1586,7 +1845,10 @@
       "example": "set result = Path_Color(path_id)",
       "example_status": "source",
       "notes": "Presentation value only; reset at Run restart. Implementation spelling: path_color().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "path_color",
+      "parameter_signature": "path_id",
+      "usage_kind": "value_expression"
     },
     {
       "category": "Path Functions",
@@ -1597,7 +1859,10 @@
       "example": "call Set_Path_Color(path_id, color)",
       "example_status": "source",
       "notes": "Does not change routing, physics or results. Studio 3D draws only \"#RRGGBB\"/\"#RRGGBBAA\" text or a 0..16777215 integer; other text (e.g. a color name) is stored for path_color but not drawn. Implementation spelling: set_path_color().",
-      "related": "Path"
+      "related": "Path",
+      "function_name": "set_path_color",
+      "parameter_signature": "path_id, color",
+      "usage_kind": "call_statement"
     },
     {
       "category": "Attribute Reference",
@@ -1605,10 +1870,16 @@
       "title": "vehicle.id [OHT, AMR]",
       "purpose": "Returns the dense runtime Vehicle/Robot ID.",
       "syntax": "vehicle.id",
-      "example": "print(vehicle.id);",
-      "example_status": "source",
+      "example": "print vehicle.id to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number. Access: read-only. Modules: OHT, AMR. Physical runtime identity; not a user-defined attribute.",
-      "related": "OHT, AMR"
+      "related": "OHT, AMR",
+      "value_type": "Number",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1616,10 +1887,16 @@
       "title": "vehicle.station [OHT, AMR]",
       "purpose": "Returns the current/last Station index.",
       "syntax": "vehicle.station",
-      "example": "print(vehicle.station);",
-      "example_status": "source",
+      "example": "print vehicle.station to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR. Alias vehicle.location resolves to the same value.",
-      "related": "vehicle.location, OHT, AMR"
+      "related": "vehicle.location, OHT, AMR",
+      "value_type": "Number or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1627,10 +1904,16 @@
       "title": "vehicle.from [OHT, AMR]",
       "purpose": "Returns the current Job source Station index.",
       "syntax": "vehicle.from",
-      "example": "print(vehicle.from);",
-      "example_status": "source",
+      "example": "print vehicle.from to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR. ",
-      "related": "vehicle.fromstation, OHT, AMR"
+      "related": "vehicle.fromstation, OHT, AMR",
+      "value_type": "Number or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1638,10 +1921,16 @@
       "title": "vehicle.destination [OHT, AMR]",
       "purpose": "Returns the current destination Station index.",
       "syntax": "vehicle.destination",
-      "example": "print(vehicle.destination);",
-      "example_status": "source",
+      "example": "print vehicle.destination to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read-only. Modules: OHT, AMR. ",
-      "related": "vehicle.destinationstation, OHT, AMR"
+      "related": "vehicle.destinationstation, OHT, AMR",
+      "value_type": "Number or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1649,10 +1938,16 @@
       "title": "vehicle.phase [OHT, AMR]",
       "purpose": "Returns the authoritative runtime phase/status text.",
       "syntax": "vehicle.phase",
-      "example": "print(vehicle.phase);",
-      "example_status": "source",
+      "example": "print vehicle.phase to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String. Access: read-only. Modules: OHT, AMR. Alias vehicle.status resolves to the same value.",
-      "related": "vehicle.status, OHT, AMR"
+      "related": "vehicle.status, OHT, AMR",
+      "value_type": "String",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1660,10 +1955,16 @@
       "title": "vehicle.current_speed [OHT, AMR]",
       "purpose": "Returns authoritative current linear speed.",
       "syntax": "vehicle.current_speed",
-      "example": "print(vehicle.current_speed);",
-      "example_status": "source",
+      "example": "print vehicle.current_speed to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm/s). Access: read-only. Modules: OHT, AMR. OHT reads the Rail Vehicle motion speed; AMR reads the robot linear speed.",
-      "related": "vehicle.speed / vehicle.velocity, OHT, AMR"
+      "related": "vehicle.speed / vehicle.velocity, OHT, AMR",
+      "value_type": "Number (mm/s)",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1671,10 +1972,16 @@
       "title": "vehicle.remaining_distance [OHT, AMR]",
       "purpose": "Returns remaining distance on the current route.",
       "syntax": "vehicle.remaining_distance",
-      "example": "print(vehicle.remaining_distance);",
-      "example_status": "source",
+      "example": "print vehicle.remaining_distance to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR. Zero is valid at a destination or when no route is active.",
-      "related": "vehicle.route_remaining / vehicle.route_remaining_distance, OHT, AMR"
+      "related": "vehicle.route_remaining / vehicle.route_remaining_distance, OHT, AMR",
+      "value_type": "Number (mm)",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1682,10 +1989,16 @@
       "title": "vehicle.x [OHT, AMR]",
       "purpose": "Returns current world X position.",
       "syntax": "vehicle.x",
-      "example": "print(vehicle.x);",
-      "example_status": "source",
+      "example": "print vehicle.x to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR. ",
-      "related": "vehicle.x_mm, OHT, AMR"
+      "related": "vehicle.x_mm, OHT, AMR",
+      "value_type": "Number (mm)",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1693,10 +2006,16 @@
       "title": "vehicle.y [OHT, AMR]",
       "purpose": "Returns current world Y position.",
       "syntax": "vehicle.y",
-      "example": "print(vehicle.y);",
-      "example_status": "source",
+      "example": "print vehicle.y to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm). Access: read-only. Modules: OHT, AMR. ",
-      "related": "vehicle.y_mm, OHT, AMR"
+      "related": "vehicle.y_mm, OHT, AMR",
+      "value_type": "Number (mm)",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1704,10 +2023,16 @@
       "title": "vehicle.heading [OHT, AMR]",
       "purpose": "Returns current heading in radians.",
       "syntax": "vehicle.heading",
-      "example": "print(vehicle.heading);",
-      "example_status": "source",
+      "example": "print vehicle.heading to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (rad) or null. Access: read-only. Modules: OHT, AMR. OHT can return null only when a legacy snapshot has no authoritative heading.",
-      "related": "vehicle.heading_rad, OHT, AMR"
+      "related": "vehicle.heading_rad, OHT, AMR",
+      "value_type": "Number (rad) or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1715,10 +2040,16 @@
       "title": "vehicle.rotating_in_place [OHT, AMR]",
       "purpose": "Returns true while the runtime is rotating in place.",
       "syntax": "vehicle.rotating_in_place",
-      "example": "print(vehicle.rotating_in_place);",
-      "example_status": "source",
+      "example": "print vehicle.rotating_in_place to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT, AMR. ",
-      "related": "OHT, AMR"
+      "related": "OHT, AMR",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1726,10 +2057,15 @@
       "title": "vehicle.current_path [OHT]",
       "purpose": "Returns the directed Rail Path ID currently occupied by the OHT.",
       "syntax": "vehicle.current_path",
-      "example": "print(vehicle.current_path);",
-      "example_status": "source",
+      "example": "print vehicle.current_path to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read-only. Modules: OHT. AMR free-floor motion has no equivalent Rail Path ID.",
-      "related": "vehicle.path, OHT"
+      "related": "vehicle.path, OHT",
+      "value_type": "Number or null",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1737,10 +2073,15 @@
       "title": "vehicle.has_assigned_job [OHT]",
       "purpose": "Returns whether the physical OHT owns a real transport Job.",
       "syntax": "vehicle.has_assigned_job",
-      "example": "print(vehicle.has_assigned_job);",
-      "example_status": "source",
+      "example": "print vehicle.has_assigned_job to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. This is physical Job ownership, not merely a script custom attribute.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1748,10 +2089,15 @@
       "title": "vehicle.service_remaining_seconds [OHT]",
       "purpose": "Returns remaining Pickup/Setdown service time.",
       "syntax": "vehicle.service_remaining_seconds",
-      "example": "print(vehicle.service_remaining_seconds);",
-      "example_status": "source",
+      "example": "print vehicle.service_remaining_seconds to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (s). Access: read-only. Modules: OHT. Returns zero outside Pickup/Setdown.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (s)",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1759,10 +2105,15 @@
       "title": "vehicle.service_duration_seconds [OHT]",
       "purpose": "Returns configured duration of the active Pickup/Setdown service phase.",
       "syntax": "vehicle.service_duration_seconds",
-      "example": "print(vehicle.service_duration_seconds);",
-      "example_status": "source",
+      "example": "print vehicle.service_duration_seconds to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (s). Access: read-only. Modules: OHT. Returns zero outside Pickup/Setdown.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (s)",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1770,10 +2121,15 @@
       "title": "vehicle.color [OHT]",
       "purpose": "Sets or reads the Vehicle display color shown in Studio 3D; set null to clear it.",
       "syntax": "vehicle.color",
-      "example": "set vehicle.color = \"#ff8000\";",
-      "example_status": "source",
+      "example": "set vehicle.color = \"#ff8000\"",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String, Number or null. Access: read/write. Modules: OHT. Accepts \"#RRGGBB\", \"#RRGGBBAA\" or a number 0..0xFFFFFF; named colors (red) are rejected. Reading returns the value you set, or null. Alpha is accepted but not drawn. Overrides the Phase color and still shows after oht.color_fixed. Display only: routing, physics and results do not change. AMR is not supported yet.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "String, Number or null",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1781,10 +2137,15 @@
       "title": "vehicle.type [OHT]",
       "purpose": "Returns the Vehicle type name assigned when the Run placed the Vehicle, or null when none was assigned.",
       "syntax": "vehicle.type",
-      "example": "print(vehicle.type);",
-      "example_status": "source",
+      "example": "print vehicle.type to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String or null. Access: read-only. Modules: OHT. Writes are rejected. vehicle.length/width/height remain unavailable until a per-Vehicle size owner exists.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "String or null",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1792,10 +2153,15 @@
       "title": "vehicle.defined_velocity [OHT]",
       "purpose": "Sets or reads the maximum speed limit of this one Vehicle.",
       "syntax": "vehicle.defined_velocity",
-      "example": "set vehicle.defined_velocity = 1500;",
-      "example_status": "source",
+      "example": "set vehicle.defined_velocity = 1500",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm/s). Access: read/write. Modules: OHT. Accepts a finite positive number only (set; ++/--, null, text and bool are rejected). A value at or above the Run speed is limited to the Run speed. Reading returns the limit now in effect (the Run speed when you never set one). Only lowers this Vehicle's top speed; braking and following distances are unchanged. Applied from the next speed decision and cleared at Run restart. AMR is not supported yet.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (mm/s)",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1803,10 +2169,15 @@
       "title": "vehicle.acceleration [OHT]",
       "purpose": "Sets or reads this Vehicle's acceleration used by the OHT motion integrator.",
       "syntax": "vehicle.acceleration",
-      "example": "set vehicle.acceleration = 1200;",
-      "example_status": "source",
+      "example": "set vehicle.acceleration = 1200",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm/s^2). Access: read/write. Modules: OHT. Accepts a finite positive Number with set only; ++/--, null, text and bool are rejected. Unset Vehicles use the Run acceleration. The value applies from the next integration and is cleared at Run restart. AMR is not supported.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (mm/s^2)",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1814,10 +2185,15 @@
       "title": "vehicle.deceleration [OHT]",
       "purpose": "Sets or reads this Vehicle's deceleration used by the OHT motion integrator.",
       "syntax": "vehicle.deceleration",
-      "example": "set vehicle.deceleration = 1500;",
-      "example_status": "source",
+      "example": "set vehicle.deceleration = 1500",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm/s^2). Access: read/write. Modules: OHT. Accepts a finite positive Number at or above the Run deceleration with set only. Lower values, ++/--, null, text and bool are rejected without changing the current value. Safety-distance planning keeps the conservative Run assumptions. Cleared at Run restart. AMR is not supported.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (mm/s^2)",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1825,10 +2201,15 @@
       "title": "vehicle.target_velocity [OHT]",
       "purpose": "Requests this Vehicle's target speed and reads the effective target used by the engine.",
       "syntax": "vehicle.target_velocity",
-      "example": "set vehicle.target_velocity = 900;",
-      "example_status": "source",
+      "example": "set vehicle.target_velocity = 900",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm/s). Access: read/write. Modules: OHT. Accepts a finite non-negative Number with set only. Zero requests a normal integrated stop. The effective target cannot exceed defined_velocity, Run, path/curve, Sensor or safety limits; reading returns that effective engine target rather than the raw request. Cleared at Run restart. AMR is not supported.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (mm/s)",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1836,10 +2217,15 @@
       "title": "vehicle.angular_speed [AMR]",
       "purpose": "Returns current AMR angular speed.",
       "syntax": "vehicle.angular_speed",
-      "example": "print(vehicle.angular_speed);",
-      "example_status": "source",
+      "example": "print vehicle.angular_speed to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (rad/s). Access: read-only. Modules: AMR. ",
-      "related": "vehicle.angular_speed_rad_s, AMR"
+      "related": "vehicle.angular_speed_rad_s, AMR",
+      "value_type": "Number (rad/s)",
+      "access": "read-only",
+      "modules": [
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1847,10 +2233,15 @@
       "title": "vehicle.z [AMR]",
       "purpose": "Returns current AMR 2.5D elevation.",
       "syntax": "vehicle.z",
-      "example": "print(vehicle.z);",
-      "example_status": "source",
+      "example": "print vehicle.z to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (mm). Access: read-only. Modules: AMR. ",
-      "related": "vehicle.z_mm, AMR"
+      "related": "vehicle.z_mm, AMR",
+      "value_type": "Number (mm)",
+      "access": "read-only",
+      "modules": [
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1858,10 +2249,15 @@
       "title": "vehicle.traffic_state [AMR]",
       "purpose": "Returns AMR traffic state text (Cruise/Slow/Stop).",
       "syntax": "vehicle.traffic_state",
-      "example": "print(vehicle.traffic_state);",
-      "example_status": "source",
+      "example": "print vehicle.traffic_state to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String. Access: read-only. Modules: AMR. ",
-      "related": "vehicle.traffic, AMR"
+      "related": "vehicle.traffic, AMR",
+      "value_type": "String",
+      "access": "read-only",
+      "modules": [
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1869,10 +2265,15 @@
       "title": "vehicle.schedjobs [OHT]",
       "purpose": "Returns the alive ScheduleJobs associated with the OHT Vehicle.",
       "syntax": "vehicle.schedjobs",
-      "example": "print(vehicle.schedjobs.size);",
-      "example_status": "source",
+      "example": "print vehicle.schedjobs.size to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: List<ScheduleJob>. Access: read-only. Modules: OHT. AMR automatic dispatch does not expose this OHT ScheduleJob list.",
-      "related": "vehicle.schedulejobs, OHT"
+      "related": "vehicle.schedulejobs, OHT",
+      "value_type": "List<ScheduleJob>",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1880,10 +2281,15 @@
       "title": "vehicle.current_schedjob [OHT]",
       "purpose": "Gets or selects the current OHT ScheduleJob.",
       "syntax": "vehicle.current_schedjob",
-      "example": "set(vehicle.current_schedjob, job);",
-      "example_status": "source",
+      "example": "set vehicle.current_schedjob = job",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: ScheduleJob or null. Access: read/write. Modules: OHT. Only a live job owned by the same Vehicle can be selected.",
-      "related": "vehicle.currentschedjob, OHT"
+      "related": "vehicle.currentschedjob, OHT",
+      "value_type": "ScheduleJob or null",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1891,10 +2297,15 @@
       "title": "vehicle.battery [AMR]",
       "purpose": "Returns AMR battery percentage.",
       "syntax": "vehicle.battery",
-      "example": "print(vehicle.battery);",
-      "example_status": "source",
+      "example": "print vehicle.battery to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number. Access: read-only. Modules: AMR. OHT does not expose a battery attribute through this Host.",
-      "related": "vehicle.batterypercent, AMR"
+      "related": "vehicle.batterypercent, AMR",
+      "value_type": "Number",
+      "access": "read-only",
+      "modules": [
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1902,10 +2313,16 @@
       "title": "vehicle.blocked_by [OHT, AMR]",
       "purpose": "Returns the directly recorded leader/blocker Vehicle, or null when not currently blocked.",
       "syntax": "vehicle.blocked_by",
-      "example": "print(vehicle.blocked_by);",
-      "example_status": "source",
+      "example": "print vehicle.blocked_by to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT, AMR. Only the Core-recorded direct blocker is returned. Dependency chains and root cause are not inferred.",
-      "related": "OHT, AMR"
+      "related": "OHT, AMR",
+      "value_type": "Vehicle or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1913,10 +2330,16 @@
       "title": "vehicle.blocked_since_seconds [OHT, AMR]",
       "purpose": "Returns the simulation time this Vehicle began waiting on its current blocked_by, or null when not blocked.",
       "syntax": "vehicle.blocked_since_seconds",
-      "example": "print(vehicle.blocked_since_seconds);",
-      "example_status": "source",
+      "example": "print vehicle.blocked_since_seconds to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (s) or null. Access: read-only. Modules: OHT, AMR. ",
-      "related": "OHT, AMR"
+      "related": "OHT, AMR",
+      "value_type": "Number (s) or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1924,10 +2347,16 @@
       "title": "vehicle.blocked_elapsed_seconds [OHT, AMR]",
       "purpose": "Returns current simulation time minus blocked_since_seconds, or null when not blocked.",
       "syntax": "vehicle.blocked_elapsed_seconds",
-      "example": "print(vehicle.blocked_elapsed_seconds);",
-      "example_status": "source",
+      "example": "print vehicle.blocked_elapsed_seconds to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (s) or null. Access: read-only. Modules: OHT, AMR. Computed on read from the existing blocked_since timestamp; no extra polling state is created.",
-      "related": "OHT, AMR"
+      "related": "OHT, AMR",
+      "value_type": "Number (s) or null",
+      "access": "read-only",
+      "modules": [
+        "OHT",
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1935,10 +2364,15 @@
       "title": "vehicle.waiting_for_station [AMR]",
       "purpose": "Returns true while the AMR finished loading/unloading but is waiting for its destination Station slot to free.",
       "syntax": "vehicle.waiting_for_station",
-      "example": "print(vehicle.waiting_for_station);",
-      "example_status": "source",
+      "example": "print vehicle.waiting_for_station to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: AMR. Event-driven: re-evaluated only when the Station frees, not polled.",
-      "related": "AMR"
+      "related": "AMR",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "AMR"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1946,10 +2380,15 @@
       "title": "load.id [OHT]",
       "purpose": "Returns the script Load ID.",
       "syntax": "load.id",
-      "example": "print(load.id);",
-      "example_status": "source",
+      "example": "print load.id to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1957,10 +2396,15 @@
       "title": "load.name [OHT]",
       "purpose": "Returns the script Load name.",
       "syntax": "load.name",
-      "example": "print(load.name);",
-      "example_status": "source",
+      "example": "print load.name to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "String",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1968,10 +2412,15 @@
       "title": "load.vehicle [OHT]",
       "purpose": "Returns the claimed/onboard Vehicle handle.",
       "syntax": "load.vehicle",
-      "example": "print(load.vehicle);",
-      "example_status": "source",
+      "example": "print load.vehicle to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Vehicle or null",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1979,10 +2428,15 @@
       "title": "load.location [OHT]",
       "purpose": "Returns or supplies the off-Vehicle source/location Station.",
       "syntax": "load.location",
-      "example": "print(load.location);",
-      "example_status": "source",
+      "example": "print load.location to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read/write. Modules: OHT. Writes participate in pending scripted transport endpoint binding.",
-      "related": "load.from / load.source aliases are accepted by transport binding, OHT"
+      "related": "load.from / load.source aliases are accepted by transport binding, OHT",
+      "value_type": "Number or null",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -1990,10 +2444,15 @@
       "title": "load.destination [OHT]",
       "purpose": "Returns or supplies the active delivery destination Station.",
       "syntax": "load.destination",
-      "example": "print(load.destination);",
-      "example_status": "source",
+      "example": "print load.destination to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read/write. Modules: OHT. Writes participate in pending scripted transport endpoint binding.",
-      "related": "load.to / load.target aliases are accepted by transport binding, OHT"
+      "related": "load.to / load.target aliases are accepted by transport binding, OHT",
+      "value_type": "Number or null",
+      "access": "read/write",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2001,10 +2460,15 @@
       "title": "load.onboard [OHT]",
       "purpose": "Returns true while the Load is physically onboard its carrier.",
       "syntax": "load.onboard",
-      "example": "print(load.onboard);",
-      "example_status": "source",
+      "example": "print load.onboard to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2012,10 +2476,15 @@
       "title": "load.heading [OHT]",
       "purpose": "Returns material world yaw in degrees when direction is known.",
       "syntax": "load.heading",
-      "example": "print(load.heading);",
-      "example_status": "source",
+      "example": "print load.heading to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (deg) or null. Access: read-only. Modules: OHT. Unlike vehicle.heading, this value is degrees.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (deg) or null",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2023,10 +2492,15 @@
       "title": "load.is_rotating [OHT]",
       "purpose": "Returns true while the material Gripper rotation is active.",
       "syntax": "load.is_rotating",
-      "example": "print(load.is_rotating);",
-      "example_status": "source",
+      "example": "print load.is_rotating to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2034,10 +2508,15 @@
       "title": "load.rotation_remaining [OHT]",
       "purpose": "Returns remaining material rotation time in seconds.",
       "syntax": "load.rotation_remaining",
-      "example": "print(load.rotation_remaining);",
-      "example_status": "source",
+      "example": "print load.rotation_remaining to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number (s). Access: read-only. Modules: OHT. Returns zero when inactive.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number (s)",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2045,10 +2524,15 @@
       "title": "load.alive [OHT]",
       "purpose": "Returns whether the script Load is live.",
       "syntax": "load.alive",
-      "example": "print(load.alive);",
-      "example_status": "source",
+      "example": "print load.alive to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2056,10 +2540,15 @@
       "title": "load.state [OHT]",
       "purpose": "Returns created, claimed, onboard, or stored.",
       "syntax": "load.state",
-      "example": "print(load.state);",
-      "example_status": "source",
+      "example": "print load.state to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String. Access: read-only. Modules: OHT. Derived from current script material ownership/location.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "String",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2067,10 +2556,15 @@
       "title": "job.id [OHT]",
       "purpose": "Returns the stable ScheduleJob ID.",
       "syntax": "job.id",
-      "example": "print(job.id);",
-      "example_status": "source",
+      "example": "print job.id to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2078,10 +2572,15 @@
       "title": "job.type [OHT]",
       "purpose": "Returns current move/retrieve/deliver job type.",
       "syntax": "job.type",
-      "example": "print(job.type);",
-      "example_status": "source",
+      "example": "print job.type to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: String. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "String",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2089,10 +2588,15 @@
       "title": "job.vehicle [OHT]",
       "purpose": "Returns the owning Vehicle.",
       "syntax": "job.vehicle",
-      "example": "print(job.vehicle);",
-      "example_status": "source",
+      "example": "print job.vehicle to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Vehicle or null. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Vehicle or null",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2100,10 +2604,15 @@
       "title": "job.load [OHT]",
       "purpose": "Returns the associated Load for material jobs.",
       "syntax": "job.load",
-      "example": "print(job.load);",
-      "example_status": "source",
+      "example": "print job.load to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Load or null. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Load or null",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2111,10 +2620,15 @@
       "title": "job.location [OHT]",
       "purpose": "Returns or changes the target Station of an uncommitted job.",
       "syntax": "job.location",
-      "example": "print(job.location);",
-      "example_status": "source",
+      "example": "print job.location to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number or null. Access: read/write before commit. Modules: OHT. Committed physical jobs reject location rewrites.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number or null",
+      "access": "read/write before commit",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2122,10 +2636,15 @@
       "title": "job.released_us [OHT]",
       "purpose": "Returns the script release time in microseconds.",
       "syntax": "job.released_us",
-      "example": "print(job.released_us);",
-      "example_status": "source",
+      "example": "print job.released_us to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Number. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Number",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2133,10 +2652,15 @@
       "title": "job.alive [OHT]",
       "purpose": "Returns whether the ScheduleJob is live.",
       "syntax": "job.alive",
-      "example": "print(job.alive);",
-      "example_status": "source",
+      "example": "print job.alive to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2144,10 +2668,15 @@
       "title": "job.current [OHT]",
       "purpose": "Returns whether the ScheduleJob is selected as current work.",
       "syntax": "job.current",
-      "example": "print(job.current);",
-      "example_status": "source",
+      "example": "print job.current to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. ",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     },
     {
       "category": "Attribute Reference",
@@ -2155,10 +2684,18 @@
       "title": "job.physical_committed [OHT]",
       "purpose": "Returns true once SimulationEngine already owns the physical route for this ScheduleJob.",
       "syntax": "job.physical_committed",
-      "example": "print(job.physical_committed);",
-      "example_status": "source",
+      "example": "print job.physical_committed to log",
+      "example_status": "source_derived_not_compiled",
       "notes": "Type: Bool. Access: read-only. Modules: OHT. #30 P4: source/destination Station, assigned/pickup/setdown/completed timestamps, and cancel state/reason are Not Implemented as ScheduleJob Attributes -- the current ScheduleJob struct does not own that state, and this Issue does not fabricate a sidecar owner for it.",
-      "related": "OHT"
+      "related": "OHT",
+      "value_type": "Bool",
+      "access": "read-only",
+      "modules": [
+        "OHT"
+      ]
     }
-  ]
+  ],
+  "source_revision": "233f59412fecc8b00597d1bde4b307176be0e708",
+  "documentation_revision": "2026-12-06",
+  "example_status_note": "Source-derived examples and syntax fragments are not claims of successful compilation or execution in a target project. Fields absent from the reference must not be inferred."
 }

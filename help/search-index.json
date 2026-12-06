@@ -1356,10 +1356,10 @@
       "c": "Path Functions",
       "u": "/help/path-functions.html#search-path-from-station-to-station",
       "p": "Returns the current minimum-cost directed Path id list.",
-      "s": "call Search_Path(from_station, to_station)",
-      "r": "Path",
+      "s": "set result = Search_Path(from_station, to_station)",
+      "r": "Path, path.cost, model.run",
       "k": "",
-      "n": "OHT path cost declaration required; topology query only, no assignment; null when unavailable. Implementation spelling: search_path()."
+      "n": "OHT only. Requires a path.cost declaration; topology query only, no assignment or dispatch. Returns a list of numeric directed Path IDs, or null when unavailable. The declaration contains exactly one set cost expression, a nonnegative linear combination of distance, path_weight and traffic, with no standalone constant and a positive coefficient for distance or path_weight. The path cost declaration is compile-time metadata, not an ordinary runtime event. Replace Station names with actual reachable Stations. Invalid cost expressions: GRS_PATH_COST_EXPRESSION. Implementation spelling: search_path()."
     },
     {
       "t": "Path_Count()",
@@ -2060,6 +2060,36 @@
       "r": "",
       "k": "모델링 모델 생성 AI GPT GRS model layout station vehicle OHT AMR From-To compile run sample",
       "n": "Use actual inputs and validate with Compile/Run"
+    },
+    {
+      "t": "모델 입력 규격 / Model input contract",
+      "c": "GigaSim User Guide",
+      "u": "/help/gigasim-guide.html#model-input-contract",
+      "p": "Project .grproj, Model Root, Levels, Station, vehicle counts and units",
+      "s": "",
+      "r": "",
+      "k": "GigaSim model generation binary project GRPROJ OHT fleet GRS 모델링",
+      "n": "Source-derived guidance"
+    },
+    {
+      "t": "From-To CSV / TXT 파일 규격",
+      "c": "GigaSim User Guide",
+      "u": "/help/gigasim-guide.html#fromto-formats",
+      "p": "Actual From-To CSV headers and scripted tab-delimited TXT; interval seconds and demand formula",
+      "s": "",
+      "r": "",
+      "k": "FromTo from-to csv txt Time Interval From To TAB read by GRS 물동량",
+      "n": "Source-derived guidance"
+    },
+    {
+      "t": "OHT 500대 GRS 예제 / 500 OHT example",
+      "c": "GigaSim User Guide",
+      "u": "/help/gigasim-guide.html#oht-grs-example",
+      "p": "Source-derived single-Level OHT model.init, vehicle.init and model.run",
+      "s": "",
+      "r": "",
+      "k": "500 OHT vi_OHT create job GRS code model",
+      "n": "Source-derived guidance"
     }
   ]
 }
