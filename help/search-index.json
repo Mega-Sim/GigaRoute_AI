@@ -1975,10 +1975,10 @@
       "t": "화면과 메뉴 / Interface",
       "c": "GigaSim User Guide",
       "u": "/help/gigasim-guide.html#interface",
-      "p": "화면과 메뉴 / Interface",
+      "p": "화면과 메뉴 / Interface · Display / Graphic / Canvas background",
       "s": "",
       "r": "",
-      "k": "Studio File Layout Vehicle Station Equipment Buffer Physical AI Window Simulation Setup Auto Simulation",
+      "k": "Studio File Layout Vehicle Station Equipment Buffer Physical AI Window Simulation Setup Auto Simulation Display Graphic Low High Performance Presentation Canvas background 배경색 밝기 Sensor Rail Equipment",
       "n": ""
     },
     {
@@ -1988,7 +1988,7 @@
       "p": "키보드 단축키 / Keyboard shortcuts",
       "s": "",
       "r": "",
-      "k": "Ctrl+S Ctrl+F Ctrl+C Ctrl+V Ctrl+X Ctrl+Z Delete Ctrl+Y Ctrl+D Ctrl+T G D Shift+D P V M Esc",
+      "k": "Ctrl+S Ctrl+F Ctrl+C Ctrl+V Ctrl+X Ctrl+Z Delete Ctrl+Y Ctrl+D Ctrl+T G D Shift+D P V M Esc Ctrl+O XL TR EX CP F 1 2 3 4 Ctrl+Shift+D Ctrl+Shift+T Line XLine Trim Extend Offset Copy Fillet Equipment Display",
       "n": ""
     },
     {
@@ -2038,7 +2038,7 @@
       "p": "코드 찾기와 디버깅 / Editor and debugging",
       "s": "",
       "r": "",
-      "k": "Ctrl+F Ctrl+H F3 Shift+F3 Ctrl+S Ctrl+Shift+N F5 F6 F10 F11 Shift+F11 Shift+F5 breakpoint debug",
+      "k": "Ctrl+F Ctrl+H F3 Shift+F3 Ctrl+S Ctrl+Shift+N F5 F6 F10 F11 Shift+F11 Shift+F5 breakpoint debug Tab Shift+Tab indent outdent",
       "n": ""
     },
     {
@@ -2048,8 +2048,18 @@
       "p": "실험 결과와 문제 해결 / Results and troubleshooting",
       "s": "",
       "r": "",
-      "k": "Run Setting Repeat Runs random seed animation log compile troubleshooting GRS_REMOVED_SYNTAX",
+      "k": "Run Setting Repeat Runs random seed animation log compile troubleshooting GRS_REMOVED_SYNTAX Display Graphic Low High",
       "n": ""
+    },
+    {
+      "t": "모델링 순서 / Modeling workflow",
+      "c": "GigaSim User Guide",
+      "u": "/help/gigasim-guide.html#modeling",
+      "p": "프로젝트, CAD, 레일, Station, From-To, GRS Compile, Run, Save As / Modeling workflow",
+      "s": "",
+      "r": "",
+      "k": "모델링 모델 생성 AI GPT GRS model layout station vehicle OHT AMR From-To compile run sample",
+      "n": "Use actual inputs and validate with Compile/Run"
     }
   ]
 }
