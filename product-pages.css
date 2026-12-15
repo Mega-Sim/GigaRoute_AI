@@ -29,3 +29,6 @@
 .product-back{display:inline-flex;margin-bottom:22px;color:var(--brand);font-size:13px;font-weight:850}
 @media(max-width:1050px){.business-choice-grid,.resource-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.product-header nav{flex-wrap:wrap;padding:12px 0}.product-header .links{width:100%;overflow-x:auto;padding-bottom:3px}.product-hero{padding:62px 0 42px}.product-hero h1{font-size:clamp(39px,12vw,58px)}.business-page .heading{padding-top:56px}.business-choice-grid,.resource-grid{grid-template-columns:1fr}.business-choice{min-height:330px;padding:26px}.business-choice h2{margin-top:38px}.product-section{padding:42px 0}}
+
+.business-choice.ai{container-type:inline-size}
+.business-choice.ai h2{white-space:nowrap;font-size:clamp(18px,3.2vw,60px);font-size:clamp(18px,9cqi,60px)}
