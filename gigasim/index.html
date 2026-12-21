@@ -13,7 +13,7 @@
   <script src="/display-fixes.js?v=20261015-1" defer></script>
 </head>
 <body>
-<header class="product-header"><div class="wrap"><nav><a class="brand" href="/"><span class="mark">GR</span>GigaRoute AI</a><div class="links"><a href="/">Home</a><a href="/gigasim/" aria-current="page">GigaSim</a><a href="#engine-performance">성능</a><a href="/youtube/">YouTube</a><a href="#research">Research</a><a href="#release-notes">Release Notes</a><a href="/help/">Help</a><details class="gigasim-download"><summary>GigaSim</summary><div class="gigasim-download-menu"><a href="https://codeload.github.com/Mega-Sim/GigaRoute/zip/refs/heads/main">GigaSim 다운로드</a><a href="/downloads/GigaRoute_1_Floor_OHT.grproj" download="GigaRoute_1_Floor_OHT.grproj">Sample Model 다운로드</a></div></details></div></nav></div></header>
+<header class="product-header"><div class="wrap"><nav><a class="brand" href="/"><span class="mark">GR</span>GigaRoute AI</a><div class="links"><a href="/">Home</a><a href="/gigasim/" aria-current="page">GigaSim</a><a href="#engine-performance">성능</a><a href="/youtube/">YouTube</a><a href="#research">Research</a><a href="#release-notes">Release Notes</a><a href="/help/">Help</a><details class="gigasim-download"><summary data-download-label>Download</summary><div class="gigasim-download-menu"><a href="https://codeload.github.com/Mega-Sim/GigaRoute/zip/refs/heads/main" data-gigasim-download>Download GigaSim</a><a href="/downloads/GigaRoute_1_Floor_OHT.grproj" download="GigaRoute_1_Floor_OHT.grproj" data-sample-download>Download Sample Model</a></div></details></div></nav></div></header>
 <main>
   <div class="wrap product-hero hero"><div><a class="product-back" href="/">Home</a><p class="kicker">SMART MANUFACTURING</p><h1>Giga<span class="gradient">Sim</span></h1><p class="lead">대규모 제조 물류를 빠르게 모델링하고 검증하는 고성능 시뮬레이션 소프트웨어입니다.</p><div class="product-actions"><a class="btn primary" href="https://updates.gigaroute.ai/stable/GigaSim_Setup_latest.exe">GigaSim 다운로드</a><a class="btn" href="/sample-model/?lang=ko">Sample Model</a><a class="btn" href="#release-notes">Release Notes</a></div></div></div>
   <section id="gigasim-overview" class="product-section"><div class="wrap"><div class="consulting-panel custom-simulator"><div><span class="consulting-label">GIGASIM</span><h3>스마트 제조 시뮬레이션</h3><p>현장 도면, 설비 구성, 물동량, 제어 규칙과 분석 목적을 반영해 대규모 물류 시스템을 빠르게 검증합니다.</p></div><div class="consulting-services"><article><b>01</b><h4>현장 맞춤 모델링</h4><p>CAD/DXF 기반 레이아웃과 설비, Station, Port, 경로와 이송 흐름을 모델링합니다.</p></article><article><b>02</b><h4>제어·성능 분석</h4><p>OHT·AGV·AMR·OHS의 교통과 작업을 반영하고 처리량, Cycle Time, 가동률과 병목을 분석합니다.</p></article><article><b>03</b><h4>기업 시스템 연동</h4><p>시나리오·KPI 리포트와 데이터 변환을 구성하고 외부 시스템 연동 범위를 설계합니다.</p></article></div></div></div></section>
@@ -22,5 +22,20 @@
   <section id="release-notes" class="product-section" style="scroll-margin-top:100px"><div class="wrap"><div class="heading"><div><p class="kicker">RELEASE NOTES</p><h2>릴리즈 노트</h2></div><p>신규 기능과 개선 사항, 업데이트 방법을 확인하세요</p></div><article class="resource-card" style="min-height:0;gap:12px"><strong>GigaSim 1.0.3</strong><span>동적 OHT 경로 탐색 · 실시간 Storage · 3D Studio · 프로젝트 로딩 · GRS 실행 안정화 · CAD 편집</span><div role="note" style="background:#fff2e2;border:1px solid #efd3af;padding:16px;border-radius:12px;color:#754b27"><strong style="font-size:16px">기존 사용자 재다운로드 및 재설치 필요</strong><p style="margin:8px 0 0;line-height:1.65">업데이트 서명키 변경으로 기존 1.0.0~1.0.2 설치본의 자동 업데이트는 지원되지 않습니다<br>1.0.3 정식 공개 후 프로젝트를 백업하고 홈페이지에서 새 설치본을 받아 재설치해 주세요</p></div><div class="product-actions" style="margin-top:6px"><a class="btn primary" href="/downloads/GigaSim_Release_Notes_1.0.3_KO.pdf" download>릴리즈 노트 PDF 다운로드</a></div><span>한국어 · A4 3페이지 · 기능 개념도 및 상세 설명 · 1.0.3 배포 준비 기준</span></article></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>GigaRoute AI</strong></div><div>© 2026 GigaRoute AI</div></div></footer>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get('lang') || document.documentElement.lang || 'en';
+  const copy = {
+    ko: ['다운로드', 'GigaSim 다운로드', '샘플 모델 다운로드'],
+    en: ['Download', 'Download GigaSim', 'Download Sample Model'],
+    'zh-CN': ['下载', '下载 GigaSim', '下载示例模型'],
+    es: ['Descargar', 'Descargar GigaSim', 'Descargar modelo de ejemplo'],
+    ja: ['ダウンロード', 'GigaSimをダウンロード', 'サンプルモデルをダウンロード']
+  }[lang] || ['Download', 'Download GigaSim', 'Download Sample Model'];
+  document.querySelector('[data-download-label]').textContent = copy[0];
+  document.querySelector('[data-gigasim-download]').textContent = copy[1];
+  document.querySelector('[data-sample-download]').textContent = copy[2];
+})();
+</script>
 </body>
 </html>
