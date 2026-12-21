@@ -2,6 +2,14 @@
 .product-header nav{min-height:74px}
 .product-header .links{align-items:center}
 .product-header .links a[aria-current=page]{color:var(--ink)}
+.product-header .gigasim-download{position:relative;color:var(--muted)}
+.product-header .gigasim-download summary{list-style:none;cursor:pointer;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72)}
+.product-header .gigasim-download summary::-webkit-details-marker{display:none}
+.product-header .gigasim-download summary::after{content:"▾";margin-left:8px;color:var(--deep)}
+.product-header .gigasim-download[open] summary{color:var(--ink)}
+.product-header .gigasim-download-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;display:grid;min-width:205px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(42,60,82,.16)}
+.product-header .gigasim-download-menu a{padding:11px 13px;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--ink)}
+.product-header .gigasim-download-menu a:hover{background:#f1f5f9!important}
 .product-hero{display:block;padding:96px 0 64px}
 .product-hero h1{max-width:850px;margin:20px 0 18px;font-size:clamp(46px,6vw,78px);line-height:.98;letter-spacing:-.06em}
 .product-hero .lead{max-width:760px}
