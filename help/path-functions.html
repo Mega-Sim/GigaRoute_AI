@@ -11,11 +11,11 @@
 <link rel="alternate" type="text/markdown" href="/help/syntax.md">
 <link rel="stylesheet" href="/help/help.css?v=20261013-3">
 <script src="/help/help.js?v=20261026-1" defer></script>
-<link rel="stylesheet" href="/site-nav.css?v=20261130-1">
+<link rel="stylesheet" href="/site-nav.css?v=20261225-1">
 </head>
 <body>
 <header data-site-nav data-site-nav-home="/"><div class="searchbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the reference" aria-label="Search the GRS reference"><div class="results" role="listbox" hidden></div></div></header>
-<script src="/site-nav.js?v=20261130-1"></script>
+<script src="/site-nav.js?v=20261225-1"></script>
 <main><div class="wrap"><p class="crumbs"><a href="/help/">Help</a> / Path Functions</p><h1>Path Functions</h1><p class="lead">10 GRS reference entries. Examples come from product Help; function signatures may contain placeholders and have not been recompiled for this website update.</p><p><a href="/help/gigasim-guide.html">New to GigaSim? Start with the beginner guide (한국어 / English).</a></p><article class="topic" id="search-path-from-station-to-station" data-search="Search_Path(from_station, to_station) Returns the current minimum-cost directed Path id list. set result = Search_Path(from_station, to_station) Path, path.cost, model.run OHT only. Requires a path.cost declaration; topology query only, no assignment or dispatch. Returns a list of numeric directed Path IDs, or null when unavailable. The declaration contains exactly one set cost expression, a nonnegative linear combination of distance, path_weight and traffic, with no standalone constant and a positive coefficient for distance or path_weight. The path cost declaration is compile-time metadata, not an ordinary runtime event. Replace Station names with actual reachable Stations. Invalid cost expressions: GRS_PATH_COST_EXPRESSION. Implementation spelling: search_path()."><h3><a href="#search-path-from-station-to-station">Search_Path(from_station, to_station)</a></h3><dl><dt>Purpose</dt><dd>Returns the current minimum-cost directed Path id list.</dd><dt>Syntax</dt><dd><pre>set result = Search_Path(from_station, to_station)</pre></dd><dt>Example (source-derived, not newly compiled)</dt><dd><pre>begin path.cost event
     set cost = distance
 end
