@@ -26,7 +26,7 @@
     '<a href="' + download + '" target="_blank" rel="noopener noreferrer">' + t.download + '</a>' +
     '</div></details></div></details>';
   header.innerHTML = '<div class="wrap"><nav>' +
-    '<a class="brand" href="' + home + '"><span class="mark">GR</span>GigaRoute AI</a>' +
+    '<a class="brand" href="' + home + '"><span class="mark">GR</span><span class="brand-text">GigaRoute AI<small class="with-cf" style="margin-left:4px;font-size:10px;font-weight:700;letter-spacing:0;color:#c25e00;white-space:nowrap;-webkit-text-fill-color:#c25e00">based on Cloudflare</small></span></a>' +
     '<div class="links">' + business + '</div>' +
     '<div class="nav-right"><a class="nav-home" href="' + home + '">' + t.homeLabel + '</a></div></nav></div>';
   if (search) header.querySelector('.nav-right').insertAdjacentElement('afterbegin', search);

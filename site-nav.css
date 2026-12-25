@@ -26,3 +26,9 @@ header[data-site-nav] .nav-home{grid-area:home;justify-self:end}
 header[data-site-nav] .links{grid-area:links;justify-self:center;gap:14px}
 header[data-site-nav] .searchbox{grid-area:search;width:100%;max-width:none}
 }
+@media(max-width:480px){
+header[data-site-nav] nav{gap:8px;grid-template-columns:minmax(0,1fr) auto}
+header[data-site-nav] .brand{gap:2px 6px;font-size:16px;max-width:100%;flex-wrap:wrap}
+header[data-site-nav] .mark{flex:none}
+header[data-site-nav] .brand:after{flex-basis:100%;margin-left:44px}
+}
